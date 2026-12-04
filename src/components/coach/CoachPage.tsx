@@ -42,6 +42,7 @@ import TodayLesson from "./lesson/TodayLesson";
 import EndgameCourse from "./endgame/EndgameCourse";
 import OpeningsPage from "./openings/OpeningsPage";
 import { toChessComRapid } from "./playLogic";
+import StudiesPage, { useAutoStudies } from "./studies/StudiesPage";
 
 function StatTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
@@ -516,10 +517,11 @@ export default function CoachPage() {
   const [selected, setSelected] = useState<Mistake | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [tab, setTab] = useState<string | null>("today");
-  const [practiceKind, setPracticeKind] = useState<"drills" | "openings" | "puzzles" | "endgames">(
-    "drills",
-  );
+  const [practiceKind, setPracticeKind] = useState<
+    "drills" | "openings" | "puzzles" | "endgames" | "studies"
+  >("drills");
   const [practice, setPractice] = useState<PracticeTarget | null>(null);
+  useAutoStudies();
   const clearPractice = useCallback(() => setPractice(null), []);
 
   function startPractice(t: PracticeTarget) {
@@ -568,7 +570,7 @@ export default function CoachPage() {
                 w="fit-content"
                 value={practiceKind}
                 onChange={(v) =>
-                  setPracticeKind(v as "drills" | "openings" | "puzzles" | "endgames")
+                  setPracticeKind(v as "drills" | "openings" | "puzzles" | "endgames" | "studies")
                 }
                 data={[
                   {
@@ -578,14 +580,25 @@ export default function CoachPage() {
                   { value: "openings", label: "Openings" },
                   { value: "puzzles", label: "Puzzles" },
                   { value: "endgames", label: "Endgames" },
+                  { value: "studies", label: "Studies" },
                 ]}
               />
               {practiceKind === "drills" ? (
-                <MistakeDrill onChange={reload} />
+                <Stack gap="xs">
+                  {stats && stats.cardsRetired > 0 && (
+                    <Text size="xs" c="dimmed">
+                      Retired: {stats.cardsRetired}. Solved drills leave the rotation and come back
+                      now and then for a quick re-test.
+                    </Text>
+                  )}
+                  <MistakeDrill onChange={reload} />
+                </Stack>
               ) : practiceKind === "openings" ? (
                 <OpeningsPage />
               ) : practiceKind === "endgames" ? (
                 <EndgameCourse />
+              ) : practiceKind === "studies" ? (
+                <StudiesPage />
               ) : (
                 <CoachPuzzles
                   insight={insight}

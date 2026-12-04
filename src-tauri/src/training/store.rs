@@ -169,6 +169,29 @@ CREATE TABLE IF NOT EXISTS lesson_marks (
     PRIMARY KEY (date, mark)
 );
 
+CREATE TABLE IF NOT EXISTS studies (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind        TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    topic       TEXT,
+    lichess_id  TEXT,
+    signatures  TEXT NOT NULL DEFAULT '[]',
+    side        TEXT,
+    created_at  TEXT DEFAULT (datetime('now')),
+    updated_at  TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS study_chapters (
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    study_id           INTEGER NOT NULL REFERENCES studies(id) ON DELETE CASCADE,
+    source             TEXT NOT NULL,
+    name               TEXT NOT NULL,
+    pgn                TEXT NOT NULL,
+    lichess_chapter_id TEXT,
+    created_at         TEXT DEFAULT (datetime('now')),
+    UNIQUE (study_id, source)
+);
+
 CREATE TABLE IF NOT EXISTS insights (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
     created_at        TEXT DEFAULT (datetime('now')),
@@ -278,17 +301,107 @@ fn migrate(conn: &Connection) -> rusqlite::Result<()> {
         ("games", "moves_uci", "TEXT"),
         ("mistakes", "second_uci", "TEXT"),
         ("mistakes", "second_cp", "INTEGER"),
+        ("cards", "retired_at", "TEXT"),
+        ("cards", "solve_days", "INTEGER"),
     ] {
         if !has(table, col)? {
             conn.execute_batch(&format!("ALTER TABLE {table} ADD COLUMN {col} {ty}"))?;
         }
     }
+    convert_fsrs_cards(conn)?;
     Ok(())
+}
+
+/// Build 12: mistake drills moved from FSRS to a simple solve-count schedule (see
+/// `src/components/coach/mistakeSchedule.ts`). Old FSRS cards are converted once, counting
+/// the days each drill was solved; drills solved on 3 or more days retire straight away.
+fn convert_fsrs_cards(conn: &Connection) -> rusqlite::Result<()> {
+    let mut stmt = conn.prepare(
+        "SELECT c.mistake_id, c.due,
+                (SELECT count(DISTINCT date(l.created_at)) FROM review_log l
+                  WHERE l.mistake_id = c.mistake_id AND l.lapse = 0),
+                (SELECT max(date(l.created_at)) FROM review_log l WHERE l.mistake_id = c.mistake_id)
+         FROM cards c WHERE c.card_json NOT LIKE '%\"v\":2%'",
+    )?;
+    let old: Vec<(i64, String, u32, Option<String>)> = stmt
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+        .collect::<Result<_, _>>()?;
+    if old.is_empty() {
+        return Ok(());
+    }
+    let retest_due: String = conn.query_row(
+        "SELECT strftime('%Y-%m-%dT00:00:00.000Z','now','+30 days')",
+        [],
+        |r| r.get(0),
+    )?;
+    let tx = conn.unchecked_transaction()?;
+    for (id, due, solve_days, last_day) in old {
+        let retired = solve_days >= 3;
+        let due = if retired { retest_due.clone() } else { due };
+        let json = serde_json::json!({
+            "v": 2,
+            "solves": solve_days.min(3),
+            "firstClean": false,
+            "lastDay": last_day,
+            "retired": retired,
+            "retests": 0,
+            "due": due,
+        })
+        .to_string();
+        tx.execute(
+            "UPDATE cards SET card_json = ?2, due = ?3, solve_days = ?4,
+                retired_at = CASE WHEN ?5 THEN datetime('now') ELSE NULL END
+             WHERE mistake_id = ?1",
+            params![id, json, due, solve_days, retired],
+        )?;
+    }
+    tx.commit()
 }
 
 pub struct Store {
     conn: Connection,
 }
+
+/// Mix due drills and fresh mistakes for one session: up to half the slots (and at most
+/// `new_limit`) go to fresh mistakes first, due drills fill the rest, and any slots still
+/// empty take whatever is left. One drill per game. Order: due, then fresh, as picked.
+pub fn pick_session(
+    due: Vec<Mistake>,
+    fresh: Vec<Mistake>,
+    limit: usize,
+    new_limit: usize,
+) -> Vec<(Mistake, bool)> {
+    use std::collections::HashSet;
+    let mut games: HashSet<String> = HashSet::new();
+    let take = |list: &mut std::collections::VecDeque<Mistake>, n: usize, games: &mut HashSet<String>| {
+        let mut got = Vec::new();
+        while got.len() < n {
+            let Some(m) = list.pop_front() else { break };
+            if games.insert(m.game_id.clone()) {
+                got.push(m);
+            }
+        }
+        got
+    };
+    let mut due: std::collections::VecDeque<Mistake> = due.into();
+    let mut fresh: std::collections::VecDeque<Mistake> = fresh.into();
+    let fresh_target = limit.div_ceil(2).min(new_limit);
+
+    let mut new_picked = take(&mut fresh, fresh_target, &mut games);
+    let due_picked = take(&mut due, limit - new_picked.len(), &mut games);
+    let room = limit - new_picked.len() - due_picked.len();
+    let extra_new = room.min(new_limit.saturating_sub(new_picked.len()));
+    new_picked.extend(take(&mut fresh, extra_new, &mut games));
+
+    due_picked
+        .into_iter()
+        .map(|m| (m, true))
+        .chain(new_picked.into_iter().map(|m| (m, false)))
+        .collect()
+}
+
+/// Tags too general to say "the same kind of mistake again".
+const BROAD_TAGS: &[&str] = &["positional", "was_winning", "was_losing", "time_pressure", "rushed"];
 
 const MISTAKE_SELECT: &str = r#"
 SELECT m.id, m.game_id, m.ply, m.fen_before, g.player_color, m.played_uci, m.played_san,
@@ -418,6 +531,23 @@ impl Store {
                     "INSERT OR IGNORE INTO mistake_tags (mistake_id, tag) VALUES (?1, ?2)",
                     params![id, t],
                 )?;
+            }
+            // Same kind of mistake again in a recent game: bring back one retired drill
+            // with that pattern for an early re-test.
+            if d.severity != "inaccuracy" {
+                if let Some(tag) = d.tags.iter().find(|t| !BROAD_TAGS.contains(&t.as_str())) {
+                    tx.execute(
+                        "UPDATE cards SET due = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+                         WHERE mistake_id = (
+                            SELECT c.mistake_id FROM cards c
+                            JOIN mistake_tags t ON t.mistake_id = c.mistake_id
+                            WHERE c.retired_at IS NOT NULL AND t.tag = ?1
+                              AND c.due > strftime('%Y-%m-%dT%H:%M:%fZ','now')
+                              AND ?2 >= date('now','-30 days')
+                            ORDER BY c.retired_at ASC LIMIT 1)",
+                        params![tag, g.date.as_deref().unwrap_or("")],
+                    )?;
+                }
             }
         }
         tx.commit()?;
@@ -559,6 +689,11 @@ impl Store {
         };
 
         let cards_total: u32 = self.conn.query_row("SELECT count(*) FROM cards", [], |r| r.get(0))?;
+        let cards_retired: u32 = self.conn.query_row(
+            "SELECT count(*) FROM cards WHERE retired_at IS NOT NULL",
+            [],
+            |r| r.get(0),
+        )?;
         let cards_due: u32 = self.conn.query_row(
             "SELECT count(*) FROM cards WHERE due <= strftime('%Y-%m-%dT%H:%M:%fZ','now')",
             [],
@@ -578,11 +713,13 @@ impl Store {
             monthly_rate,
             cards_due,
             cards_total,
+            cards_retired,
         })
     }
 
-    /// Drill queue: due cards first, then new cards from your mistakes/blunders.
-    /// Anything matching `focus_tags` (the coach's current weaknesses) jumps the queue.
+    /// Drill queue for a session (build 12): at least half fresh mistakes (newest games first,
+    /// then the costliest), the rest due drills (most overdue first), never two from the same
+    /// game. Anything matching `focus_tags` (the coach's current weaknesses) comes first.
     pub fn drill_queue(
         &self,
         focus_tags: &[String],
@@ -592,7 +729,8 @@ impl Store {
         let focus_json = serde_json::to_string(focus_tags)?;
         let focus_sql = "EXISTS (SELECT 1 FROM mistake_tags t, json_each(?1) j
                                  WHERE t.mistake_id = m.id AND t.tag = j.value)";
-        let mut out = Vec::new();
+        // Fetch extra so the one-per-game rule still leaves enough.
+        let fetch = limit.saturating_mul(4).max(8);
 
         let due_sql = format!(
             "{MISTAKE_SELECT} JOIN cards c ON c.mistake_id = m.id
@@ -600,43 +738,52 @@ impl Store {
              ORDER BY {focus_sql} DESC, c.due ASC LIMIT ?2"
         );
         let mut stmt = self.conn.prepare(&due_sql)?;
-        let rows = stmt.query_map(params![focus_json, limit], row_to_mistake)?;
-        let due: Vec<Mistake> = rows.collect::<Result<_, _>>()?;
-        for m in due {
-            let card: Option<String> = self
-                .conn
-                .query_row("SELECT card_json FROM cards WHERE mistake_id = ?1", [m.id], |r| r.get(0))
-                .optional()?;
+        let due: Vec<Mistake> =
+            stmt.query_map(params![focus_json, fetch], row_to_mistake)?.collect::<Result<_, _>>()?;
+
+        let new_sql = format!(
+            "{MISTAKE_SELECT}
+             WHERE m.severity != 'inaccuracy'
+               AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.mistake_id = m.id)
+             ORDER BY {focus_sql} DESC, g.date DESC, m.win_drop DESC
+             LIMIT ?2"
+        );
+        let mut stmt = self.conn.prepare(&new_sql)?;
+        let fresh: Vec<Mistake> =
+            stmt.query_map(params![focus_json, fetch], row_to_mistake)?.collect::<Result<_, _>>()?;
+
+        let picked = pick_session(due, fresh, limit as usize, new_limit as usize);
+        let mut out = Vec::with_capacity(picked.len());
+        for (m, is_due) in picked {
+            let card: Option<String> = if is_due {
+                self.conn
+                    .query_row("SELECT card_json FROM cards WHERE mistake_id = ?1", [m.id], |r| r.get(0))
+                    .optional()?
+            } else {
+                None
+            };
             let focus = m.tags.iter().any(|t| focus_tags.contains(t));
             out.push(DrillCard { mistake: m, card_json: card, focus });
-        }
-
-        let remaining = limit.saturating_sub(out.len() as u32).min(new_limit);
-        if remaining > 0 {
-            let new_sql = format!(
-                "{MISTAKE_SELECT}
-                 WHERE m.severity != 'inaccuracy'
-                   AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.mistake_id = m.id)
-                 ORDER BY {focus_sql} DESC, m.win_drop DESC
-                 LIMIT ?2"
-            );
-            let mut stmt = self.conn.prepare(&new_sql)?;
-            let rows = stmt.query_map(params![focus_json, remaining], row_to_mistake)?;
-            for m in rows {
-                let m = m?;
-                let focus = m.tags.iter().any(|t| focus_tags.contains(t));
-                out.push(DrillCard { mistake: m, card_json: None, focus });
-            }
         }
         Ok(out)
     }
 
-    pub fn save_card(&self, mistake_id: i64, card_json: &str, due_iso: &str, lapse: bool) -> TResult<()> {
+    pub fn save_card(
+        &self,
+        mistake_id: i64,
+        card_json: &str,
+        due_iso: &str,
+        lapse: bool,
+        retired: bool,
+        solve_days: u32,
+    ) -> TResult<()> {
         self.conn.execute(
-            "INSERT INTO cards (mistake_id, card_json, due, reviews, lapses) VALUES (?1, ?2, ?3, 1, ?4)
+            "INSERT INTO cards (mistake_id, card_json, due, reviews, lapses, solve_days, retired_at)
+             VALUES (?1, ?2, ?3, 1, ?4, ?6, CASE WHEN ?5 THEN datetime('now') END)
              ON CONFLICT(mistake_id) DO UPDATE SET card_json = ?2, due = ?3,
-                reviews = reviews + 1, lapses = lapses + ?4",
-            params![mistake_id, card_json, due_iso, lapse as i32],
+                reviews = reviews + 1, lapses = lapses + ?4, solve_days = ?6,
+                retired_at = CASE WHEN ?5 THEN COALESCE(retired_at, datetime('now')) END",
+            params![mistake_id, card_json, due_iso, lapse as i32, retired, solve_days],
         )?;
         self.conn.execute(
             "INSERT INTO review_log (mistake_id, lapse) VALUES (?1, ?2)",
@@ -1083,6 +1230,148 @@ impl Store {
         Ok(out)
     }
 
+    // ---------- Lichess studies (build 12) ----------
+
+    pub fn studies(&self) -> TResult<Vec<super::Study>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT s.id, s.kind, s.title, s.topic, s.lichess_id, s.signatures, s.side,
+                    s.created_at, s.updated_at,
+                    (SELECT count(*) FROM study_chapters c WHERE c.study_id = s.id)
+             FROM studies s ORDER BY s.updated_at DESC, s.id DESC",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            let sig: String = r.get(5)?;
+            Ok(super::Study {
+                id: r.get(0)?,
+                kind: r.get(1)?,
+                title: r.get(2)?,
+                topic: r.get(3)?,
+                lichess_id: r.get(4)?,
+                signatures: serde_json::from_str(&sig).unwrap_or_default(),
+                side: r.get(6)?,
+                created_at: r.get(7)?,
+                updated_at: r.get(8)?,
+                chapter_count: r.get(9)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// Insert (id = None) or update a study; returns its id.
+    pub fn study_save(&self, st: &super::Study) -> TResult<i64> {
+        let sig = serde_json::to_string(&st.signatures)?;
+        match st.id {
+            Some(id) => {
+                self.conn.execute(
+                    "UPDATE studies SET kind = ?2, title = ?3, topic = ?4, lichess_id = ?5,
+                        signatures = ?6, side = ?7, updated_at = datetime('now') WHERE id = ?1",
+                    params![id, st.kind, st.title, st.topic, st.lichess_id, sig, st.side],
+                )?;
+                Ok(id)
+            }
+            None => {
+                self.conn.execute(
+                    "INSERT INTO studies (kind, title, topic, lichess_id, signatures, side)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+                    params![st.kind, st.title, st.topic, st.lichess_id, sig, st.side],
+                )?;
+                Ok(self.conn.last_insert_rowid())
+            }
+        }
+    }
+
+    pub fn study_delete(&self, id: i64) -> TResult<()> {
+        self.conn.execute("DELETE FROM study_chapters WHERE study_id = ?1", [id])?;
+        self.conn.execute("DELETE FROM studies WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    /// Chapters of a study, oldest first.
+    pub fn study_chapters(&self, study_id: i64) -> TResult<Vec<super::StudyChapter>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, study_id, source, name, pgn, lichess_chapter_id, created_at
+             FROM study_chapters WHERE study_id = ?1 ORDER BY id",
+        )?;
+        let rows = stmt.query_map([study_id], |r| {
+            Ok(super::StudyChapter {
+                id: r.get(0)?,
+                study_id: r.get(1)?,
+                source: r.get(2)?,
+                name: r.get(3)?,
+                pgn: r.get(4)?,
+                lichess_chapter_id: r.get(5)?,
+                created_at: r.get(6)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// Insert or update a chapter (keyed by study + source); returns its id.
+    pub fn study_save_chapter(&self, c: &super::StudyChapter) -> TResult<i64> {
+        self.conn.execute(
+            "INSERT INTO study_chapters (study_id, source, name, pgn, lichess_chapter_id)
+             VALUES (?1, ?2, ?3, ?4, ?5)
+             ON CONFLICT(study_id, source) DO UPDATE SET name = excluded.name, pgn = excluded.pgn,
+                lichess_chapter_id = COALESCE(excluded.lichess_chapter_id, lichess_chapter_id)",
+            params![c.study_id, c.source, c.name, c.pgn, c.lichess_chapter_id],
+        )?;
+        self.conn.execute("UPDATE studies SET updated_at = datetime('now') WHERE id = ?1", [c.study_id])?;
+        Ok(self.conn.query_row(
+            "SELECT id FROM study_chapters WHERE study_id = ?1 AND source = ?2",
+            params![c.study_id, c.source],
+            |r| r.get(0),
+        )?)
+    }
+
+    pub fn study_delete_chapter(&self, id: i64) -> TResult<()> {
+        self.conn.execute("DELETE FROM study_chapters WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
+    /// Serious mistakes not yet in any study, current weaknesses first, then newest games.
+    /// `game_ids` limits it to those games (opening studies); empty = all games.
+    pub fn study_candidate_mistakes(
+        &self,
+        focus_tags: &[String],
+        game_ids: &[String],
+        phase: Option<&str>,
+        limit: u32,
+    ) -> TResult<Vec<Mistake>> {
+        let focus_json = serde_json::to_string(focus_tags)?;
+        let games_json = serde_json::to_string(game_ids)?;
+        let sql = format!(
+            "{MISTAKE_SELECT}
+             WHERE m.severity != 'inaccuracy'
+               AND NOT EXISTS (SELECT 1 FROM study_chapters c WHERE c.source = 'mistake:' || m.id)
+               AND (?2 = '[]' OR m.game_id IN (SELECT value FROM json_each(?2)))
+               AND (?3 IS NULL OR m.phase = ?3)
+             ORDER BY EXISTS (SELECT 1 FROM mistake_tags t, json_each(?1) j
+                              WHERE t.mistake_id = m.id AND t.tag = j.value) DESC,
+                      g.date DESC, m.win_drop DESC
+             LIMIT ?4"
+        );
+        let mut stmt = self.conn.prepare(&sql)?;
+        let rows = stmt.query_map(params![focus_json, games_json, phase, limit], row_to_mistake)?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// Analysed games (id, your colour, start FEN, UCI moves), newest first.
+    pub fn study_games(&self, limit: u32) -> TResult<Vec<(String, String, Option<String>, String)>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, player_color, start_fen, moves_uci FROM games
+             WHERE moves_uci IS NOT NULL ORDER BY date DESC, analyzed_at DESC LIMIT ?1",
+        )?;
+        let rows = stmt.query_map([limit], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// Mistake ids that are retired drills (their chapters are removed first when a study is full).
+    pub fn retired_mistake_ids(&self) -> TResult<Vec<i64>> {
+        let mut stmt = self.conn.prepare("SELECT mistake_id FROM cards WHERE retired_at IS NOT NULL")?;
+        let rows = stmt.query_map([], |r| r.get(0))?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
     // ---------- opening repertoire ----------
 
     pub fn rep_lines(&self) -> TResult<Vec<super::RepLine>> {
@@ -1348,7 +1637,7 @@ mod tests {
         assert_eq!(c.date, today);
         assert_eq!((c.drills_reviewed, c.focus_puzzles, c.maia_games), (0, 0, 0));
 
-        store.save_card(1, "{}", "2030-01-01T00:00:00Z", false).unwrap_or(());
+        store.save_card(1, "{}", "2030-01-01T00:00:00Z", false, false, 0).unwrap_or(());
         store
             .record_puzzle_attempt(&crate::training::PuzzleAttempt {
                 puzzle_id: 1,
@@ -1388,6 +1677,181 @@ mod tests {
         store.set_mark(&today, "lookback", false).unwrap();
         assert_eq!(store.today_counts(tz).unwrap().marks, vec!["lesson_complete".to_string()]);
         assert!(store.lookback_mistake(tz).unwrap().is_none());
+    }
+
+    /// Raw rows for queue tests: `n` mistakes in game `game`, played on `date`.
+    fn seed_mistakes(store: &Store, game: &str, date: &str, n: usize, tag: &str) -> Vec<i64> {
+        store
+            .conn
+            .execute(
+                "INSERT OR IGNORE INTO games (id, player_color, date) VALUES (?1, 'white', ?2)",
+                params![game, date],
+            )
+            .unwrap();
+        (0..n)
+            .map(|i| {
+                store
+                    .conn
+                    .execute(
+                        "INSERT INTO mistakes (game_id, ply, fen_before, played_uci, played_san, best_uci,
+                           best_san, best_line, best_line_uci, refutation_line, refutation_uci,
+                           eval_before_cp, eval_after_cp, win_before, win_after, win_drop, severity,
+                           phase, moved_role)
+                         VALUES (?1, ?2, 'fen', 'a2a3', 'a3', 'b2b3', 'b3', '', '', '', '', 0, -300,
+                           50, 20, 30, 'mistake', 'middlegame', 'pawn')",
+                        params![game, i as u32 * 2 + 10],
+                    )
+                    .unwrap();
+                let id = store.conn.last_insert_rowid();
+                store
+                    .conn
+                    .execute("INSERT INTO mistake_tags (mistake_id, tag) VALUES (?1, ?2)", params![id, tag])
+                    .unwrap();
+                id
+            })
+            .collect()
+    }
+
+    #[test]
+    fn drill_queue_mixes_fresh_and_due_one_per_game() {
+        let store = Store::open_in_memory().unwrap();
+        // 6 old drills, each from its own game, all due (the "same 6 positions" case).
+        let mut due_ids = Vec::new();
+        for g in 0..6 {
+            let id = seed_mistakes(&store, &format!("old{g}"), "2026-10-01", 1, "hung_piece")[0];
+            store.save_card(id, "{\"v\":2}", "2000-01-01T00:00:00.000Z", false, false, 1).unwrap();
+            due_ids.push(id);
+        }
+        // New games: one with 3 mistakes, two with 1 each.
+        seed_mistakes(&store, "new1", "2026-11-30", 3, "allowed_fork");
+        seed_mistakes(&store, "new2", "2026-11-29", 1, "allowed_fork");
+        seed_mistakes(&store, "new3", "2026-11-28", 1, "allowed_fork");
+
+        let q = store.drill_queue(&[], 6, 6).unwrap();
+        assert_eq!(q.len(), 6);
+        let fresh: Vec<_> = q.iter().filter(|c| c.card_json.is_none()).collect();
+        assert_eq!(fresh.len(), 3, "half the session is fresh mistakes");
+        let mut games: Vec<_> = q.iter().map(|c| c.mistake.game_id.clone()).collect();
+        games.sort();
+        games.dedup();
+        assert_eq!(games.len(), 6, "never two drills from the same game");
+        assert_eq!(fresh[0].mistake.game_id, "new1", "newest game first");
+
+        // Without fresh material the due drills fill the whole session.
+        let store2 = Store::open_in_memory().unwrap();
+        for g in 0..4 {
+            let id = seed_mistakes(&store2, &format!("o{g}"), "2026-10-01", 1, "hung_piece")[0];
+            store2.save_card(id, "{\"v\":2}", "2000-01-01T00:00:00.000Z", false, false, 1).unwrap();
+        }
+        assert_eq!(store2.drill_queue(&[], 6, 6).unwrap().len(), 4);
+    }
+
+    #[test]
+    fn retired_drills_count_and_leave_the_queue() {
+        let store = Store::open_in_memory().unwrap();
+        let ids = seed_mistakes(&store, "g", "2026-11-01", 1, "hung_piece");
+        store.save_card(ids[0], "{\"v\":2}", "2099-01-01T00:00:00.000Z", false, true, 3).unwrap();
+        let stats = store.stats().unwrap();
+        assert_eq!((stats.cards_retired, stats.cards_due), (1, 0));
+        assert!(store.drill_queue(&[], 6, 6).unwrap().is_empty());
+        // Missing a re-test un-retires it.
+        store.save_card(ids[0], "{\"v\":2}", "2000-01-01T00:00:00.000Z", true, false, 1).unwrap();
+        assert_eq!(store.stats().unwrap().cards_retired, 0);
+    }
+
+    #[test]
+    fn converts_old_fsrs_cards_once() {
+        let path = std::env::temp_dir().join("coach_convert_fsrs_test.db");
+        let _ = std::fs::remove_file(&path);
+        let (stuck, fresh) = {
+            let store = Store::open(&path).unwrap();
+            let a = seed_mistakes(&store, "g1", "2026-11-01", 1, "hung_piece")[0];
+            let b = seed_mistakes(&store, "g2", "2026-11-01", 1, "hung_piece")[0];
+            for (id, json) in [(a, r#"{"state":1,"reps":5}"#), (b, r#"{"state":1,"reps":1}"#)] {
+                store
+                    .conn
+                    .execute(
+                        "INSERT INTO cards (mistake_id, card_json, due) VALUES (?1, ?2, '2000-01-01T00:00:00.000Z')",
+                        params![id, json],
+                    )
+                    .unwrap();
+            }
+            // `a` was solved on 3 different days, `b` once.
+            for (id, day) in [(a, "2026-11-01"), (a, "2026-11-02"), (a, "2026-11-02"), (a, "2026-11-05"), (b, "2026-11-03")] {
+                store
+                    .conn
+                    .execute(
+                        "INSERT INTO review_log (mistake_id, lapse, created_at) VALUES (?1, 0, ?2 || ' 12:00:00')",
+                        params![id, day],
+                    )
+                    .unwrap();
+            }
+            (a, b)
+        };
+        let store = Store::open(&path).unwrap();
+        let row = |id: i64| -> (String, Option<String>, u32) {
+            store
+                .conn
+                .query_row(
+                    "SELECT card_json, retired_at, solve_days FROM cards WHERE mistake_id = ?1",
+                    [id],
+                    |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+                )
+                .unwrap()
+        };
+        let (json, retired, days) = row(stuck);
+        assert!(retired.is_some());
+        assert_eq!(days, 3);
+        assert!(json.contains("\"v\":2") && json.contains("\"retired\":true"));
+        let (json, retired, days) = row(fresh);
+        assert!(retired.is_none());
+        assert_eq!(days, 1);
+        assert!(json.contains("\"solves\":1"));
+        assert_eq!(store.stats().unwrap().cards_due, 1, "only the unretired drill is due");
+        drop(store);
+        Store::open(&path).unwrap(); // second open converts nothing
+    }
+
+    #[test]
+    fn studies_and_chapters_roundtrip() {
+        let store = Store::open_in_memory().unwrap();
+        let ids = seed_mistakes(&store, "g1", "2026-11-30", 2, "hung_piece");
+        let sid = store
+            .study_save(&crate::training::Study {
+                kind: "opening".into(),
+                title: "Coach: Jobava London".into(),
+                signatures: vec!["d2d4 d7d5 b1c3".into()],
+                side: Some("white".into()),
+                ..Default::default()
+            })
+            .unwrap();
+        let ch = crate::training::StudyChapter {
+            study_id: sid,
+            source: format!("mistake:{}", ids[0]),
+            name: "Loose knight".into(),
+            pgn: "1. e4 *".into(),
+            ..Default::default()
+        };
+        store.study_save_chapter(&ch).unwrap();
+        // Saving again with a Lichess id updates the same row.
+        store
+            .study_save_chapter(&crate::training::StudyChapter { lichess_chapter_id: Some("abcd1234".into()), ..ch.clone() })
+            .unwrap();
+        let chapters = store.study_chapters(sid).unwrap();
+        assert_eq!(chapters.len(), 1);
+        assert_eq!(chapters[0].lichess_chapter_id.as_deref(), Some("abcd1234"));
+        let studies = store.studies().unwrap();
+        assert_eq!(studies[0].chapter_count, 1);
+        assert_eq!(studies[0].signatures, vec!["d2d4 d7d5 b1c3".to_string()]);
+
+        // A mistake already in a study is no longer a candidate.
+        let c = store.study_candidate_mistakes(&[], &[], None, 10).unwrap();
+        assert_eq!(c.iter().map(|m| m.id).collect::<Vec<_>>(), vec![ids[1]]);
+        let c = store.study_candidate_mistakes(&[], &["other".into()], None, 10).unwrap();
+        assert!(c.is_empty());
+
+        store.study_delete(sid).unwrap();
+        assert!(store.studies().unwrap().is_empty());
     }
 
     #[test]
@@ -1480,7 +1944,7 @@ mod tests {
         assert_eq!(ctx.prev_move_san.as_deref(), Some("Nf3"));
         assert_eq!(ctx.game_continuation_san, vec!["Qg5"]);
 
-        store.save_card(q[0].mistake.id, "{}", "2000-01-01T00:00:00.000Z", false).unwrap();
+        store.save_card(q[0].mistake.id, "{}", "2000-01-01T00:00:00.000Z", false, false, 1).unwrap();
         let q = store.drill_queue(&[], 10, 5).unwrap();
         assert_eq!(q.len(), 1, "card is due");
         assert!(q[0].card_json.is_some());

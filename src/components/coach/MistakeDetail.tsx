@@ -9,6 +9,7 @@ import {
   training,
 } from "@/utils/training";
 import { MistakeBoard, uciToShape } from "./MistakeBoard";
+import { SendMistakeToLichess } from "./studies/StudiesPage";
 
 export function MistakeExplanation({
   mistake,
@@ -151,11 +152,14 @@ export function MistakeDetail({
             Their best reply to your move: {m.refutationLine || "—"}
           </Text>
           <MistakeExplanation key={m.id} mistake={m} />
-          {m.url && (
-            <Anchor href={m.url} target="_blank" size="sm">
-              Open game <IconExternalLink size="0.8rem" />
-            </Anchor>
-          )}
+          <Group gap="sm">
+            {m.url && (
+              <Anchor href={m.url} target="_blank" size="sm">
+                Open game <IconExternalLink size="0.8rem" />
+              </Anchor>
+            )}
+            <SendMistakeToLichess key={m.id} mistake={m} />
+          </Group>
         </Stack>
       </Group>
     </Modal>

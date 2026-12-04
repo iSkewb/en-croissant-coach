@@ -17,7 +17,7 @@ use crate::{
         maia::{self, MaiaPaths, MaiaStatus},
         CoachPuzzle, DayActivity, EndgameAttempt, EndgameStat, RepCard, RepGame, RepLine, IngestSummary, Insight, MaiaGameRecord, MaiaSummary, Mistake,
         TodayCounts,
-        MistakeContext, MistakeFilter,
+        MistakeContext, MistakeFilter, Study, StudyChapter,
         PuzzleAttempt, PuzzleProfile, TrainingError, TrainingStats, PROVIDER_API,
     },
     AppState,
@@ -202,9 +202,18 @@ pub async fn training_save_card(
     card_json: String,
     due_iso: String,
     lapse: bool,
+    retired: Option<bool>,
+    solve_days: Option<u32>,
     app: tauri::AppHandle,
 ) -> Result<(), Error> {
-    Ok(Store::open(&db_path(&app)?)?.save_card(mistake_id, &card_json, &due_iso, lapse)?)
+    Ok(Store::open(&db_path(&app)?)?.save_card(
+        mistake_id,
+        &card_json,
+        &due_iso,
+        lapse,
+        retired.unwrap_or(false),
+        solve_days.unwrap_or(0),
+    )?)
 }
 
 /// Engine-verified facts about a mistake. Works offline, no AI needed.
@@ -240,6 +249,87 @@ pub async fn training_explain(
     }
     let b = backend(&load_settings(&app)?, Task::Explain)?;
     Ok(coach::explain_mistake(&b, &db, mistake_id).await?)
+}
+
+/// Lesson text for a Lichess study (see `coach::write_study`). Uses the pattern-analysis model.
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_write(
+    mode: String,
+    material_json: String,
+    app: tauri::AppHandle,
+) -> Result<String, Error> {
+    let db = db_path(&app)?;
+    let b = backend(&load_settings(&app)?, Task::Insight)?;
+    let material: serde_json::Value =
+        serde_json::from_str(&material_json).map_err(|e| Error::Training(e.to_string()))?;
+    Ok(coach::write_study(&b, &db, &mode, &material).await?.to_string())
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_studies(app: tauri::AppHandle) -> Result<Vec<Study>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.studies()?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_save(study: Study, app: tauri::AppHandle) -> Result<i64, Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_save(&study)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_delete(id: i64, app: tauri::AppHandle) -> Result<(), Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_delete(id)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_chapters(study_id: i64, app: tauri::AppHandle) -> Result<Vec<StudyChapter>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_chapters(study_id)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_save_chapter(chapter: StudyChapter, app: tauri::AppHandle) -> Result<i64, Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_save_chapter(&chapter)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_delete_chapter(id: i64, app: tauri::AppHandle) -> Result<(), Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_delete_chapter(id)?)
+}
+
+/// Mistakes not yet in any study (current weaknesses first, newest games next).
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_candidates(
+    game_ids: Vec<String>,
+    phase: Option<String>,
+    limit: u32,
+    app: tauri::AppHandle,
+) -> Result<Vec<Mistake>, Error> {
+    let store = Store::open(&db_path(&app)?)?;
+    let focus = store.focus_tags()?;
+    Ok(store.study_candidate_mistakes(&focus, &game_ids, phase.as_deref(), limit)?)
+}
+
+/// Recent analysed games as (id, your colour, start FEN, UCI moves).
+#[tauri::command]
+#[specta::specta]
+pub async fn training_study_games(
+    limit: u32,
+    app: tauri::AppHandle,
+) -> Result<Vec<(String, String, Option<String>, String)>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.study_games(limit)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_retired_mistakes(app: tauri::AppHandle) -> Result<Vec<i64>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.retired_mistake_ids()?)
 }
 
 #[tauri::command]

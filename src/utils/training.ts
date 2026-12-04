@@ -3,6 +3,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { atomWithStorage } from "jotai/utils";
 import { type Card, createEmptyCard, fsrs, generatorParameters, Rating } from "ts-fsrs";
+import { nextSchedule, parseSchedule } from "@/components/coach/mistakeSchedule";
 
 export const INGEST_PROGRESS_ID = "training_ingest";
 
@@ -38,6 +39,30 @@ export type Mistake = {
     url: string | null;
 };
 
+export type Study = {
+    id: number | null;
+    kind: "mistakes" | "opening" | "topic" | string;
+    title: string;
+    topic: string | null;
+    lichessId: string | null;
+    /** Opening studies: UCI prefixes from the start that mark a game as this opening. */
+    signatures: string[];
+    side: "white" | "black" | null;
+    createdAt: string | null;
+    updatedAt: string | null;
+    chapterCount: number;
+};
+
+export type StudyChapter = {
+    id: number | null;
+    studyId: number;
+    source: string;
+    name: string;
+    pgn: string;
+    lichessChapterId: string | null;
+    createdAt: string | null;
+};
+
 export type CountRow = { key: string; count: number };
 export type MonthlyRate = { month: string; games: number; mistakesPerGame: number };
 
@@ -54,6 +79,8 @@ export type TrainingStats = {
     monthlyRate: MonthlyRate[];
     cardsDue: number;
     cardsTotal: number;
+    /** Drills you have solved enough times to leave the rotation. */
+    cardsRetired: number;
 };
 
 export type Weakness = {
@@ -315,8 +342,22 @@ export const training = {
     mistake: (id: number) => invoke<Mistake | null>("training_mistake", { id }),
     drillQueue: (limit = 20, newLimit = 10) =>
         invoke<DrillCard[]>("training_drill_queue", { limit, newLimit }),
-    saveCard: (mistakeId: number, cardJson: string, dueIso: string, lapse: boolean) =>
-        invoke<void>("training_save_card", { mistakeId, cardJson, dueIso, lapse }),
+    saveCard: (
+        mistakeId: number,
+        cardJson: string,
+        dueIso: string,
+        lapse: boolean,
+        retired = false,
+        solveDays = 0,
+    ) =>
+        invoke<void>("training_save_card", {
+            mistakeId,
+            cardJson,
+            dueIso,
+            lapse,
+            retired,
+            solveDays,
+        }),
     facts: (mistakeId: number) => invoke<string[]>("training_facts", { mistakeId }),
     explain: (mistakeId: number, refresh = false) =>
         invoke<string>("training_explain", { mistakeId, refresh }),
@@ -324,6 +365,22 @@ export const training = {
     latestInsight: () => invoke<Insight | null>("training_latest_insight"),
     getSettings: () => invoke<CoachSettingsView>("training_get_settings"),
     setSettings: (update: CoachSettingsUpdate) => invoke<void>("training_set_settings", { update }),
+    studyWrite: (mode: "explain" | "create", materialJson: string) =>
+        invoke<string>("training_study_write", { mode, materialJson }),
+    studies: () => invoke<Study[]>("training_studies"),
+    studySave: (study: Study) => invoke<number>("training_study_save", { study }),
+    studyDelete: (id: number) => invoke<void>("training_study_delete", { id }),
+    studyChapters: (studyId: number) =>
+        invoke<StudyChapter[]>("training_study_chapters", { studyId }),
+    studySaveChapter: (chapter: StudyChapter) =>
+        invoke<number>("training_study_save_chapter", { chapter }),
+    studyDeleteChapter: (id: number) => invoke<void>("training_study_delete_chapter", { id }),
+    studyCandidates: (gameIds: string[], phase: string | null, limit: number) =>
+        invoke<Mistake[]>("training_study_candidates", { gameIds, phase, limit }),
+    /** [id, your colour, start FEN, UCI moves] */
+    studyGames: (limit: number) =>
+        invoke<[string, string, string | null, string][]>("training_study_games", { limit }),
+    retiredMistakes: () => invoke<number[]>("training_retired_mistakes"),
     tagGlossary: () => invoke<[string, string][]>("training_tag_glossary"),
 };
 
@@ -399,26 +456,24 @@ export function scheduleCard(
     return scheduler.repeat(reviveCard(json), now)[r].card;
 }
 
-/** Grade a drill attempt and persist the new schedule. */
+/** Grade a drill attempt and persist the new schedule (see components/coach/mistakeSchedule.ts). */
 export async function gradeDrill(
     drill: DrillCard,
     result: "correct" | "correct_with_hint" | "wrong",
+    now = new Date(),
 ): Promise<Date> {
-    const rating =
-        result === "correct"
-            ? Rating.Good
-            : result === "correct_with_hint"
-              ? Rating.Hard
-              : Rating.Again;
-    const card = reviveCard(drill.cardJson);
-    const next = scheduler.repeat(card, new Date())[rating].card;
-    await training.saveCard(
-        drill.mistake.id,
-        JSON.stringify(next),
-        next.due.toISOString(),
-        rating === Rating.Again,
-    );
-    return next.due;
+    const { schedule, counted, lapse } = nextSchedule(parseSchedule(drill.cardJson), result, now);
+    if (counted) {
+        await training.saveCard(
+            drill.mistake.id,
+            JSON.stringify(schedule),
+            schedule.due,
+            lapse,
+            schedule.retired,
+            schedule.solves,
+        );
+    }
+    return new Date(schedule.due);
 }
 
 export function formatEval(cp: number): string {

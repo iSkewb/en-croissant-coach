@@ -411,6 +411,56 @@ pub async fn analyze_patterns(backend: &Backend, store_path: &Path) -> TResult<S
     Ok(json_str)
 }
 
+// ---------- Lichess study lessons (build 12) ----------
+
+const STUDY_EXPLAIN_SYSTEM: &str = "You write short lessons for a Lichess interactive study (gamebook) \
+for an improving club player (about 750 rapid) who wants the why behind moves. Each chapter is a \
+position from the player's own games: `moves` is the engine-checked line in SAN starting from `fen`, \
+the player's moves are at even indexes (0, 2, 4...), `wrong` is the move the player actually played \
+with the engine's refutation. Use ONLY those moves and the given facts; never invent pieces, squares, \
+moves or tactics. Plain text, no markdown, SAN exactly as given.\n\
+For every chapter return: name (max 40 chars, what the lesson teaches, e.g. 'Loose knight on c6'); \
+intro (1-2 sentences: what the position is about, asking the player to find the move); \
+move_comments (object: index -> 1 sentence, for each player move index in `moves`, explaining why it works); \
+wrong_comment (1-2 sentences: why the natural move from the game fails, citing the refutation); \
+outro (2 sentences: the plan from here, then a line starting 'Rule:' with one habit to remember).\n\
+Answer with JSON only: {\"chapters\":[{\"key\":...,\"name\":...,\"intro\":...,\"move_comments\":{\"0\":...},\
+\"wrong_comment\":...,\"outro\":...}]}";
+
+const STUDY_CREATE_SYSTEM: &str = "You design a Lichess interactive study (gamebook) on a topic an \
+improving club player (about 750 rapid) asked for. Return 8 to 10 chapters that build on each other: \
+main ideas first, then typical replies, traps and plans. Each chapter is a line of real, standard \
+moves in SAN from the starting position (or from `fen` when the topic is not an opening, e.g. an \
+endgame or tactic theme; then give a legal FEN). The player plays `side`; their moves are checked by \
+Stockfish and a chapter is cut at the first move that is not close to best, so prefer sound main lines. \
+Lines: 6 to 20 plies. Plain text, no markdown.\n\
+Return JSON only:\n\
+{\"kind\":\"opening\" or \"topic\",\"title\":\"max 60 chars\",\"side\":\"white\" or \"black\",\
+\"signature\":[\"SAN moves from the start that identify this opening, 3 to 8 plies; [] for a topic\"],\
+\"chapters\":[{\"name\":\"max 40 chars\",\"fen\":null,\"moves\":[\"d4\",\"d5\"],\
+\"intro\":\"1-2 sentences on the idea\",\"move_comments\":{\"<index>\":\"1 sentence on why\"},\
+\"wrong\":[{\"index\":<index of a player move>,\"san\":\"a tempting legal alternative\",\
+\"comment\":\"why it is worse\"}],\"outro\":\"the plan, then 'Rule:' one habit\"}]}\n\
+Comment at least every player move that carries an idea; include 0 to 2 `wrong` entries per chapter.";
+
+/// Ask Claude for study lesson text. `mode` "explain": chapters come from the player's games and
+/// Claude writes the words. "create": Claude designs a study on a requested topic; the app
+/// then checks every line with Stockfish before anything is sent.
+pub async fn write_study(backend: &Backend, store_path: &Path, mode: &str, material: &Value) -> TResult<Value> {
+    let system = match mode {
+        "explain" => STUDY_EXPLAIN_SYSTEM,
+        "create" => STUDY_CREATE_SYSTEM,
+        _ => return msg("unknown study mode"),
+    };
+    let (text, i, o) = backend.complete(system, &material.to_string(), 8000).await?;
+    log_usage(store_path, "study", backend, i, o);
+    let v = super::claude_code::extract_json(&text)?;
+    if !v["chapters"].is_array() {
+        return msg("The coach's study answer had no chapters. Try again.");
+    }
+    Ok(v)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -147,6 +147,8 @@ pub struct TrainingStats {
     pub monthly_rate: Vec<MonthlyRate>,
     pub cards_due: u32,
     pub cards_total: u32,
+    /// Drills solved enough times to leave the rotation (they come back for rare re-tests).
+    pub cards_retired: u32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Type)]
@@ -163,7 +165,7 @@ pub struct MonthlyRate {
 #[serde(rename_all = "camelCase")]
 pub struct DrillCard {
     pub mistake: Mistake,
-    /// JSON-serialized ts-fsrs `Card`, or null for a brand-new card.
+    /// JSON-serialized schedule (`mistakeSchedule.ts`), or null for a brand-new card.
     pub card_json: Option<String>,
     /// True if this card targets one of the coach's current focus weaknesses.
     pub focus: bool,
@@ -493,4 +495,39 @@ pub struct DayActivity {
     pub drills: u32,
     pub puzzles: u32,
     pub games: u32,
+}
+
+/// A Coach-made Lichess study (build 12). `kind`: "mistakes" (one growing study),
+/// "opening" (one per opening you ask for, fed by your games) or "topic".
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct Study {
+    pub id: Option<i64>,
+    pub kind: String,
+    pub title: String,
+    /// What you asked for ("the Jobava London"), if anything.
+    pub topic: Option<String>,
+    /// Lichess study id once it exists there.
+    pub lichess_id: Option<String>,
+    /// For opening studies: UCI move prefixes (space separated) that mark a game as this opening.
+    pub signatures: Vec<String>,
+    /// "white"/"black" for opening studies.
+    pub side: Option<String>,
+    pub created_at: Option<String>,
+    pub updated_at: Option<String>,
+    /// Filled by `studies()`: chapters stored for this study.
+    pub chapter_count: u32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct StudyChapter {
+    pub id: Option<i64>,
+    pub study_id: i64,
+    /// Where it came from, unique per study: "mistake:12", "lesson:3", "game:<id>:<ply>".
+    pub source: String,
+    pub name: String,
+    pub pgn: String,
+    pub lichess_chapter_id: Option<String>,
+    pub created_at: Option<String>,
 }

@@ -225,7 +225,17 @@ fn main() {
             training_commands::training_latest_insight,
             training_commands::training_get_settings,
             training_commands::training_set_settings,
-            training_commands::training_tag_glossary
+            training_commands::training_tag_glossary,
+            training_commands::training_study_write,
+            training_commands::training_studies,
+            training_commands::training_study_save,
+            training_commands::training_study_delete,
+            training_commands::training_study_chapters,
+            training_commands::training_study_save_chapter,
+            training_commands::training_study_delete_chapter,
+            training_commands::training_study_candidates,
+            training_commands::training_study_games,
+            training_commands::training_retired_mistakes
         ))
         .events(tauri_specta::collect_events!(
             BestMovesPayload,
