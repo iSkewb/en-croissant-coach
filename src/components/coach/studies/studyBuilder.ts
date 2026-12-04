@@ -610,19 +610,17 @@ async function openingFromStats(
                     .map((_, i) => i)
                     .filter((i) => (i - firstMineIndex(side)) % 2 === 0),
                 share_of_games: pct(line.weight),
-                stats: line.stats
-                    .slice(0, s.moves.length)
-                    .map((m, i) =>
-                        m
-                            ? {
-                                  index: i,
-                                  san: m.san,
-                                  played: pct(m.share),
-                                  score_for_player: pct(m.score),
-                                  games: m.games,
-                              }
-                            : null,
-                    ),
+                stats: line.stats.slice(0, s.moves.length).map((m, i) =>
+                    m
+                        ? {
+                              index: i,
+                              san: m.san,
+                              played: pct(m.share),
+                              score_for_player: pct(m.score),
+                              games: m.games,
+                          }
+                        : null,
+                ),
                 alternatives: s.wrong.map((w) => {
                     const alt = line.alternatives.find((a) => a.index === w.index)!;
                     return {
