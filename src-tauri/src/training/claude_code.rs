@@ -19,6 +19,8 @@ use tokio::{io::AsyncWriteExt, process::Command};
 use super::{msg, TResult, TrainingError};
 
 const TIMEOUT: Duration = Duration::from_secs(240);
+/// Research calls (web search + fetch) take longer.
+const WEB_TIMEOUT: Duration = Duration::from_secs(600);
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Usage {
@@ -85,9 +87,11 @@ fn friendly_error(text: &str) -> TrainingError {
     }
 }
 
-/// The arguments used for every call (exposed for tests).
-pub fn args(model: &str, effort: &str, system: &str) -> Vec<String> {
-    [
+/// The arguments used for every call (exposed for tests). `web`: allow only WebSearch and
+/// WebFetch (Lichess studies research their sources); otherwise no tools at all.
+pub fn args(model: &str, effort: &str, system: &str, web: bool) -> Vec<String> {
+    let tools = if web { "WebSearch,WebFetch" } else { "" };
+    let mut a: Vec<String> = [
         "-p",
         "--output-format",
         "json",
@@ -96,7 +100,7 @@ pub fn args(model: &str, effort: &str, system: &str) -> Vec<String> {
         "--effort",
         effort,
         "--tools",
-        "",
+        tools,
         "--strict-mcp-config",
         "--setting-sources",
         "",
@@ -107,7 +111,12 @@ pub fn args(model: &str, effort: &str, system: &str) -> Vec<String> {
     ]
     .iter()
     .map(|s| s.to_string())
-    .collect()
+    .collect();
+    if web {
+        a.push("--allowedTools".into());
+        a.push("WebSearch,WebFetch".into());
+    }
+    a
 }
 
 /// Parse `claude -p --output-format json` output.
@@ -138,13 +147,14 @@ pub async fn run(
     effort: &str,
     system: &str,
     prompt: &str,
+    web: bool,
 ) -> TResult<(String, Usage)> {
     // Empty scratch folder so no project files or CLAUDE.md are picked up.
     let workdir = std::env::temp_dir().join("en-croissant-coach-cc");
     std::fs::create_dir_all(&workdir)?;
 
     let mut cmd = Command::new(exe);
-    cmd.args(args(model, effort, system))
+    cmd.args(args(model, effort, system, web))
         .current_dir(&workdir)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
@@ -160,7 +170,8 @@ pub async fn run(
         stdin.write_all(prompt.as_bytes()).await?;
         stdin.shutdown().await?;
     }
-    let out = tokio::time::timeout(TIMEOUT, child.wait_with_output())
+    let limit = if web { WEB_TIMEOUT } else { TIMEOUT };
+    let out = tokio::time::timeout(limit, child.wait_with_output())
         .await
         .map_err(|_| TrainingError::Msg("Claude Code took too long to answer.".into()))??;
     let stdout = String::from_utf8_lossy(&out.stdout);
@@ -207,8 +218,11 @@ mod tests {
 
     #[test]
     fn args_disable_tools_and_context() {
-        let a = args("haiku", "low", "sys");
+        let a = args("haiku", "low", "sys", false);
         let s = a.join(" ");
+        assert!(!s.contains("WebSearch"));
+        let w = args("sonnet", "low", "sys", true).join(" ");
+        assert!(w.contains("--tools WebSearch,WebFetch") && w.contains("--allowedTools WebSearch,WebFetch"));
         for f in ["--tools", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence", "--system-prompt"] {
             assert!(s.contains(f), "missing {f}");
         }

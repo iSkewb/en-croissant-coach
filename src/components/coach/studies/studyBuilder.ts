@@ -1,4 +1,4 @@
-// Makes Coach's Lichess studies (build 12): picks material, has Claude write the lesson text,
+// Makes Coach's Lichess studies (builds 12-13): picks material, has Claude write the lesson text,
 // checks lines with Stockfish, and sends chapters to Lichess.
 //
 // Studies on Lichess (all private):
@@ -10,9 +10,13 @@ import { INITIAL_FEN } from "chessops/fen";
 import {
     createStudy,
     deleteChapter,
+    EXPLORER_RATINGS,
+    explorerPosition,
     importChapter,
     LichessAuthError,
     listChapters,
+    wikibooksText,
+    wikibooksUrl,
 } from "@/utils/lichess/studies";
 import { getWinChance } from "@/utils/score";
 import { type Mistake, type Study, type StudyChapter, training } from "@/utils/training";
@@ -24,7 +28,9 @@ import {
     playSanLine,
     type Side,
     sanLineToUci,
+    uciToSan,
 } from "./studyPgn";
+import { buildOpeningLines, type OpeningLine } from "./openingLines";
 
 export const MISTAKES_TITLE = "Coach: My mistakes";
 export const WEEKLY_CHAPTERS = 8;
@@ -42,6 +48,7 @@ type ExplainAnswer = {
         key: string;
         name?: string;
         intro?: string;
+        hint?: string;
         move_comments?: Record<string, string>;
         wrong_comment?: string;
         outro?: string;
@@ -102,6 +109,7 @@ export function mergeExplain(specs: ChapterSpec[], answer: ExplainAnswer): Chapt
             intro: c.intro?.trim()
                 ? `${s.intro ? `${s.intro.split(".")[0]}. ` : ""}${c.intro.trim()}`
                 : s.intro,
+            hint: c.hint?.trim() || s.hint,
             comments,
             wrong: s.wrong.map((w, i) =>
                 i === 0 && c.wrong_comment
@@ -174,11 +182,21 @@ type CreateAnswer = {
         fen?: string | null;
         moves?: string[];
         intro?: string;
+        hint?: string;
         move_comments?: Record<string, string>;
         wrong?: { index: number; san: string; comment: string }[];
         outro?: string;
+        sources?: Source[];
     }[];
 };
+
+type Source = { title?: string; url?: string };
+
+function cleanSources(list: Source[] | undefined): { title: string; url: string }[] {
+    return (list ?? [])
+        .filter((x): x is { title?: string; url: string } => !!x?.url && /^https?:\/\//.test(x.url))
+        .map((x) => ({ title: (x.title ?? "").trim() || x.url, url: x.url.trim() }));
+}
 
 export type PlannedStudy = {
     kind: "opening" | "topic";
@@ -200,6 +218,8 @@ export function parseCreateAnswer(answer: CreateAnswer, stamp: string): PlannedS
         fen: c.fen && c.fen.trim() ? c.fen.trim() : null,
         moves: c.moves ?? [],
         intro: c.intro,
+        hint: c.hint,
+        sources: cleanSources(c.sources),
         comments: Object.fromEntries(
             Object.entries(c.move_comments ?? {})
                 .map(([k, v]) => [Number(k), v] as [number, string])
@@ -271,12 +291,27 @@ export async function sendChapters(
     progress: Progress = () => {},
 ): Promise<SendResult> {
     const failed: string[] = [];
-    const built = specs
-        .map((spec) => ({ spec, built: buildChapterPgn(spec) }))
-        .filter(({ spec, built }) => {
-            if ("error" in built) failed.push(`${spec.name}: ${built.error}`);
-            return !("error" in built);
-        }) as { spec: ChapterSpec; built: { pgn: string } }[];
+    const items: PgnChapter[] = [];
+    for (const spec of specs) {
+        const b = buildChapterPgn(spec);
+        if ("error" in b) failed.push(`${spec.name}: ${b.error}`);
+        else items.push({ source: spec.source, name: spec.name, side: spec.side, pgn: b.pgn });
+    }
+    const res = await sendPgnChapters(token, study, items, progress);
+    return { ...res, failed: [...failed, ...res.failed] };
+}
+
+export type PgnChapter = { source: string; name: string; side: Side; pgn: string };
+
+/** Send ready PGN chapters (Interactive lesson unless `mode` says otherwise). */
+export async function sendPgnChapters(
+    token: string,
+    study: Study,
+    built: PgnChapter[],
+    progress: Progress = () => {},
+    mode: "gamebook" | "normal" = "gamebook",
+): Promise<SendResult> {
+    const failed: string[] = [];
     if (built.length === 0) return { study, sent: 0, failed };
 
     let { study: st, created } = await ensureLichessStudy(token, study);
@@ -289,13 +324,14 @@ export async function sendChapters(
 
     const importedIds: string[] = [];
     let sent = 0;
-    for (const [n, { spec, built: b }] of built.entries()) {
+    for (const [n, spec] of built.entries()) {
         progress(`Sending chapter ${n + 1} of ${built.length} to Lichess…`);
         let ref;
         try {
-            ref = await importChapter(token, st.lichessId!, b.pgn, {
+            ref = await importChapter(token, st.lichessId!, spec.pgn, {
                 name: spec.name,
                 orientation: spec.side,
+                mode,
             });
         } catch (e) {
             if (e instanceof LichessAuthError) throw e;
@@ -305,9 +341,10 @@ export async function sendChapters(
                     ...st,
                     lichessId: null,
                 }));
-                ref = await importChapter(token, st.lichessId!, b.pgn, {
+                ref = await importChapter(token, st.lichessId!, spec.pgn, {
                     name: spec.name,
                     orientation: spec.side,
+                    mode,
                 });
             } else {
                 failed.push(`${spec.name}: ${String(e)}`);
@@ -320,7 +357,7 @@ export async function sendChapters(
             studyId: st.id!,
             source: spec.source,
             name: spec.name,
-            pgn: b.pgn,
+            pgn: spec.pgn,
             lichessChapterId: ref.id,
             createdAt: null,
         });
@@ -405,7 +442,214 @@ export async function growOpeningStudies(
     return total;
 }
 
-/** "Make me a lesson on…": Claude designs it, Stockfish checks it, Lichess gets it. */
+// ---------- opening studies from Lichess statistics ----------
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+/** Index of your first move in a line from the start position. */
+function firstMineIndex(side: Side) {
+    return side === "white" ? 0 : 1;
+}
+
+/** Chapter skeletons for opening lines; popular-but-worse moves become "wrong" branches. */
+export function openingSpecs(lines: OpeningLine[], side: Side, stamp: string): ChapterSpec[] {
+    return lines.map((l, n) => {
+        const comments: Record<number, string> = {};
+        return {
+            source: `opening:${stamp}:${n + 1}`,
+            name: `Line ${n + 1}: ${l.sans.slice(-4).join(" ")}`.slice(0, 60),
+            side,
+            fen: null,
+            moves: l.sans,
+            intro: `Played in about ${pct(l.weight)} of games at your level once the opening is on the board.`,
+            comments,
+            wrong: l.alternatives.map((a) => {
+                const best = l.stats[a.index];
+                return {
+                    index: a.index,
+                    san: a.move.san,
+                    comment: `${a.move.san} is played in ${pct(a.move.share)} of games at your level but scores ${pct(a.move.score)} for you${best ? `, against ${pct(best.score)} for ${best.san}` : ""}.`,
+                };
+            }),
+        };
+    });
+}
+
+type LinesAnswer = {
+    chapters?: {
+        key: string;
+        name?: string;
+        intro?: string;
+        hint?: string;
+        move_comments?: Record<string, string>;
+        wrong_comments?: Record<string, string>;
+        outro?: string;
+        sources?: Source[];
+    }[];
+};
+
+/** Lichess analysis board with the explorer open, at a line's end position. */
+export function explorerUrl(fen: string) {
+    return `https://lichess.org/analysis/standard/${fen.replace(/ /g, "_")}#explorer`;
+}
+
+/** Merge Claude's words into opening chapters; always cite the explorer and any Wikibooks page used. */
+export function mergeLines(
+    specs: ChapterSpec[],
+    answer: LinesAnswer,
+    given: Record<string, { title: string; url: string }[]>,
+): ChapterSpec[] {
+    const byKey = new Map((answer.chapters ?? []).map((c) => [c.key, c]));
+    return specs.map((s) => {
+        const c = byKey.get(s.source);
+        const first = firstMineIndex(s.side);
+        const mine = (i: number) =>
+            Number.isInteger(i) && i >= first && i < s.moves.length && (i - first) % 2 === 0;
+        const comments: Record<number, string> = { ...s.comments };
+        for (const [k, v] of Object.entries(c?.move_comments ?? {}))
+            if (mine(Number(k)) && v) comments[Number(k)] = v;
+        const wrongText = c?.wrong_comments ?? {};
+        const own = cleanSources(c?.sources).filter(
+            (x) => !(given[s.source] ?? []).some((g) => g.url === x.url),
+        );
+        return {
+            ...s,
+            name: c?.name?.trim() ? c.name.trim().slice(0, 60) : s.name,
+            intro: c?.intro?.trim() ? `${c.intro.trim()} ${s.intro ?? ""}`.trim() : s.intro,
+            hint: c?.hint?.trim() || s.hint,
+            comments,
+            wrong: s.wrong.map((w) =>
+                wrongText[String(w.index)]?.trim()
+                    ? { ...w, comment: `${wrongText[String(w.index)].trim()} ${w.comment}` }
+                    : w,
+            ),
+            outro: c?.outro?.trim() || s.outro,
+            sources: [...own.slice(0, 3), ...(given[s.source] ?? [])].slice(0, 5),
+        };
+    });
+}
+
+/** Opening study: lines from Lichess statistics, checked by Stockfish, words from Claude + sources. */
+async function openingFromStats(
+    token: string,
+    side: Side,
+    signature: { sans: string[]; ucis: string[] },
+    analyse: Analyse,
+    progress: Progress,
+): Promise<{ specs: ChapterSpec[]; dropped: number }> {
+    progress(
+        `Reading Lichess games at your level (${EXPLORER_RATINGS[0]}-${EXPLORER_RATINGS.at(-1)! + 199})…`,
+    );
+    let calls = 0;
+    const lines = await buildOpeningLines(
+        async (ucis) => {
+            calls++;
+            if (calls % 5 === 0)
+                progress(`Reading Lichess games at your level (${calls} positions)…`);
+            try {
+                return await explorerPosition(token, ucis);
+            } catch (e) {
+                if (e instanceof LichessAuthError) throw e;
+                return null;
+            }
+        },
+        side,
+        signature,
+        { maxLines: 8, extraPlies: 8, maxRequests: 40 },
+    );
+    if (lines.length === 0)
+        throw new Error("Lichess's opening explorer had no games for that opening at your level.");
+
+    const stamp = Date.now().toString(36);
+    const skeletons = openingSpecs(lines, side, stamp);
+    const checked: ChapterSpec[] = [];
+    for (const [n, spec] of skeletons.entries()) {
+        progress(`Checking line ${n + 1} of ${skeletons.length} with Stockfish…`);
+        const ok = await checkSpec(spec, analyse, 2);
+        if (ok) checked.push(ok);
+    }
+    if (checked.length === 0) return { specs: [], dropped: skeletons.length };
+
+    // Wikibooks opening theory for the positions on the lines (shortest first, shared ones once).
+    progress("Reading Wikibooks opening theory…");
+    const prefixes = new Map<string, string[]>();
+    for (const s of checked)
+        for (let k = signature.sans.length; k <= s.moves.length; k++)
+            prefixes.set(s.moves.slice(0, k).join(" "), s.moves.slice(0, k));
+    const wiki = new Map<string, string>();
+    for (const sans of [...prefixes.values()].sort((a, b) => a.length - b.length).slice(0, 16)) {
+        const text = await wikibooksText(sans, 1200);
+        if (text) wiki.set(sans.join(" "), text);
+    }
+
+    const given: Record<string, { title: string; url: string }[]> = {};
+    const material = {
+        side,
+        opening_moves: signature.sans,
+        level: `Lichess blitz/rapid/classical games rated ${EXPLORER_RATINGS.join(", ")}`,
+        chapters: checked.map((s) => {
+            const line = lines.find((l) => s.moves.every((m, i) => l.sans[i] === m))!;
+            const pages = [...wiki.keys()]
+                .filter((k) => s.moves.join(" ").startsWith(k))
+                .map((k) => ({
+                    moves: k.split(" ").length,
+                    url: wikibooksUrl(k.split(" ")),
+                    text: wiki.get(k)!,
+                }));
+            const end = playSanLine(INITIAL_FEN, s.moves)!.end;
+            given[s.source] = [
+                ...pages
+                    .slice(-1)
+                    .map((p) => ({ title: "Wikibooks Chess Opening Theory", url: p.url })),
+                { title: "Lichess opening explorer", url: explorerUrl(end) },
+            ];
+            return {
+                key: s.source,
+                moves: s.moves,
+                player_move_indexes: s.moves
+                    .map((_, i) => i)
+                    .filter((i) => (i - firstMineIndex(side)) % 2 === 0),
+                share_of_games: pct(line.weight),
+                stats: line.stats
+                    .slice(0, s.moves.length)
+                    .map((m, i) =>
+                        m
+                            ? {
+                                  index: i,
+                                  san: m.san,
+                                  played: pct(m.share),
+                                  score_for_player: pct(m.score),
+                                  games: m.games,
+                              }
+                            : null,
+                    ),
+                alternatives: s.wrong.map((w) => {
+                    const alt = line.alternatives.find((a) => a.index === w.index)!;
+                    return {
+                        index: w.index,
+                        san: w.san,
+                        played: pct(alt.move.share),
+                        score_for_player: pct(alt.move.score),
+                    };
+                }),
+                wikibooks: pages,
+            };
+        }),
+    };
+    progress("Claude is reading sources and writing the lessons…");
+    let answer: LinesAnswer = {};
+    try {
+        answer = JSON.parse(await training.studyWrite("lines", JSON.stringify(material)));
+    } catch (e) {
+        progress(`Claude couldn't write the text (${String(e)}); using the statistics instead.`);
+    }
+    return {
+        specs: mergeLines(checked, answer, given),
+        dropped: skeletons.length - checked.length,
+    };
+}
+
+/** "Make me a lesson on…": openings from Lichess statistics, topics designed by Claude; Stockfish checks all. */
 export async function requestStudy(
     token: string,
     request: string,
@@ -426,21 +670,46 @@ export async function requestStudy(
         await training.studyWrite("create", JSON.stringify(material)),
     ) as CreateAnswer;
     const plan = parseCreateAnswer(answer, Date.now().toString(36));
+    const sig = plan.kind === "opening" ? playSanLine(INITIAL_FEN, answer.signature ?? []) : null;
 
-    progress("Checking every line with Stockfish…");
-    const checked: ChapterSpec[] = [];
-    for (const [n, spec] of plan.specs.entries()) {
-        progress(`Checking line ${n + 1} of ${plan.specs.length} with Stockfish…`);
-        const ok = await checkSpec(spec, analyse, spec.fen ? 1 : 2);
-        if (ok) checked.push(ok);
+    let checked: ChapterSpec[] = [];
+    let dropped = 0;
+    if (plan.kind === "opening") {
+        if (!sig || sig.sans.length < 2)
+            throw new Error(
+                "Couldn't work out the moves of that opening. Try naming it with a move or two.",
+            );
+        ({ specs: checked, dropped } = await openingFromStats(
+            token,
+            plan.side,
+            { sans: sig.sans, ucis: sig.ucis },
+            analyse,
+            progress,
+        ));
+    } else {
+        for (const [n, spec] of plan.specs.entries()) {
+            progress(`Checking line ${n + 1} of ${plan.specs.length} with Stockfish…`);
+            const ok = await checkSpec(spec, analyse, spec.fen ? 1 : 2);
+            if (ok) checked.push(ok);
+        }
+        dropped = plan.specs.length - checked.length;
     }
-    const dropped = plan.specs.length - checked.length;
     if (checked.length === 0) {
         throw new Error(
             "None of the lines passed the Stockfish check. Try asking a bit differently.",
         );
     }
 
+    const study = await findOrNewStudy(plan, request);
+    const res = await sendChapters(token, study, checked, progress);
+    if (plan.kind === "opening") await growOpeningStudies(token, progress).catch(() => 0);
+    return { ...res, dropped };
+}
+
+async function findOrNewStudy(
+    plan: { kind: "opening" | "topic"; title: string; side: Side; signatures: string[] },
+    topic: string | null,
+): Promise<Study> {
     const all = await training.studies();
     const existing =
         plan.kind === "opening" && plan.signatures.length
@@ -450,12 +719,14 @@ export async function requestStudy(
                       s.side === plan.side &&
                       sameOpening(s.signatures, plan.signatures),
               )
-            : undefined;
+            : plan.kind === "topic"
+              ? all.find((s) => s.kind === "topic" && s.title === plan.title)
+              : undefined;
     const study: Study = existing ?? {
         id: null,
         kind: plan.kind,
         title: plan.title,
-        topic: request,
+        topic,
         lichessId: null,
         signatures: plan.signatures,
         side: plan.side,
@@ -464,9 +735,108 @@ export async function requestStudy(
         chapterCount: 0,
     };
     if (!study.id) study.id = await training.studySave(study);
-    const res = await sendChapters(token, study, checked, progress);
-    if (plan.kind === "opening") await growOpeningStudies(token, progress).catch(() => 0);
-    return { ...res, dropped };
+    return study;
+}
+
+/** "Send to Lichess" from the line editor: one repertoire line, checked by Stockfish. */
+export async function sendRepLine(
+    token: string,
+    /** A repertoire line: UCI moves from the start, space separated. */
+    line: { name: string; side: Side; moves: string },
+    analyse: Analyse,
+    progress: Progress = () => {},
+): Promise<SendResult> {
+    progress("Checking the line with Stockfish…");
+    const ucis = line.moves.trim().split(/\s+/).filter(Boolean);
+    const sans = uciToSan(INITIAL_FEN, ucis);
+    const played = sans.length === ucis.length ? playSanLine(INITIAL_FEN, sans) : null;
+    if (!played) throw new Error("That line has an illegal move.");
+    const spec: ChapterSpec = {
+        source: `rep:${line.side}:${played.ucis.join(" ")}`,
+        name: line.name.slice(0, 60) || "Repertoire line",
+        side: line.side,
+        fen: null,
+        moves: played.sans,
+        intro: `Your repertoire line: ${line.name}. Play your moves.`,
+        comments: {},
+        wrong: [],
+    };
+    const checked = (await checkSpec(spec, analyse, 1)) ?? spec;
+    const lost = checked.moves.length < spec.moves.length;
+    const toSend = lost
+        ? {
+              ...checked,
+              outro: `Stockfish stopped the line here: your next move in the repertoire (${spec.moves[checked.moves.length]}) loses ground.`,
+          }
+        : checked;
+    const sigs = [played.ucis.slice(0, Math.min(6, played.ucis.length)).join(" ")];
+    const all = await training.studies();
+    const study =
+        all.find(
+            (s) => s.kind === "opening" && s.side === line.side && sameOpening(s.signatures, sigs),
+        ) ??
+        (await findOrNewStudy(
+            { kind: "topic", title: "Coach: My repertoire", side: line.side, signatures: [] },
+            "repertoire",
+        ));
+    return sendChapters(token, study, [toSend], progress);
+}
+
+// ---------- your own PGN (a book or course you own) ----------
+
+/** Split a PGN file into games, with a chapter name and board side for each. */
+export function splitPgn(text: string, fileName: string): PgnChapter[] {
+    const games = text
+        .replace(/\r\n?/g, "\n")
+        .split(/\n\s*\n(?=\[)/)
+        .map((g) => g.trim())
+        .filter((g) => /\S/.test(g.replace(/^\[.*\]$/gm, "")));
+    return games.map((pgn, n) => {
+        const tag = (k: string) => pgn.match(new RegExp(`^\\[${k} "([^"]*)"\\]`, "m"))?.[1]?.trim();
+        const white = tag("White");
+        const black = tag("Black");
+        const players =
+            white && black && white !== "?" && black !== "?" ? `${white} - ${black}` : "";
+        const name = tag("ChapterName") || tag("Event") || players || `${fileName} ${n + 1}`;
+        const orientation = tag("Orientation");
+        const fen = tag("FEN");
+        const side: Side =
+            orientation === "black" || (!orientation && fen?.split(" ")[1] === "b")
+                ? "black"
+                : "white";
+        return {
+            source: `pgn:${fileName}:${n + 1}`,
+            name: name.slice(0, 60),
+            side,
+            pgn: `${pgn}\n`,
+        };
+    });
+}
+
+/** Make a private study from your own PGN file. */
+export async function importPgnStudy(
+    token: string,
+    fileName: string,
+    text: string,
+    interactive: boolean,
+    progress: Progress = () => {},
+): Promise<SendResult & { total: number }> {
+    const base = fileName.replace(/\.pgn$/i, "").trim() || "Imported";
+    const all = splitPgn(text, base);
+    if (all.length === 0) throw new Error("No games found in that file.");
+    const chapters = all.slice(0, MAX_CHAPTERS);
+    const study = await findOrNewStudy(
+        { kind: "topic", title: `Coach: ${base}`.slice(0, 60), side: "white", signatures: [] },
+        `pgn:${fileName}`,
+    );
+    const res = await sendPgnChapters(
+        token,
+        study,
+        chapters,
+        progress,
+        interactive ? "gamebook" : "normal",
+    );
+    return { ...res, total: all.length };
 }
 
 /** Engine adapter for `checkSpec`. */

@@ -76,6 +76,12 @@ impl Backend {
 
     /// One prompt in, text out. Returns (text, input tokens, output tokens).
     async fn complete(&self, system: &str, user: &str, max_tokens: u32) -> TResult<(String, u64, u64)> {
+        self.complete_with(system, user, max_tokens, false).await
+    }
+
+    /// Like `complete`, optionally with web search + fetch (Claude Code: WebSearch/WebFetch
+    /// tools; API: the server-side web_search / web_fetch tools).
+    async fn complete_with(&self, system: &str, user: &str, max_tokens: u32, web: bool) -> TResult<(String, u64, u64)> {
         match self {
             Backend::ClaudeCode { exe, model } => {
                 // Keep the CLI's system prompt to one line; the real instructions go in the
@@ -87,27 +93,42 @@ impl Backend {
                     "low",
                     "You are a concise chess coach. Follow the instructions in the message exactly.",
                     &prompt,
+                    web,
                 )
                 .await?;
                 Ok((text, u.input_tokens + u.cache_read_tokens, u.output_tokens))
             }
             Backend::Api { key, model } => {
-                let body = json!({
-                    "model": model,
-                    "max_tokens": max_tokens,
-                    "system": system,
-                    "messages": [{ "role": "user", "content": user }],
-                });
-                let resp = call_api(key, body).await?;
-                let text = resp["content"]
-                    .as_array()
-                    .map(|b| b.iter().filter_map(|x| x["text"].as_str()).collect::<String>())
-                    .unwrap_or_default();
-                Ok((
-                    text,
-                    resp["usage"]["input_tokens"].as_u64().unwrap_or(0),
-                    resp["usage"]["output_tokens"].as_u64().unwrap_or(0),
-                ))
+                let mut messages = vec![json!({ "role": "user", "content": user })];
+                let (mut text, mut input, mut output) = (String::new(), 0u64, 0u64);
+                // Server tools can pause a long turn (`pause_turn`); continue it a few times.
+                for _ in 0..4 {
+                    let mut body = json!({
+                        "model": model,
+                        "max_tokens": max_tokens,
+                        "system": system,
+                        "messages": messages,
+                    });
+                    if web {
+                        body["tools"] = json!([
+                            { "type": "web_search_20260209", "name": "web_search", "max_uses": 6 },
+                            { "type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 6 },
+                        ]);
+                    }
+                    let resp = call_api(key, body).await?;
+                    input += resp["usage"]["input_tokens"].as_u64().unwrap_or(0);
+                    output += resp["usage"]["output_tokens"].as_u64().unwrap_or(0);
+                    text = resp["content"]
+                        .as_array()
+                        .map(|b| b.iter().filter(|x| x["type"] == "text").filter_map(|x| x["text"].as_str()).collect::<String>())
+                        .unwrap_or_default();
+                    if resp["stop_reason"] == "pause_turn" {
+                        messages.push(json!({ "role": "assistant", "content": resp["content"].clone() }));
+                        continue;
+                    }
+                    break;
+                }
+                Ok((text, input, output))
             }
         }
     }
@@ -418,41 +439,72 @@ for an improving club player (about 750 rapid) who wants the why behind moves. E
 position from the player's own games: `moves` is the engine-checked line in SAN starting from `fen`, \
 the player's moves are at even indexes (0, 2, 4...), `wrong` is the move the player actually played \
 with the engine's refutation. Use ONLY those moves and the given facts; never invent pieces, squares, \
-moves or tactics. Plain text, no markdown, SAN exactly as given.\n\
+moves or tactics. Plain text, no markdown, SAN exactly as given, no line breaks inside a text.\n\
 For every chapter return: name (max 40 chars, what the lesson teaches, e.g. 'Loose knight on c6'); \
 intro (1-2 sentences: what the position is about, asking the player to find the move); \
+hint (one short nudge that does not give the move away, e.g. 'Which black piece has no defender?'); \
 move_comments (object: index -> 1 sentence, for each player move index in `moves`, explaining why it works); \
 wrong_comment (1-2 sentences: why the natural move from the game fails, citing the refutation); \
 outro (2 sentences: the plan from here, then a line starting 'Rule:' with one habit to remember).\n\
-Answer with JSON only: {\"chapters\":[{\"key\":...,\"name\":...,\"intro\":...,\"move_comments\":{\"0\":...},\
+Answer with JSON only: {\"chapters\":[{\"key\":...,\"name\":...,\"intro\":...,\"hint\":...,\"move_comments\":{\"0\":...},\
 \"wrong_comment\":...,\"outro\":...}]}";
 
-const STUDY_CREATE_SYSTEM: &str = "You design a Lichess interactive study (gamebook) on a topic an \
-improving club player (about 750 rapid) asked for. Return 8 to 10 chapters that build on each other: \
-main ideas first, then typical replies, traps and plans. Each chapter is a line of real, standard \
-moves in SAN from the starting position (or from `fen` when the topic is not an opening, e.g. an \
-endgame or tactic theme; then give a legal FEN). The player plays `side`; their moves are checked by \
-Stockfish and a chapter is cut at the first move that is not close to best, so prefer sound main lines. \
-Lines: 6 to 20 plies. Plain text, no markdown.\n\
+const STUDY_CREATE_SYSTEM: &str = "A club player (about 750 rapid) asked for a Lichess interactive study \
+(gamebook). Decide what it is.\n\
+OPENING (any named opening, system, gambit or variation): return only metadata, no chapters; the app \
+chooses the lines from Lichess game statistics. `signature` = the SAN moves from the start that \
+define it, 3 to 8 plies, as usually played (e.g. Jobava London: d4 d5 Nc3 Nf6 Bf4). `side` = the \
+colour the player plays in it (the side that chooses this opening).\n\
+TOPIC (endgames, tactics, plans, anything else): return 6 to 8 chapters. Research first with web \
+search: prefer Lichess studies and blog posts, Lichess Practice, Chess.com articles, Wikipedia and \
+Wikibooks. Base every explanation on what you read and list those pages in `sources` (title + URL, \
+only pages you actually opened). Each chapter is a position (`fen`, a legal FEN, or null for the \
+start) and a line of real moves in SAN; the player plays `side` and every one of their moves is \
+checked by Stockfish, the chapter is cut at the first move that is not close to best. Lines 3 to 12 \
+plies. Plain text, no markdown, no line breaks inside a text.\n\
 Return JSON only:\n\
 {\"kind\":\"opening\" or \"topic\",\"title\":\"max 60 chars\",\"side\":\"white\" or \"black\",\
-\"signature\":[\"SAN moves from the start that identify this opening, 3 to 8 plies; [] for a topic\"],\
-\"chapters\":[{\"name\":\"max 40 chars\",\"fen\":null,\"moves\":[\"d4\",\"d5\"],\
-\"intro\":\"1-2 sentences on the idea\",\"move_comments\":{\"<index>\":\"1 sentence on why\"},\
-\"wrong\":[{\"index\":<index of a player move>,\"san\":\"a tempting legal alternative\",\
-\"comment\":\"why it is worse\"}],\"outro\":\"the plan, then 'Rule:' one habit\"}]}\n\
-Comment at least every player move that carries an idea; include 0 to 2 `wrong` entries per chapter.";
+\"signature\":[\"SAN\"...] (opening only, else []),\
+\"chapters\":[] (topic only: [{\"name\":\"max 40 chars\",\"fen\":null,\"moves\":[\"SAN\"],\
+\"intro\":\"1-2 sentences on the idea\",\"hint\":\"one nudge that doesn't give the move away\",\
+\"move_comments\":{\"<index>\":\"1 sentence on why\"},\
+\"wrong\":[{\"index\":<index of a player move>,\"san\":\"a tempting legal alternative\",\"comment\":\"why it is worse\"}],\
+\"outro\":\"the plan, then 'Rule:' one habit\",\"sources\":[{\"title\":\"...\",\"url\":\"https://...\"}]}])}";
+
+const STUDY_LINES_SYSTEM: &str = "You write the words for a Lichess interactive study (gamebook) on an \
+opening, for a club player (about 750 rapid) who wants the why behind moves. The lines are fixed: \
+they were chosen from Lichess games at the player's level (`stats`: how often each move is played \
+and how it scores) and every one of the player's moves was checked by Stockfish. Do not change or add \
+moves. `wikibooks` holds the Wikibooks opening-theory text for some positions on the lines (with its \
+URL). Research further with web search: Lichess studies and blog posts, Chess.com articles, Wikipedia. \
+Ground every explanation in those sources and the stats; when a source says something about a \
+position, use it; never invent tactics. Cite the pages you used per chapter in `sources` (title + URL; \
+only pages you actually opened or that were given to you). Plain text, no markdown, SAN exactly as \
+given, no line breaks inside a text.\n\
+Per chapter (by `key`): name (max 40 chars, the idea or the opponent's setup, e.g. 'When Black plays ...c5'); \
+intro (1-2 sentences: what this line is about); hint (one short nudge for the first move to find, \
+not giving it away); move_comments (object: index -> 1 sentence for each player move index in \
+`moves` that carries an idea; you may mention how often the opponent's previous move is played at \
+this level); wrong_comments (object: index -> 1-2 sentences for each entry of `alternatives`, why \
+that popular move is worse, using its stats); outro (the plan from the end position, then 'Rule:' \
+with one habit); sources.\n\
+Answer with JSON only: {\"chapters\":[{\"key\":...,\"name\":...,\"intro\":...,\"hint\":...,\
+\"move_comments\":{\"0\":...},\"wrong_comments\":{\"2\":...},\"outro\":...,\
+\"sources\":[{\"title\":...,\"url\":...}]}]}";
 
 /// Ask Claude for study lesson text. `mode` "explain": chapters come from the player's games and
-/// Claude writes the words. "create": Claude designs a study on a requested topic; the app
-/// then checks every line with Stockfish before anything is sent.
+/// Claude writes the words. "create": Claude classifies the request; for a topic it designs the
+/// chapters with web research. "lines": opening lines chosen from Lichess statistics; Claude
+/// writes the words with web research and Wikibooks text. The app checks every line with
+/// Stockfish before anything is sent.
 pub async fn write_study(backend: &Backend, store_path: &Path, mode: &str, material: &Value) -> TResult<Value> {
-    let system = match mode {
-        "explain" => STUDY_EXPLAIN_SYSTEM,
-        "create" => STUDY_CREATE_SYSTEM,
+    let (system, web, max_tokens) = match mode {
+        "explain" => (STUDY_EXPLAIN_SYSTEM, false, 8000),
+        "create" => (STUDY_CREATE_SYSTEM, true, 12000),
+        "lines" => (STUDY_LINES_SYSTEM, true, 12000),
         _ => return msg("unknown study mode"),
     };
-    let (text, i, o) = backend.complete(system, &material.to_string(), 8000).await?;
+    let (text, i, o) = backend.complete_with(system, &material.to_string(), max_tokens, web).await?;
     log_usage(store_path, "study", backend, i, o);
     let v = super::claude_code::extract_json(&text)?;
     if !v["chapters"].is_array() {

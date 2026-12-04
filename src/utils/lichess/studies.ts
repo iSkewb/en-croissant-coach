@@ -46,7 +46,8 @@ async function request(
                 body = new URLSearchParams(init.form).toString();
             }
             if (init.accept) headers.Accept = init.accept;
-            const res = await fetchImpl(`${BASE}${path}`, { method: init.method, headers, body });
+            const url = path.startsWith("https://") ? path : `${BASE}${path}`;
+            const res = await fetchImpl(url, { method: init.method, headers, body });
             if (res.status === 429 && attempt < 2) {
                 await sleep(61_000);
                 continue;
@@ -104,12 +105,12 @@ export async function createStudy(token: string, name: string): Promise<string> 
     return data.id;
 }
 
-/** Add one Interactive-lesson chapter. Returns the new chapter. */
+/** Add one chapter (an Interactive lesson unless `mode` is "normal"). Returns the new chapter. */
 export async function importChapter(
     token: string,
     studyId: string,
     pgn: string,
-    opts: { name: string; orientation: "white" | "black" },
+    opts: { name: string; orientation: "white" | "black"; mode?: "gamebook" | "normal" },
 ): Promise<StudyChapterRef> {
     const res = await request(token, `/api/study/${studyId}/import-pgn`, {
         method: "POST",
@@ -117,7 +118,7 @@ export async function importChapter(
             pgn,
             name: opts.name.slice(0, 100),
             orientation: opts.orientation,
-            mode: "gamebook",
+            mode: opts.mode ?? "gamebook",
         },
     });
     const data = (await res.json()) as { chapters: StudyChapterRef[]; error?: string | null };
@@ -169,4 +170,93 @@ export async function studyExists(token: string, studyId: string): Promise<boole
 
 export function studyUrl(studyId: string, chapterId?: string | null) {
     return `${BASE}/study/${studyId}${chapterId ? `/${chapterId}` : ""}`;
+}
+
+// ---------- Opening explorer (Lichess games at your level) ----------
+
+export type ExplorerMove = {
+    uci: string;
+    san: string;
+    white: number;
+    draws: number;
+    black: number;
+};
+export type ExplorerPosition = {
+    white: number;
+    draws: number;
+    black: number;
+    moves: ExplorerMove[];
+    opening?: { eco: string; name: string } | null;
+};
+
+/** Lichess rating groups around a ~750 Chess.com rapid player (roughly 1000-1500 on Lichess). */
+export const EXPLORER_RATINGS = [1000, 1200, 1400];
+
+/** Moves played from a position (UCI moves from the start) in Lichess blitz/rapid/classical games. */
+export async function explorerPosition(
+    token: string,
+    playUci: string[],
+): Promise<ExplorerPosition> {
+    const params = new URLSearchParams({
+        variant: "standard",
+        speeds: "blitz,rapid,classical",
+        ratings: EXPLORER_RATINGS.join(","),
+        moves: "8",
+        topGames: "0",
+        recentGames: "0",
+        play: playUci.join(","),
+    });
+    const res = await request(token, `https://explorer.lichess.org/lichess?${params}`, {
+        method: "GET",
+    });
+    return (await res.json()) as ExplorerPosition;
+}
+
+// ---------- Wikibooks opening theory ----------
+
+/** "Chess_Opening_Theory/1._d4/1...d5/2._Nc3" for SAN moves from the start. */
+export function wikibooksTitle(sans: string[]): string {
+    const parts = sans.map((san, i) => {
+        const n = Math.floor(i / 2) + 1;
+        return i % 2 === 0 ? `${n}._${san}` : `${n}...${san}`;
+    });
+    return ["Chess_Opening_Theory", ...parts].join("/");
+}
+
+export function wikibooksUrl(sans: string[]): string {
+    return `https://en.wikibooks.org/wiki/${wikibooksTitle(sans)}`;
+}
+
+/** Plain-text Wikibooks opening-theory page for a position, or null if there is none. */
+export async function wikibooksText(sans: string[], maxChars = 1500): Promise<string | null> {
+    const params = new URLSearchParams({
+        action: "query",
+        prop: "extracts",
+        explaintext: "1",
+        redirects: "1",
+        format: "json",
+        titles: wikibooksTitle(sans).replace(/_/g, " "),
+    });
+    try {
+        const res = await fetchImpl(`https://en.wikibooks.org/w/api.php?${params}`, {
+            method: "GET",
+            headers: apiHeaders(),
+        });
+        if (!res.ok) return null;
+        const data = (await res.json()) as {
+            query?: { pages?: Record<string, { missing?: string; extract?: string }> };
+        };
+        const page = Object.values(data.query?.pages ?? {})[0];
+        if (!page || page.missing !== undefined || !page.extract) return null;
+        const text = page.extract
+            .replace(
+                /==+[^=]*(References|Theory table|External links|See also)[^=]*==+[\s\S]*$/i,
+                "",
+            )
+            .replace(/\s+/g, " ")
+            .trim();
+        return text ? text.slice(0, maxChars) : null;
+    } catch {
+        return null;
+    }
 }

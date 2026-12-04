@@ -33,6 +33,11 @@ export type ChapterSpec = {
     comments: Record<number, string>;
     wrong: WrongMove[];
     outro?: string;
+    /** A nudge for the first move to find. Lichess's own hint box can't be set through its API,
+     *  so it goes at the end of the intro. */
+    hint?: string;
+    /** Pages the explanations are based on, listed at the end of the chapter. */
+    sources?: { title: string; url: string }[];
     /** Extra header, e.g. the game it came from. */
     annotator?: string;
 };
@@ -115,7 +120,20 @@ export function buildChapterPgn(spec: ChapterSpec): BuiltChapter {
     if (spec.fen) headers.push(["FEN", spec.fen], ["SetUp", "1"]);
 
     const tokens: string[] = [];
-    if (spec.intro) tokens.push(`{ ${clean(spec.intro)} }`);
+    const intro = [spec.intro, spec.hint ? `Stuck? Hint: ${spec.hint}` : undefined]
+        .filter((t): t is string => !!t && !!clean(t))
+        .map(clean)
+        .join(" ");
+    if (intro) tokens.push(`{ ${intro} }`);
+    const sources = (spec.sources ?? []).filter((x) => /^https?:\/\//.test(x.url)).slice(0, 5);
+    const outro = [
+        spec.outro,
+        sources.length
+            ? `Sources: ${sources.map((x) => `${clean(x.title || x.url)} ${x.url}`).join(" ; ")}`
+            : undefined,
+    ]
+        .filter((t): t is string => !!t && !!clean(t))
+        .join(" ");
 
     let turn = sideToMove(start);
     let n = fullmove(start);
@@ -126,7 +144,7 @@ export function buildChapterPgn(spec: ChapterSpec): BuiltChapter {
         needNumber = false;
 
         const isLast = i === main.sans.length - 1;
-        const comment = [spec.comments[i], isLast ? spec.outro : undefined]
+        const comment = [spec.comments[i], isLast ? outro : undefined]
             .filter((c): c is string => !!c && !!clean(c))
             .map(clean)
             .join(" ");
@@ -152,20 +170,8 @@ export function buildChapterPgn(spec: ChapterSpec): BuiltChapter {
     tokens.push("*");
 
     const head = headers.map(([k, v]) => `[${k} "${v.replace(/"/g, "'")}"]`).join("\n");
-    return { pgn: `${head}\n\n${wrap(tokens.join(" "))}\n`, moves: main.sans };
-}
-
-function wrap(text: string, width = 79): string {
-    const lines: string[] = [];
-    let line = "";
-    for (const word of text.split(" ")) {
-        if (line && line.length + 1 + word.length > width) {
-            lines.push(line);
-            line = word;
-        } else line = line ? `${line} ${word}` : word;
-    }
-    if (line) lines.push(line);
-    return lines.join("\n");
+    // One long line: Lichess keeps line breaks inside comments, so wrapping would split sentences.
+    return { pgn: `${head}\n\n${tokens.join(" ")}\n`, moves: main.sans };
 }
 
 /** How many of your moves a mistake chapter asks for (like the drill). */

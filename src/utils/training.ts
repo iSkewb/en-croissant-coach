@@ -365,7 +365,7 @@ export const training = {
     latestInsight: () => invoke<Insight | null>("training_latest_insight"),
     getSettings: () => invoke<CoachSettingsView>("training_get_settings"),
     setSettings: (update: CoachSettingsUpdate) => invoke<void>("training_set_settings", { update }),
-    studyWrite: (mode: "explain" | "create", materialJson: string) =>
+    studyWrite: (mode: "explain" | "create" | "lines", materialJson: string) =>
         invoke<string>("training_study_write", { mode, materialJson }),
     studies: () => invoke<Study[]>("training_studies"),
     studySave: (study: Study) => invoke<number>("training_study_save", { study }),

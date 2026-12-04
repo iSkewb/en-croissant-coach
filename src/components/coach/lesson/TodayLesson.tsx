@@ -44,6 +44,7 @@ import { TIME_CONTROLS } from "../playLogic";
 import { type Drill, nextDrill } from "../endgame/curriculum";
 import EndgameSession from "../endgame/EndgameSession";
 import OpeningsStep from "../openings/OpeningsStep";
+import { StudiesTodayLine } from "../studies/StudiesPage";
 import { counts as openingCounts, parseLine } from "../openings/repertoire";
 import { coachMessage, stepIntro } from "./coachVoice";
 import {
@@ -578,6 +579,8 @@ export default function TodayLesson({ onDataChanged }: { onDataChanged?: () => v
           <Text size="sm">{focus.rule}</Text>
         </Card>
       )}
+
+      <StudiesTodayLine />
 
       {plan.steps.length > 0 && (
         <Stack gap="xs">

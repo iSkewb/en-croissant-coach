@@ -18,6 +18,8 @@ import {
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { IconTrash } from "@tabler/icons-react";
+import { open } from "@tauri-apps/plugin-dialog";
+import { readTextFile } from "@tauri-apps/plugin-fs";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useAtom, useAtomValue } from "jotai";
 import { atomWithStorage } from "jotai/utils";
@@ -31,7 +33,9 @@ import {
   addMistakeChapters,
   engineAnalyse,
   growOpeningStudies,
+  importPgnStudy,
   requestStudy,
+  sendRepLine,
   weekKey,
 } from "./studyBuilder";
 
@@ -147,6 +151,91 @@ export function SendMistakeToLichess({ mistake }: { mistake: Mistake }) {
   );
 }
 
+/** Line editor: send this repertoire line to your opening study on Lichess (Stockfish-checked). */
+export function SendLineToLichess({
+  line,
+  disabled,
+}: {
+  line: { name: string; side: "white" | "black"; moves: string };
+  disabled?: boolean;
+}) {
+  const login = useLichessLogin();
+  const enginePath = useEnginePath();
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<string | null>(null);
+  if (!login.token || login.canWriteStudies === false) return null;
+  if (done)
+    return (
+      <Anchor size="sm" onClick={() => openUrl(done)}>
+        Sent. Open on Lichess
+      </Anchor>
+    );
+  return (
+    <Tooltip
+      label={
+        enginePath
+          ? "Adds this line as a chapter you can practise"
+          : "Add Stockfish under Engines first"
+      }
+    >
+      <Button
+        variant="light"
+        loading={busy}
+        disabled={disabled || !enginePath}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            const r = await sendRepLine(login.token!, line, engineAnalyse(enginePath!));
+            if (r.study.lichessId) setDone(studyUrl(r.study.lichessId));
+            if (r.failed.length) notifications.show({ color: "red", message: r.failed.join("\n") });
+          } catch (e) {
+            notifications.show({
+              color: "red",
+              title: "Couldn't send to Lichess",
+              message: errorText(e),
+            });
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        Send to Lichess
+      </Button>
+    </Tooltip>
+  );
+}
+
+/** Today screen: a line when a Coach study got new chapters in the last week. */
+export function StudiesTodayLine() {
+  const [study, setStudy] = useState<Study | null>(null);
+  useEffect(() => {
+    Promise.resolve()
+      .then(() => training.studies())
+      .then((all) => {
+        const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+        const recent = all.find(
+          (s) =>
+            s.lichessId &&
+            s.chapterCount > 0 &&
+            s.updatedAt &&
+            Date.parse(`${s.updatedAt.replace(" ", "T")}Z`) > weekAgo,
+        );
+        setStudy(recent ?? null);
+      })
+      .catch(() => setStudy(null));
+  }, []);
+  if (!study) return null;
+  return (
+    <Text size="sm">
+      New on Lichess this week: {study.title} ({study.chapterCount} chapter
+      {study.chapterCount === 1 ? "" : "s"}).{" "}
+      <Anchor size="sm" onClick={() => openUrl(studyUrl(study.lichessId!))}>
+        Practise it
+      </Anchor>
+    </Text>
+  );
+}
+
 export default function StudiesPage() {
   const login = useLichessLogin();
   const enginePath = useEnginePath();
@@ -158,6 +247,7 @@ export default function StudiesPage() {
   const [error, setError] = useState<string | null>(null);
   const [username, setUsername] = useState("");
   const [confirmId, setConfirmId] = useState<number | null>(null);
+  const [interactive, setInteractive] = useState(true);
 
   const reload = useCallback(() => {
     training
@@ -307,6 +397,50 @@ export default function StudiesPage() {
               }
             >
               Add my newest mistakes now
+            </Button>
+          </Group>
+        </Stack>
+      </Card>
+
+      <Card withBorder>
+        <Stack gap="xs">
+          <Title order={5}>Your own PGN</Title>
+          <Text size="sm" c="dimmed">
+            Have a course or book as a PGN file? Coach makes it a private study, one chapter per
+            game (up to 64).
+          </Text>
+          <Group>
+            <Switch
+              label="Interactive lesson (you play the moves)"
+              checked={interactive}
+              onChange={(e) => setInteractive(e.currentTarget.checked)}
+            />
+            <Button
+              size="xs"
+              variant="light"
+              disabled={!ready || busy}
+              onClick={async () => {
+                const file = (await open({
+                  multiple: false,
+                  filters: [{ name: "PGN file", extensions: ["pgn"] }],
+                })) as string | null;
+                if (!file) return;
+                const name = file.split(/[\\/]/).pop() ?? "Imported.pgn";
+                run(async (token) => {
+                  setStatus("Reading the file…");
+                  const text = await readTextFile(file);
+                  const r = await importPgnStudy(token, name, text, interactive, setStatus);
+                  if (r.study.lichessId)
+                    openUrl(studyUrl(r.study.lichessId)).catch(() => undefined);
+                  const extra =
+                    r.total > r.sent
+                      ? ` (${r.total - r.sent} not sent: Lichess allows 64 chapters, or a game didn't import)`
+                      : "";
+                  return `${r.study.title}: ${r.sent} chapter${r.sent === 1 ? "" : "s"} sent${extra}.`;
+                });
+              }}
+            >
+              Import PGN file
             </Button>
           </Group>
         </Stack>

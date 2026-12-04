@@ -63,7 +63,7 @@ export function useLichessLogin(): LichessLogin {
                     },
                 ];
             });
-        });
+        }).catch(() => undefined);
     }, [setSessions]);
 
     const connect = useCallback(async (username: string) => {

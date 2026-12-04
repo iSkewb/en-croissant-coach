@@ -19,6 +19,7 @@ import { positionFromFen } from "@/utils/chessops";
 import { coachIngestSettingsAtom, formatEval, type RepLine, training } from "@/utils/training";
 import { pickEngine } from "../autoAnalyze";
 import { MistakeBoard } from "../MistakeBoard";
+import { SendLineToLichess } from "../studies/StudiesPage";
 import { fenAfter, movesText, type Side, sanList } from "./repertoire";
 
 type Suggestion = { uci: string; san: string; cp: number; mate: number | null };
@@ -197,6 +198,14 @@ export default function LineEditor({
           <Button onClick={save} disabled={!endsOnYourMove} loading={saving}>
             Save line
           </Button>
+          <SendLineToLichess
+            line={{
+              name: name.trim() || movesText(sans.slice(0, 6)),
+              side,
+              moves: moves.join(" "),
+            }}
+            disabled={!endsOnYourMove}
+          />
           <Button variant="subtle" color="gray" onClick={onCancel}>
             Cancel
           </Button>
