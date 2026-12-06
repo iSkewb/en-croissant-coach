@@ -455,7 +455,14 @@ OPENING (any named opening, system, gambit or variation): return only metadata, 
 chooses the lines from Lichess game statistics. `signature` = the SAN moves from the start that \
 define it, 3 to 8 plies, as usually played (e.g. Jobava London: d4 d5 Nc3 Nf6 Bf4). `side` = the \
 colour the player plays in it (the side that chooses this opening).\n\
-TOPIC (endgames, tactics, plans, anything else): return 6 to 8 chapters. Research first with web \
+A request about a theme within a named opening (e.g. 'middlegame plans in the London') is a TOPIC \
+set in positions from that opening, not an OPENING.\n\
+TOPIC (endgames, tactics, plans, anything else): return 6 to 8 chapters. Unless the request names an \
+opening or `use_my_openings` is true, the topic is general: do not frame it around any one opening; \
+choose classic illustrative positions (well-known master games, textbook examples) from a variety \
+of openings and pawn structures, and keep the title opening-free. When `use_my_openings` is true, \
+prefer positions that arise from the player's openings (`player.plays`, `repertoire`) where they \
+fit the topic. Research first with web \
 search: prefer Lichess studies and blog posts, Lichess Practice, Chess.com articles, Wikipedia and \
 Wikibooks. Base every explanation on what you read and list those pages in `sources` (title + URL, \
 only pages you actually opened). Each chapter is a position (`fen`, a legal FEN, or null for the \

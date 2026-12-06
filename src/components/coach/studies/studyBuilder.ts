@@ -647,23 +647,38 @@ async function openingFromStats(
     };
 }
 
+/**
+ * What Claude sees when planning a study. The player's openings are left out unless asked for:
+ * a general topic ("pawn strategy", "middlegame plans") should use classic positions from many
+ * openings, not drift into the London. A request that names an opening still gets that opening.
+ */
+export async function createMaterial(request: string, useMyOpenings: boolean) {
+    const material: Record<string, unknown> = {
+        request,
+        player: { rating: "about 750 rapid" },
+        use_my_openings: useMyOpenings,
+    };
+    if (useMyOpenings) {
+        const lines = await training.repLines().catch(() => []);
+        material.player = {
+            rating: "about 750 rapid",
+            plays: "London System as White, Scandinavian (3...Qa5) as Black",
+        };
+        material.repertoire = lines.slice(0, 40).map((l) => ({ side: l.side, name: l.name }));
+    }
+    return material;
+}
+
 /** "Make me a lesson on…": openings from Lichess statistics, topics designed by Claude; Stockfish checks all. */
 export async function requestStudy(
     token: string,
     request: string,
     analyse: Analyse,
     progress: Progress = () => {},
+    options: { useMyOpenings?: boolean } = {},
 ): Promise<SendResult & { dropped: number }> {
     progress("Claude is planning the study…");
-    const lines = await training.repLines().catch(() => []);
-    const material = {
-        request,
-        player: {
-            rating: "about 750 rapid",
-            plays: "London System as White, Scandinavian (3...Qa5) as Black",
-        },
-        repertoire: lines.slice(0, 40).map((l) => ({ side: l.side, name: l.name })),
-    };
+    const material = await createMaterial(request, options.useMyOpenings ?? false);
     const answer = JSON.parse(
         await training.studyWrite("create", JSON.stringify(material)),
     ) as CreateAnswer;
