@@ -45,6 +45,8 @@ export const studySettingsAtom = atomWithStorage("coach-study-settings", {
   day: 1,
   lastWeek: "",
   lastGrow: "",
+  /** Tie general topics to your London / Scandinavian (off: classic positions from any opening). */
+  useMyOpenings: false,
 });
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -338,6 +340,16 @@ export default function StudiesPage() {
               Make study
             </Button>
           </Group>
+          <Switch
+            size="xs"
+            label="Use my openings for general topics (London, Scandinavian)"
+            checked={settings.useMyOpenings ?? false}
+            onChange={(e) => {
+              const useMyOpenings = e.currentTarget.checked;
+              setSettings((s) => ({ ...s, useMyOpenings }));
+            }}
+            disabled={busy}
+          />
           {!enginePath && (
             <Text size="xs" c="dimmed">
               Add Stockfish under Engines first: every line is checked before it's sent.
@@ -514,7 +526,9 @@ export default function StudiesPage() {
     const text = request.trim();
     if (!enginePath || !text) return;
     run(async (token) => {
-      const r = await requestStudy(token, text, engineAnalyse(enginePath), setStatus);
+      const r = await requestStudy(token, text, engineAnalyse(enginePath), setStatus, {
+        useMyOpenings: settings.useMyOpenings ?? false,
+      });
       setRequest("");
       const extra =
         r.dropped > 0
