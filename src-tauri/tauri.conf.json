@@ -68,10 +68,13 @@
       ]
     },
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDdGOTBFNjg2MzFGM0RDODUKUldTRjNQTXhodWFRZjc2MTNVeXRONGJkRjdGUXlCeW1MSlZESUczT0U4eE5hKzBmY3M2S0U2L0oK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERFNEU5MjM0MUU1MjI2Q0UKUldUT0psSWVOSkpPM2lmM3BScUtDVFd2d1dPUHRnZXFZME5Ua1QrUGlveHlXYVVrcWw2aXdYMXQK",
       "endpoints": [
-        "https://www.encroissant.org/updates"
-      ]
+        "https://github.com/iSkewb/en-croissant-coach/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
     }
   },
   "app": {

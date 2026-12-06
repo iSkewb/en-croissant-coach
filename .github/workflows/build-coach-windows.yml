@@ -31,6 +31,23 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      # Each build gets its own version (0.16.<run number>) so the in-app updater can tell
+      # builds apart. Updater files are signed only when the signing key secret is set.
+      - name: Set build version and updater signing
+        shell: bash
+        env:
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const c = JSON.parse(fs.readFileSync(p, "utf8"));
+            c.version = "0.16.${{ github.run_number }}";
+            c.bundle.createUpdaterArtifacts = process.env.HAS_KEY === "true";
+            fs.writeFileSync(p, JSON.stringify(c, null, 2));
+            console.log("version", c.version, "updater artifacts", c.bundle.createUpdaterArtifacts);
+          '
+
       - name: Build installer and publish release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -38,10 +55,14 @@ jobs:
           AIX_EXTENSION_TARGET: windows_amd64
           AIX_EXTENSION_FORCE_DOWNLOAD: "1"
           CI: false
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
           tagName: coach-build-${{ github.run_number }}
           releaseName: "En Croissant Coach — build ${{ github.run_number }}"
           releaseBody: "Download the `_x64-setup.exe` below and run it. Windows may show a SmartScreen warning because the app isn't code-signed: click **More info → Run anyway**."
           releaseDraft: false
-          prerelease: true
+          # Not a pre-release, so "latest" points at the newest build for the in-app updater.
+          prerelease: false
+          includeUpdaterJson: true
           args: "--bundles nsis"

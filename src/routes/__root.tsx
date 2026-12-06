@@ -124,18 +124,16 @@ function RootLayout() {
   const updateInProgress = useRef(false);
   const checkForUpdates = useCallback(async () => {
     if (updateInProgress.current) return;
-    if (import.meta.env.VITE_COACH_BUILD !== "false") {
-      // Custom Coach build: official updates would overwrite the Coach features.
-      await message("Updates are turned off in this custom build. Rebuild from GitHub to update.");
-      return;
-    }
     updateInProgress.current = true;
     try {
       const update = await check();
       if (update) {
-        const yes = await ask("Do you want to install the new version now?", {
-          title: "New version available",
-        });
+        const yes = await ask(
+          `Coach build ${update.version.split(".").pop()} is ready. Install it now?`,
+          {
+            title: "Coach update available",
+          },
+        );
         if (yes) {
           await update.downloadAndInstall();
           await relaunch();

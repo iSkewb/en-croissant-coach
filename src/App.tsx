@@ -120,14 +120,16 @@ declare module "@tanstack/react-router" {
 }
 
 const checkForUpdates = async () => {
-  // Custom Coach build: never offer the official update, it would replace this version.
-  if (import.meta.env.VITE_COACH_BUILD !== "false") return;
+  // Coach checks its own GitHub releases (see tauri.conf.json), never the official app's.
   try {
     const update = await check();
     if (update) {
-      const yes = await ask("Do you want to install the new version now?", {
-        title: "New version available",
-      });
+      const yes = await ask(
+        `Coach build ${update.version.split(".").pop()} is ready. Install it now?`,
+        {
+          title: "Coach update available",
+        },
+      );
       if (yes) {
         await update.downloadAndInstall();
         await relaunch();
