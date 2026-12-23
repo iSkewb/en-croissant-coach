@@ -27,9 +27,13 @@ import {
 import {
     altKey,
     checkTry,
+    ended,
+    lineFen,
+    onCourse,
     runSteps,
     scoreOf,
     shuffled,
+    yourTurn,
 } from "@/components/coach/learn/readerLogic";
 import { TAG_LABELS } from "@/utils/training";
 
@@ -76,6 +80,23 @@ describe("format", () => {
         expect(checkTry(t, 0, "d5d6").kind).toBe("illegal");
         expect(checkTry(t, 2, "c7a8")).toMatchObject({ kind: "right", done: true });
     });
+    test("reads positions to play out", () => {
+        const [p] = parseLessons(
+            "x",
+            "== a | A | 1\nB 7k/8/8/8/8/8/8/R3K3 w - - 0 1\nP win mate | Mate.\nW So.\nP hold 8 | Hold.",
+        );
+        expect(p.steps[0]).toMatchObject({ kind: "play", goal: "win", moves: null, why: "So." });
+        expect(p.steps[1]).toMatchObject({ kind: "play", goal: "hold", moves: 8, side: "white" });
+    });
+    test("judges a game by what is left of the advantage", () => {
+        expect(onCourse("win", 900, 700)).toBe(true);
+        expect(onCourse("win", 900, 0)).toBe(false);
+        expect(onCourse("hold", 0, -60)).toBe(true);
+        expect(onCourse("hold", 0, -400)).toBe(false);
+        expect(ended("7k/5Q2/6K1/8/8/8/8/8 b - - 0 1")).toBe("draw");
+        expect(ended("7k/6Q1/6K1/8/8/8/8/8 b - - 0 1")).toBe("mate");
+        expect(ended(START_FEN)).toBeNull();
+    });
     test("a check holds only the exercises, and options keep their order", () => {
         expect(runSteps(l, true).map((s) => s.index)).toEqual([1, 2]);
         expect(scoreOf({ 1: true, 2: false })).toBe(50);
@@ -104,6 +125,23 @@ describe("the library", () => {
                     expect(new Set(s.options).size, s.question).toBe(s.options.length);
             }
             for (const t of c.tags) expect(TAG_LABELS, `${c.id}: ${t}`).toHaveProperty(t);
+        }
+    });
+    test("every chapter is hands-on: you play moves, not only read them", () => {
+        for (const c of chapters) {
+            const l = loadLesson(c.id)!;
+            let moves = 0;
+            for (const s of l.steps) {
+                if (s.kind === "try") moves += Math.ceil(s.solution.length / 2);
+                if (s.kind === "play") {
+                    moves += s.moves ?? 10;
+                    expect(s.why, `${c.id}: ${s.prompt}`).not.toBe("");
+                }
+                if (s.kind === "read" && s.fen)
+                    for (let k = 0; k < s.line.length; k++)
+                        if (yourTurn(lineFen(s.fen, s.line, k), s.side)) moves++;
+            }
+            expect(moves, c.id).toBeGreaterThanOrEqual(c.track === "games" ? 2 : 6);
         }
     });
     test("each book has chapters, and a chapter can be cut out of its book", () => {

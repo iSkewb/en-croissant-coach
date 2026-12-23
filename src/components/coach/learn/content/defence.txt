@@ -10,6 +10,9 @@ T Good defence starts with an honest look. What exactly is the threat? If there 
 T There are five ways to meet a threat: move away, protect, block, capture the attacker, or make a bigger threat. Go through all five before you choose.
 M Your king is under attack. Which trades do you look for? | Queens first, then their most active attacker | Pawns | Your rook for a knight
 W Without queens, most attacks lose their point.
+B r1bqkb1r/p4ppp/2p2n2/nB2p1N1/8/8/PPPP1PPP/RNBQK2R w KQkq - 0 1
+P hold 8 | Both your minor pieces are loose. Stay calm and stay level.
+W Move the attacked piece to a square where it still does something.
 R Name the threat. Then go through move, protect, block, capture, counter.
 R Trade queens when your king is in trouble.
 
@@ -23,6 +26,9 @@ L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 Be7 Qd2 O-O O-O-O d5
 T White prepares g4 and h4. Black hits back in the centre with ...d5. If the centre opens, White's king is not safe either, and the pawns that were meant to attack are left without a job.
 M When does a central break work against a wing attack? | When my pieces are ready to use the open lines | Always | Only if I am ahead in material
 W Break when your rooks and minor pieces are developed. Otherwise you open lines for them.
+B rnbq1rk1/1p2bppp/p3pn2/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R b - - 0 1
+P hold 8 | You are Black. Use the centre against the attack on the wing.
+W A break in the centre is the classic answer to a flank attack.
 R A wing attack is best met by a blow in the centre.
 
 == def-worse | Playing worse positions | 4 | 9
@@ -38,6 +44,9 @@ H Count the pawns and see who has the active king.
 W The rook was simply hanging. Always look for a tactic before you go into long defence.
 M You are clearly worse with a bad structure and a safe king. What gives the best chance? | Keep pieces and complications on the board | Trade queens at once | Wait with king moves
 W A slow technical loss is comfortable for the opponent. Set problems.
+B 8/5pk1/6p1/7p/r6P/4PPP1/1R4K1/8 b - - 0 1
+P hold 8 | A pawn down in a rook ending. Hold it.
+W Keep the rook active and the king near the pawns.
 R Pawn down: trade pawns.
 R Worse with chances: keep it complicated. Worse with a bad king: trade queens.
 
@@ -55,6 +64,9 @@ H Stay next to the corner.
 W The king goes back and forth between g8 and h8. If White takes both squares away, it is stalemate.
 M Which pawns make the bishop useless? | Rook pawns whose promotion square is the other colour than the bishop | All rook pawns | Central pawns
 W With an a- or h-pawn, check the colour of the corner before you trade into the ending.
+B 7k/8/6K1/7P/8/5B2/8/8 b - - 0 1
+P hold 10 | A bishop and a pawn down. Hold the corner.
+W The wrong bishop cannot drive you out. Stay between h8 and g8.
 R Rook pawn plus bishop of the wrong colour: draw if the defending king reaches the corner.
 
 == def-prophylaxis | Prophylaxis: stopping their plan | 4 | 9
@@ -71,6 +83,9 @@ H Control the square b5.
 W Black's queenside is now harder to develop. The cost is the b4 square, which a black knight may use later. Every restraint costs something.
 M What is the difference between prophylaxis and passivity? | Prophylaxis stops a specific plan and improves my position | They are the same | Prophylaxis means waiting
 W You must be able to name the plan you are stopping.
+B r1bqkb1r/1p1n1ppp/p2ppn2/8/3NP3/2N1B3/PPP1BPPP/R2QK2R w KQkq - 0 1
+P hold 8 | Ask what Black wants before each move.
+W Stopping ...b5 for a moment costs one move and saves you many worries.
 R Ask every few moves: what would they do with a free move?
 
 == def-king-attack | Defending against a king attack | 3 | 10
@@ -93,6 +108,9 @@ O Nf6: White simply takes the knight, and h7 falls later.
 H Which move closes the bishop's line and leaves the king's pawns alone?
 W The f-pawn closes the diagonal for good. If White takes en passant, you take back with the knight, with tempo on the queen.
 T And when it is over: count. If the attacker has given something and you have survived, simplify. Give back a little if this ends the attack. A piece up with a safe king is better than a rook up with the king in the open.
+B r1bqkb1r/p4ppp/2p2n2/n3p1N1/8/8/PPPPBPPP/RNBQK2R b KQkq - 0 1
+P hold 8 | You are Black, a pawn down but ahead in development. Push the knight back and take over.
+W Development with threats is the best defence.
 R Take, trade, block, protect, run: in this order.
 R Move the pawns in front of your king only when nothing else works.
 R Give something back if that ends the attack.
@@ -116,6 +134,9 @@ O Qf3: That is no check, and White's king has only the rook on g2 left, which is
 H Give check.
 W Checks avoid stalemate. When the opponent has only a king, prefer them if you are not sure.
 T And the last tool is time. Play your moves in a lost position with the same rhythm as before. Do not show it and do not move quickly. If your opponent is short of time, a surprising but playable move is worth more than the best one.
+B 6k1/5ppp/8/8/8/5QP1/q4P1P/6K1 b - - 0 1
+P hold 8 | Equal queens, but your king has no window. Stay out of trouble.
+W Active queen and a window for the king: that is most of queen endings.
 R Lost position: keep the queens, look at his king, set one problem per move.
 R Winning position: expect tricks, look for stalemate, choose the plain way.
 
@@ -140,6 +161,9 @@ O Qf3: This looks at a8, but Black can answer ...Qb6 or block on the long diagon
 O b3: Also good, the chain breaks from the other side.
 H Attack b5 with development.
 W Development with an attack. If Black protects with ...a6, Nxb5 is possible because the a-pawn is pinned against the rook on a8.
+B rnbqkbnr/ppp2p1p/3p4/8/4PpNP/8/PPPP2P1/RNBQKB1R b KQkq - 0 1
+P hold 8 | You are Black in the King's Gambit. Develop, and don't hang on to the pawn.
+W Time is worth more than the f4 pawn.
 R Take the gambit pawn, then return it for time.
 R Every move spent on an extra pawn must be paid with a missing piece.
 
@@ -162,6 +186,9 @@ W Black gains space on the kingside. If White takes, he gets split pawns. Space 
 T And finally the principle of trades in endings: if you are worse, trade pawns, not pieces. The fewer pawns there are, the more positions are theoretical draws. If you are better, trade pieces and not pawns.
 M You are a pawn down in a knight ending with three pawns against four. Which trade do you want? | Pawns | Knights | None
 W Three against four becomes two against three, and one against two. One pawn against a knight may even be a draw, as you can give the knight for the last pawn.
+B 8/pR3pk1/6p1/7p/8/r5P1/5PKP/8 b - - 0 1
+P hold 8 | Keep your rook active and hold the balance.
+W An active rook made up for everything.
 R Active rook and a pawn less beats a passive rook and equal pawns.
 R Worse: trade pawns. Better: trade pieces.
 
@@ -184,6 +211,9 @@ W The threat is Qxf7 mate. The pawn blocks the queen's line to f7 and attacks he
 T For the clock there is a simple plan too. Use the opponent's time for general questions: plan, worst piece, his threats. Use your own time for calculation. Keep a third of the time for the last third of the game. If you play against bots without a clock, use a fixed limit of two minutes for normal moves and five for critical ones. Otherwise you train a way of thinking that you will not have later.
 M You have one minute left and an equal position. What kind of moves do you play? | Solid moves that protect everything and create no new problems | Sacrifices, to surprise him | None until you find the best one
 W In time trouble you need moves that are quick to check. The best move is of no use if you lose on time.
+B r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 1
+P hold 10 | Stop the mate, then do the blunder check on each of ten moves.
+W Ten safe moves in a row. That is what wins games at every level below master.
 R Checks, captures, threats of the opponent, before every move.
 R His time for plans, your time for calculation.
 R With little time: safe and simple.

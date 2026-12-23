@@ -18,6 +18,9 @@ Q The knight has just given a double check and the king stepped to h8. Finish th
 S Qg8+ Rxg8 Nf7#
 H Force a black piece onto g8.
 W The rook had to take the queen, because the knight protects g8. Now the king has no air at all.
+B 6k1/5ppp/8/8/8/1Q6/5PPP/3R2K1 w - - 0 1
+P win mate | A queen and a rook against a boxed-in king. Finish it.
+W His own pawns were his prison.
 R Queen check on the diagonal, double check with the knight, queen to g8, knight mates.
 
 == mate-anastasia | Anastasia's mate | 3 | 7
@@ -39,6 +42,9 @@ S Qxh7+ Kxh7 Rh3#
 O Rh3: Strong, but Black gets a move. Start with the most forcing one.
 H Sacrifice to remove the h-pawn.
 W The queen pulls the king onto the open file, and the knight has already taken g8 and g6 away.
+B 8/8/8/5k2/8/8/3QR3/6K1 w - - 0 1
+P win mate | Queen and rook in the open. Drive the king to the edge and mate.
+W One piece cuts him off, the other gives check.
 R Knight on e7, rook to the h-file. Count g6, g7 and g8 before you sacrifice.
 
 == mate-arabian | Arabian mate | 2 | 6
@@ -56,6 +62,9 @@ W The knight protects the rook and takes g8 away.
 B 7k/5R2/8/6N1/8/8/8/6K1 w - - 0 1
 M Rook on f7, knight on g5, king on h8. Which move gives mate? | Rh7+ is only check, because the king goes to g8 | Rf8+ is mate | Nf6 is mate
 W Rh7+ Kg8 and the king is out, because from g5 the knight does not guard g8. The same pieces on slightly different squares can fail, so learn the exact shape.
+B 7k/5R2/8/6N1/8/8/8/6K1 w - - 0 1
+P win mate | Rook and knight against a bare king in the corner. Bring your king and mate him.
+W The knight holds g8 and h7, and the rook gives mate next to the king.
 R Knight on f6 (or c6, c3, f3), rook next to the king on the seventh.
 
 == mate-boden | Boden's mate | 3 | 6
@@ -74,6 +83,9 @@ Q Open the diagonal with a sacrifice.
 S Qxc6+ bxc6 Ba6#
 H Take the pawn that shelters the king.
 W The queen forces the b-pawn off b7. That opens the a6-c8 diagonal and the pattern appears.
+B 8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1
+P win mate | Mate with two bishops. Take your time.
+W Side by side the bishops build a wall, and the king pushes from the other side.
 R King on c8 with d8 and d7 blocked: think of the two bishops.
 
 == mate-greek-pieces | Damiano, Lolli and Pillsbury | 3 | 8
@@ -98,6 +110,9 @@ B 5r1k/5p1p/8/8/8/2B5/8/6RK b - - 0 1
 A c3h8r g1g8
 M The bishop gives check on the long diagonal and the rook covers g8. Is this checkmate? | No, ...f6 blocks the check | Yes | Only if a queen protects the bishop
 W This shape is called Pillsbury's mate, and it only works when nothing can step onto the diagonal. If the f-pawn were pinned, blocked or gone, the game would be over.
+B 5k2/8/8/8/8/3Q1N2/8/6K1 w - - 0 1
+P win mate | Queen and knight against the king. Mate him.
+W The knight protects the queen next to the king.
 R Pawn on g6: queen to h7. Pawn on f6: queen to g7. Rook on the g-file: bishop on the long diagonal.
 
 == mate-opera | Opera mate and Morphy's mate | 2 | 9
@@ -142,6 +157,9 @@ Q Do it.
 S Qe6#
 H Two squares in front of the king.
 W The rooks block d8 and f8. The queen takes the rest.
+B 4k3/8/8/8/8/8/6Q1/4K3 w - - 0 1
+P win mate | Queen and king against king. Mate him on the edge.
+W Shrink the box, bring the king, and avoid stalemate.
 R Queen two squares in front of a king on the edge: count the side squares, that is all it needs.
 
 == mate-hunt | Driving the king out | 4 | 9
@@ -157,6 +175,9 @@ H Check on the long diagonal first. Then cut the king off from the seventh rank.
 W The rook on d7 takes the whole seventh rank and threatens Qf7 mate. Black has no useful check, so the quiet move wins faster than chasing.
 M You can check, or take away the king's last safe square with a quiet move. What matters? | Whether they have checks or defences after the quiet move | Checks are always better | Quiet moves are always better
 W If the opponent has no checks, a quiet net move is often decisive. If they do, stay forcing.
+B 5k2/6pp/8/8/8/8/Q2R2PP/6K1 w - - 0 1
+P win mate | Queen and rook hunt the king. Finish the job.
+W Take squares away and give checks only when they help.
 R Do not chase the king. Take away its squares.
 R Drive it toward your pieces, not away from them.
 
@@ -190,6 +211,9 @@ Q So?
 S Qxc8+
 H Check with the queen, the rook stands behind.
 W Mate is close: ...Qe8 is the only block, and the queen takes that too.
+B 3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1
+P win mate | Find the back-rank mate.
+W Two attackers on d8, one guard.
 R A window for your king is worth a move when heavy pieces are on the board.
 R Count attackers and guards of the back rank.
 R When the enemy queen leaves, look at his back rank first.
@@ -218,6 +242,9 @@ Q Finish without risk.
 S Ra8+ Kh7 Qb7+
 H First the check with the rook along the back rank.
 W Now the king runs along the h-file and the ladder continues: rook and queen take one file after the other.
+B 8/8/8/3k4/R7/7R/8/6K1 w - - 0 1
+P win mate | Climb the ladder to mate.
+W One rook holds the rank, the other checks on the next.
 R Hold one line, check on the next, swap.
 R If the king comes near the rook, go to the other end.
 
@@ -244,6 +271,9 @@ A d5e7 c2h7 d5f6
 T Picture three: the knight comes to f6 with check. If the g-pawn takes, the king's cover is gone. If the king goes to the corner, the queen takes on h7. Picture four: the knight comes to e7 with check, and then a queen or rook takes on h7. That one is Anastasia's mate if the king is on the h-file.
 M Black has a rook on f8 and pawns on f7, g7 and h7. Your queen looks at h7 and your knight is on e4. What do you look for? | A way for the knight to g5 or f6, with tempo if possible | A trade of queens | A pawn move on the queenside
 W Against a normal castled position the knight has two dream squares, g5 and f6. If it can get there with a threat, the attack often plays itself.
+B 6k1/5ppp/8/6N1/8/3Q4/5PPP/6K1 w - - 0 1
+P win mate | Queen and knight aim at h7. Finish the attack.
+W This pair is so strong because the knight covers what the queen cannot.
 R Knight on g5 and queen to h7: check this first in every position with a castled king.
 R The knight covers what the queen cannot reach. Bring both.
 
@@ -270,5 +300,8 @@ W The king has gone into the corner. The bishop on h7 is protected by the queen,
 T Train this in Pattern sprint. The clock is there so that you see the picture and don't calculate it. If you miss one, don't look at the solution first. Draw the box.
 M What is the most common reason for missing a mate in two? | The first move is quiet or gives something, and we only looked at normal checks | The board is too big | The opponent hides it
 W So search in order: checks, then captures near the king, then quiet moves that close the box.
+B 8/8/8/3k4/8/8/8/R3K2R w - - 0 1
+P win mate | Two rooks. Bring him to the edge and mate.
+W You need no king for this one.
 R Box, checks, smaller box, quiet move.
 R If a check gives the king new squares, it is usually the wrong one.

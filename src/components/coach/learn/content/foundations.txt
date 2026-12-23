@@ -23,6 +23,9 @@ H Which move adds a defender to f7 and tucks the king away?
 W Castling adds the rook to f7's defence. If White captures there, two minor pieces come off for a rook and a pawn, which favours Black at this stage.
 M You are about to move a knight that protects your bishop. What do you check first? | Whether the bishop is still protected after the knight leaves | Whether the knight can give a check later | Whether the bishop is pinned
 W Moving a defender is the hidden way to hang a piece. The piece you move is safe, but the one it was guarding falls.
+B r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1
+P hold 8 | You are Black. Before each move, look for pieces that can be taken.
+W Eight moves without a hanging piece. That alone wins many games.
 R Before every move ask: after this, what can they take?
 R Check two things: the square you move to, and what the piece was protecting.
 
@@ -51,6 +54,9 @@ H Checks come first. Look at the back rank.
 W The three pawns that shelter the king also trap it. Being behind on material does not matter if a check ends the game.
 M In what order do you look at candidate moves? | Checks, captures, threats, then quiet moves | Development, captures, checks | Threats, quiet moves, checks
 W Forcing moves come first because they are the easiest to calculate and the most expensive to miss.
+B r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1
+P hold 8 | Checks, captures, threats: look at all three before each move.
+W Soon you will do this without thinking about it.
 R Every move, both sides: checks, captures, threats.
 R A threat does not answer a checkmate. Deal with their most forcing move first.
 
@@ -76,6 +82,9 @@ Q Count attackers and defenders of the knight on d5.
 S Rxd5 Rxd5 Rxd5
 H Two against one.
 W Two attackers, one defender. White gives a rook and gets a knight and a rook, and the back rank stays covered by the pieces that are left.
+B r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 1
+P hold 8 | Count attackers and defenders before every capture.
+W You counted first and took afterwards.
 R To win a protected piece you need more attackers than defenders.
 R Capture with the cheapest piece first, and add up the price of the whole exchange.
 
@@ -100,6 +109,9 @@ W ...Nc6 protects e5 and develops. Next comes ...g6 or ...Nf6 with gain of time 
 B rnbqkbnr/ppp2ppp/8/3pp3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 3
 M Which is the best reason to move the same piece twice in the opening? | It wins something, or saves something | It looks active on the fifth rank | The opponent did it first
 W Rules give way to concrete gains. If a second move wins a pawn or saves a piece, play it. If it only looks active, develop another piece.
+B rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1
+P hold 8 | Play the opening by the rules: centre, pieces, castle.
+W If you castled within eight moves with your pieces out, that is a good opening.
 R Centre, minor pieces, castle, connect the rooks.
 R Move a piece twice only if it wins or saves something.
 
@@ -122,6 +134,9 @@ H Checks first.
 W Points do not matter when a king has no escape square.
 M You are a rook ahead. Which trades do you want? | Pieces, not pawns | Pawns, not pieces | None at all
 W Each pair of pieces that leaves makes your extra rook a bigger share of what is left. Keep pawns, because you need one to promote.
+B r4rk1/ppp2ppp/8/8/8/2B5/PPP2PPP/R2N1RK1 w - - 0 1
+P win 10 | Two pieces ahead for nothing? Count, then use them.
+W Extra pieces win when they attack the same thing together.
 R Ahead in material: trade pieces, keep pawns. Behind: trade pawns, keep pieces.
 R Compare the pieces as they stand, not only their numbers.
 
@@ -149,6 +164,9 @@ H Remove the active knight, then get safe.
 W Trading the knight leaves Black with a doubled pawn on d4 and no developed pieces. White castles and is comfortably ahead in development.
 M Your opponent makes a move that looks pointless. What do you do? | Look for its threat before continuing | Continue the plan quickly | Attack the piece that moved
 W Assume the move has a point until you have looked for one. If you find nothing, carry on with a clear head.
+B rnbqkb1r/pppp1ppp/5n2/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 0 1
+P hold 8 | After each of his moves, ask what it threatens.
+W He threatened e4 at once. You saw it.
 R After every move ask: what does it attack, what did it stop guarding, what line did it open?
 R If something is free, ask why before you take it.
 
@@ -170,6 +188,9 @@ B r1bq1rk1/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 6
 T After castling, leave the three pawns in front of the king alone unless you have a reason. Every pawn move leaves a square behind that can never be guarded by a pawn again.
 M Which pawn move in front of a castled king is often useful? | h3, to stop a pin and give the king an escape square | g4, to gain space | f3, to protect e4
 W h3 costs little. It stops ...Bg4 and prevents a back-rank mate later. g4 and f3 open lines to your own king.
+B r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQK2R w KQkq - 0 1
+P hold 8 | Get the king safe and finish your development.
+W A safe king lets you think about everything else.
 R Castle before the centre opens.
 R Leave the pawns in front of your king alone without a concrete reason.
 
@@ -189,6 +210,9 @@ W Each jump changes colour, so returning to the same colour takes two, four or s
 B 4k3/8/8/8/8/8/8/N3K3 w - - 0 1
 M A knight stands on a1. Which square can it reach in two moves? | c5 | d4 | a4
 W a1 to b3 to c5. d4 needs four moves, and a4 is the wrong colour. Practise this on the Knight routes game.
+B rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 0 1
+P hold 8 | You are Black. Say each move in notation before you play it.
+W In a few days you will see squares instead of counting them.
 R Say the coordinates of every move you play. Visualising is a trainable skill.
 
 == found-thinking | A thinking routine for every move | 1 | 9
@@ -211,6 +235,9 @@ W The knight closes the f-file and gets developed. White's queen stands on the s
 T Part three is the one that everybody skips. You have found a move, you like it, your hand is on the piece. Stop here. Look at the board as if you were him. This single second saves more rating points than any opening.
 M You found a strong move and you are very happy with it. What now? | Look at his checks and captures after it, then play | Play it quickly before you change your mind | Look for a more beautiful one
 W Joy is the moment at which blunders happen.
+B r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 0 1
+P hold 8 | Use the routine on every move: his move, my options, my move again.
+W Eight moves with the full routine. Do the same in your next game.
 R His move, my options, my move once more.
 R Do it on every move, the easy ones too.
 
@@ -238,6 +265,9 @@ O exd5: Fine, but Black gets his pawn back with an easy game.
 O Bg5: Black takes on e4 and has the better centre.
 H Which pawn has no protection?
 W Before you develop, look at what hangs. The e5 pawn was not protected.
+B r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR b KQkq - 0 1
+P hold 8 | You are Black and ahead in development. Keep it up.
+W Each piece came out once, and his queen had to move again.
 R Count: pieces out, castled, rook on a useful file.
 R Two ahead: open. Two behind: keep it closed.
 R Queen moves in the opening cost time.
@@ -261,6 +291,9 @@ H Which of Black's pieces is best, and which of yours can oppose it?
 W Your worst minor piece against his best. If you get this trade, you have won something without winning material.
 M You are a clear pawn up. Which trades do you want? | Pieces, but not all the pawns | Pawns, but not pieces | None
 W Fewer pieces means less risk and a stronger pawn. But you need pawns to win.
+B r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N1P/PPP2PP1/R1BQ1RK1 w - - 0 1
+P hold 8 | Before every trade ask the four questions.
+W A trade should give you something: material, space, structure or time.
 R Ahead or short of space: trade.
 R My worst piece for his best piece: always.
 R Offer the trade and let him decide.
@@ -284,6 +317,9 @@ Q One for the road: apply the routine.
 S Rxc3
 H What is free?
 W A free knight, and your king? Black has no piece left to reach your back rank. Now you may take it.
+B 6k1/5ppp/8/8/8/2R5/5PPP/6K1 w - - 0 1
+P win 8 | A rook up. Keep everything safe and go forward.
+W Winning a won game is a skill of its own. You just trained it.
 R Tactics, one chapter, one game: every session.
 R After each game write one sentence about a habit.
 R What you learn today shows up in two months.

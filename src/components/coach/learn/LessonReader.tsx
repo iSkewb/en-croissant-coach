@@ -12,7 +12,8 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import { IconBulb, IconCheck, IconX } from "@tabler/icons-react";
-import { useAtomValue } from "jotai";
+import { useAtom, useAtomValue } from "jotai";
+import { atomWithStorage } from "jotai/utils";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DrawShape } from "@lichess-org/chessground/draw";
 import type { Key } from "@lichess-org/chessground/types";
@@ -27,17 +28,33 @@ import {
 } from "@/utils/training";
 import classes from "../Coach.module.css";
 import { PuzzleSession } from "../CoachPuzzles";
-import { gradeMove, sameMove } from "../drillLogic";
+import { gradeMove, playUci, sameMove } from "../drillLogic";
 import { tzOffsetMinutes } from "../lesson/settings";
 import MistakeDrill from "../MistakeDrill";
-import { MistakeBoard } from "../MistakeBoard";
+import { MistakeBoard, uciToShape } from "../MistakeBoard";
 import { MoveList, PageHeader, plyOf } from "../ui";
 import { useCoachEnginePath } from "../useEnginePath";
 import { bookOf } from "./catalog";
 import alternatives from "./data/alternatives.json";
-import type { Lesson, Mark, QuizStep, ReadStep, TryStep } from "./format";
+import type { Lesson, Mark, PlayStep, QuizStep, ReadStep, TryStep } from "./format";
 import { finishRun, PASS, STAGES } from "./mastery";
-import { altKey, checkTry, runSteps, scoreOf, shuffled } from "./readerLogic";
+import {
+  altKey,
+  checkTry,
+  ended,
+  lineFen,
+  onCourse,
+  runSteps,
+  scoreOf,
+  showsMove,
+  shuffled,
+  yourTurn,
+} from "./readerLogic";
+
+/** Play the moves of a page yourself (the default), or watch them. */
+const playLinesAtom = atomWithStorage("coach-play-lines", true);
+
+const REPLY_MS = 450;
 
 const ALTERNATIVES = alternatives as Record<string, string[]>;
 
@@ -76,54 +93,346 @@ function ReadPage({
   onPrev: (() => void) | null;
   nextLabel: string;
 }) {
+  const [playing, setPlaying] = useAtom(playLinesAtom);
+  const n = step.fen ? step.line.length : 0;
+  const mineLeft = (from: number) =>
+    step.line.filter((_, k) => k >= from && yourTurn(lineFen(step.fen!, step.line, k), step.side))
+      .length;
+  /** How far the line is on the board, and how much of it you have already seen. */
   const [at, setAt] = useState(0);
+  const [seen, setSeen] = useState(0);
+  const [arrow, setArrow] = useState(false);
+  const [note, setNote] = useState<string | null>(null);
+  const [boardKey, setBoardKey] = useState(0);
   const touched = useRef(false);
-  const n = step.line.length;
+  const you = playing && n > 0 && mineLeft(0) > 0;
+  const fen = step.fen ? lineFen(step.fen, step.line, at) : null;
+  const turn = !!fen && you && at === seen && at < n && yourTurn(fen, step.side);
+  const revealed = !you || seen === n;
 
-  // Play the moves once, at a pace you can follow. Any click or key takes over.
+  // Your opponent's moves, or all of them when you only watch. Looking back pauses it.
   useEffect(() => {
-    if (at >= n || touched.current) return;
-    const t = setTimeout(() => setAt((k) => Math.min(n, k + 1)), at === 0 ? 500 : 700);
+    if (at >= n || at < seen || turn || (!you && touched.current)) return;
+    const t = setTimeout(
+      () => {
+        setAt(at + 1);
+        setSeen((k) => Math.max(k, at + 1));
+      },
+      at === 0 ? 500 : 700,
+    );
     return () => clearTimeout(t);
-  }, [at, n]);
+  }, [at, n, seen, turn, you]);
 
+  const limit = you ? seen : n;
   const go = (k: number) => {
     touched.current = true;
-    setAt(Math.max(0, Math.min(n, k)));
+    const to = Math.max(0, Math.min(limit, k));
+    setAt(to);
+    setSeen((x) => Math.max(x, to));
   };
   useArrows(
     () => (at > 0 ? go(at - 1) : onPrev?.()),
-    () => (at < n ? go(at + 1) : onNext()),
+    () => {
+      if (at < limit) go(at + 1);
+      else if (revealed) onNext();
+    },
   );
 
-  const fen = at === 0 ? step.fen : step.line[at - 1].fen;
+  function onMove(uci: string) {
+    const want = step.line[at];
+    if (!sameMove(uci, want.uci)) {
+      setBoardKey((k) => k + 1);
+      const tried = fen ? playUci(fen, uci)?.san : null;
+      setArrow(true);
+      setNote(`${tried ?? "That"} is not the move here. Play the one with the arrow.`);
+      return;
+    }
+    setArrow(false);
+    setNote(null);
+    setAt(at + 1);
+    setSeen(at + 1);
+  }
+
+  const show = turn && (arrow || showsMove(fen!));
+  const hint = show ? uciToShape(step.line[at].uci, "green") : null;
+  const left = mineLeft(seen);
   return (
     <div className={classes.study}>
       {fen && (
         <MistakeBoard
+          key={boardKey}
           fen={fen}
           orientation={step.side}
           lastMove={at > 0 ? step.line[at - 1].uci : null}
-          shapes={at === n ? step.marks.map(toShape) : []}
+          shapes={hint ? [hint] : at === n ? step.marks.map(toShape) : []}
+          onMove={turn ? onMove : undefined}
         />
       )}
       <div className={classes.side}>
-        {n > 0 && step.fen && (
+        {limit > 0 && step.fen && (
           <MoveList
-            sans={step.line.map((p) => p.san)}
+            sans={step.line.slice(0, limit).map((p) => p.san)}
             at={at}
             onSelect={go}
             startPly={plyOf(step.fen)}
           />
         )}
-        <Text className={classes.prose}>{step.text}</Text>
+        {revealed ? (
+          <Text className={classes.prose}>{step.text}</Text>
+        ) : (
+          <div aria-live="polite">
+            <Text className={classes.prose} fw={550}>
+              {show ? "Play the move" : "Find the next move"} for{" "}
+              {step.side === "white" ? "White" : "Black"}
+            </Text>
+            <Text c="dimmed" mt={4}>
+              {note ?? `${left} ${left === 1 ? "move" : "moves"} to go.`}
+            </Text>
+          </div>
+        )}
         <Group>
           {onPrev && (
             <Button variant="default" onClick={onPrev}>
               Back
             </Button>
           )}
-          <Button onClick={onNext}>{nextLabel}</Button>
+          {revealed ? (
+            <Button onClick={onNext}>{nextLabel}</Button>
+          ) : (
+            <>
+              {!show && (
+                <Button variant="default" onClick={() => setArrow(true)}>
+                  Show me
+                </Button>
+              )}
+              <Button
+                variant="subtle"
+                onClick={() => {
+                  touched.current = false;
+                  setPlaying(false);
+                }}
+              >
+                Just watch
+              </Button>
+            </>
+          )}
+          {!playing && n > 0 && mineLeft(0) > 0 && (
+            <Button
+              variant="subtle"
+              onClick={() => {
+                setPlaying(true);
+                setAt(0);
+                setSeen(0);
+              }}
+            >
+              Play the moves myself
+            </Button>
+          )}
+        </Group>
+      </div>
+    </div>
+  );
+}
+
+const MAX_MOVES = 60;
+
+/** Play the position on against the engine. Every move of yours is checked right away. */
+function PlayPage({
+  step,
+  enginePath,
+  onResult,
+  onNext,
+  nextLabel,
+}: {
+  step: PlayStep;
+  enginePath: string | null;
+  onResult: (clean: boolean) => void;
+  onNext: () => void;
+  nextLabel: string;
+}) {
+  const [state, setState] = useState<TryState>("solving");
+  const [sans, setSans] = useState<string[]>([]);
+  /** The board before your move, and what is on it now. */
+  const [base, setBase] = useState<{ fen: string; uci: string | null }>({
+    fen: step.fen,
+    uci: null,
+  });
+  const [board, setBoard] = useState(base);
+  const [boardKey, setBoardKey] = useState(0);
+  const [count, setCount] = useState(0);
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [arrow, setArrow] = useState<string | null>(null);
+  const [slips, setSlips] = useState(0);
+  const startCp = useRef<number | null>(null);
+  const alive = useRef(true);
+  const helped = useRef(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+
+  const finish = (text: string) => {
+    setNote({ ok: true, text });
+    setState("done");
+    onResult(!helped.current && slips <= 1);
+  };
+  const slip = (text: string) => {
+    setSlips((k) => k + 1);
+    setNote({ ok: false, text });
+    setState("wrong");
+  };
+
+  async function onMove(uci: string) {
+    if (state !== "solving" || !enginePath) return;
+    const mine = playUci(base.fen, uci);
+    if (!mine) return;
+    setBoard({ fen: mine.fen, uci });
+    setArrow(null);
+    setNote(null);
+    setState("thinking");
+    const end = ended(mine.fen);
+    if (end === "mate") {
+      setSans((l) => [...l, mine.san]);
+      return finish("Checkmate.");
+    }
+    if (end === "draw") {
+      if (step.goal === "win") return slip(`${mine.san} is a draw. You had more.`);
+      setSans((l) => [...l, mine.san]);
+      return finish("A draw. You held it.");
+    }
+    try {
+      if (startCp.current === null)
+        startCp.current = (await training.analyse(enginePath, step.fen, 14, 1))[0]?.cp ?? 0;
+      const [reply] = await training.analyse(enginePath, mine.fen, 14, 1);
+      if (!alive.current) return;
+      if (!reply?.pvUci[0]) throw new Error("no reply");
+      if (!onCourse(step.goal, startCp.current, -reply.cp))
+        return slip(
+          `${mine.san} lets it slip. The answer is ${reply.pvSan.slice(0, 3).join(" ")}. Take it back and look again.`,
+        );
+      const answer = playUci(mine.fen, reply.pvUci[0]);
+      if (!answer) throw new Error("bad reply");
+      const played = count + 1;
+      setSans((l) => [...l, mine.san, answer.san]);
+      setCount(played);
+      const next = { fen: answer.fen, uci: reply.pvUci[0] };
+      setBase(next);
+      setBoard(next);
+      if (ended(answer.fen) === "draw")
+        return step.goal === "hold"
+          ? finish("A draw. You held it.")
+          : slip("That is a draw. Start again and look for a cleaner way.");
+      if (step.moves !== null && played >= step.moves)
+        return finish(step.goal === "win" ? "You kept the advantage." : "You held it.");
+      if (played >= MAX_MOVES)
+        return slip("Sixty moves and no mate yet. Start again and look for a shorter way.");
+      setState("solving");
+    } catch {
+      if (!alive.current) return;
+      setBoard(base);
+      setBoardKey((k) => k + 1);
+      setNote({ ok: false, text: "The engine did not answer. Try the move again." });
+      setState("solving");
+    }
+  }
+
+  function takeBack() {
+    setBoard(base);
+    setBoardKey((k) => k + 1);
+    setNote(null);
+    setState("solving");
+  }
+
+  function restart() {
+    const first = { fen: step.fen, uci: null };
+    setBase(first);
+    setBoard(first);
+    setBoardKey((k) => k + 1);
+    setSans([]);
+    setCount(0);
+    setNote(null);
+    setArrow(null);
+    setState("solving");
+  }
+
+  async function giveHint() {
+    if (!enginePath) return;
+    helped.current = true;
+    const [best] = await training.analyse(enginePath, base.fen, 14, 1).catch(() => []);
+    if (alive.current && best) setArrow(best.pvUci[0] ?? null);
+  }
+
+  useArrows(
+    () => {},
+    () => {
+      if (state === "done") onNext();
+    },
+  );
+
+  const shape = arrow ? uciToShape(arrow, "green") : null;
+  const over = ended(base.fen) === "draw" || count >= MAX_MOVES;
+  return (
+    <div className={classes.study}>
+      <MistakeBoard
+        key={boardKey}
+        fen={board.fen}
+        orientation={step.side}
+        lastMove={board.uci}
+        shapes={shape ? [shape] : []}
+        onMove={state === "solving" && enginePath ? onMove : undefined}
+      />
+      <div className={classes.side}>
+        <div>
+          <Text size="sm" c="dimmed">
+            {state === "done"
+              ? "Done"
+              : step.moves === null
+                ? `Play until mate · move ${count + 1}`
+                : `Play it out · move ${Math.min(count + 1, step.moves)} of ${step.moves}`}
+          </Text>
+          <Text className={classes.prose} fw={550}>
+            {step.prompt}
+          </Text>
+        </div>
+        {sans.length > 0 && (
+          <MoveList sans={sans} at={sans.length} onSelect={() => {}} startPly={plyOf(step.fen)} />
+        )}
+        {!enginePath && (
+          <Text c="dimmed">
+            You need an engine to play this out. Pick one in Coach settings, or go on without it.
+          </Text>
+        )}
+        {note && (
+          <Alert
+            color={note.ok ? "teal" : "red"}
+            icon={note.ok ? <IconCheck size={18} /> : <IconX size={18} />}
+            aria-live="polite"
+          >
+            {note.text}
+          </Alert>
+        )}
+        {state === "done" && step.why && <Text className={classes.prose}>{step.why}</Text>}
+        <Group>
+          {state === "wrong" && !over && <Button onClick={takeBack}>Take it back</Button>}
+          {state === "solving" && enginePath && !arrow && (
+            <Button variant="default" onClick={giveHint}>
+              Show a good move
+            </Button>
+          )}
+          {enginePath && sans.length > 0 && state !== "thinking" && (
+            <Button variant="default" onClick={restart}>
+              Start again
+            </Button>
+          )}
+          {state === "done" ? (
+            <Button onClick={onNext}>{nextLabel}</Button>
+          ) : (
+            <Button variant="subtle" onClick={onNext}>
+              Skip
+            </Button>
+          )}
         </Group>
       </div>
     </div>
@@ -194,7 +503,7 @@ function TryPage({
         if (!alive.current) return;
         setBoard({ fen: reply.fen, uci: reply.uci });
         finish();
-      }, 450);
+      }, REPLY_MS);
       return;
     }
     setState("thinking");
@@ -203,7 +512,7 @@ function TryPage({
       setBoard({ fen: reply.fen, uci: reply.uci });
       setPly(k + 2);
       setState("solving");
-    }, 450);
+    }, REPLY_MS);
   }
 
   async function onMove(uci: string) {
@@ -715,6 +1024,15 @@ export default function LessonReader({
           step={cur.step}
           lessonId={lesson.id}
           index={cur.index}
+          enginePath={enginePath}
+          onResult={result}
+          onNext={next}
+          nextLabel={nextLabel}
+        />
+      ) : cur.step.kind === "play" ? (
+        <PlayPage
+          key={cur.index}
+          step={cur.step}
           enginePath={enginePath}
           onResult={result}
           onNext={next}

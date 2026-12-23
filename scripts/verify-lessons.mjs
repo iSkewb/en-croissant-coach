@@ -1,6 +1,6 @@
 // Checks every lesson exercise with Stockfish and records other moves that are just as good
 // (src/components/coach/learn/data/alternatives.json), so a player is never told that a
-// winning move is wrong. Exits with an error when a lesson's own move is not good enough.
+// winning move is wrong. Also checks that every "play it out" board fits its goal. Exits with an error when a lesson's own move is not good enough.
 // Run: node scripts/verify-lessons.mjs [stockfish] [only-this-track]
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -18,6 +18,10 @@ const OUT = `${DIR}/data/alternatives.json`;
 const MAX_DROP = 6;
 /** Moves this close to the lesson move are accepted too. */
 const ALSO_GOOD = 4;
+/** Where a "play it out" board has to start (centipawns for the player). */
+const PLAY_START = { win: [230, Infinity], hold: [-90, 300] };
+/** An exercise that ends worse than this is lost, whatever the text says. */
+const LOST = -300;
 
 const code = (await transformWithOxc(readFileSync(`${DIR}/format.ts`, "utf8"), "format.ts")).code;
 const tmp = `node_modules/.lesson-format.mjs`;
@@ -80,6 +84,7 @@ for (const f of readdirSync(`${DIR}/content`).filter(
     });
   for (const l of lessons)
     l.steps.forEach((s, i) => {
+      if (s.kind === "play") jobs.push({ l, i, k: 0, fen: s.fen, s });
       if (s.kind !== "try") return;
       for (let k = 0; k < s.solution.length; k += 2)
         jobs.push({ l, i, k, fen: k ? s.solution[k - 1].fen : s.fen, ply: s.solution[k], s });
@@ -98,6 +103,16 @@ async function work() {
   while (next < jobs.length) {
     const j = jobs[next++];
     const lines = await e.go(j.fen);
+    if (j.s.kind === "play") {
+      const [low, high] = PLAY_START[j.s.goal];
+      const cp = lines[0]?.cp;
+      const bad = cp === undefined || cp < low || cp > high;
+      report.push({
+        bad,
+        text: `${bad ? "BAD " : "ok  "} ${j.l.track}/${j.l.id}:${j.i} play "${j.s.goal}" starts at ${cp} ${j.fen}`,
+      });
+      continue;
+    }
     const mine = lines.find((x) => x.pv[0] === j.ply.uci) ?? (await e.go(j.fen, j.ply.uci))[0];
     const top = lines[0];
     if (!top || !mine) {
@@ -113,7 +128,8 @@ async function work() {
       )
       .map((x) => x.pv[0]);
     if (also.length) alts[`${j.l.id}:${j.i}:${j.k}`] = also;
-    const bad = drop > MAX_DROP || (top.mate > 0 && !(mine.mate > 0) && mine.cp < 900);
+    const bad =
+      drop > MAX_DROP || (top.mate > 0 && !(mine.mate > 0) && mine.cp < 900) || mine.cp < LOST;
     report.push({
       j,
       bad,
@@ -128,6 +144,6 @@ for (const r of report) if (r.bad || process.env.VERBOSE) console.log(r.text);
 writeFileSync(OUT, `${JSON.stringify(Object.fromEntries(Object.entries(alts).sort()), null, 1)}\n`);
 const bad = report.filter((r) => r.bad).length;
 console.log(
-  `${report.length} moves checked, ${bad} not good enough, ${Object.keys(alts).length} with alternatives`,
+  `${report.length} exercises checked, ${bad} not good enough, ${Object.keys(alts).length} with alternatives`,
 );
 if (bad) process.exitCode = 1;

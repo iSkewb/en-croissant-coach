@@ -16,6 +16,8 @@
 //   O Bxf7: reply to a tempting wrong move
 //   H hint
 //   W why the solution works
+//   P win 8 | Prompt             play it out against the engine for 8 of your moves; "hold"
+//                                keeps the balance, "win mate" goes on until mate
 //   M Quiz question | right answer | wrong | wrong
 //   W why
 //   R takeaway rule
@@ -62,7 +64,19 @@ export type QuizStep = {
     fen: string | null;
     side: "white" | "black";
 };
-export type Step = ReadStep | TryStep | QuizStep;
+export type PlayStep = {
+    kind: "play";
+    /** "win": keep your advantage. "hold": do not get into trouble. */
+    goal: "win" | "hold";
+    /** How many moves you play, or null to go on until mate. */
+    moves: number | null;
+    prompt: string;
+    fen: string;
+    lead: string;
+    why: string;
+    side: "white" | "black";
+};
+export type Step = ReadStep | TryStep | PlayStep | QuizStep;
 
 export type Lesson = {
     id: string;
@@ -243,6 +257,26 @@ export function parseLessons(track: string, source: string): Lesson[] {
                     line = [];
                     marks = [];
                     break;
+                case "P": {
+                    if (!fen) throw new LessonError("game without a board");
+                    const m = body.match(/^(win|hold)\s+(mate|\d+)\s*\|\s*(.+)$/);
+                    if (!m) throw new LessonError(`bad game "${body}"`);
+                    last = {
+                        kind: "play",
+                        goal: m[1] as PlayStep["goal"],
+                        moves: m[2] === "mate" ? null : Number(m[2]),
+                        prompt: m[3],
+                        fen,
+                        lead: numbered(base, line),
+                        why: "",
+                        side: positionOf(fen).turn,
+                    };
+                    cur.steps.push(last);
+                    base = fen;
+                    line = [];
+                    marks = [];
+                    break;
+                }
                 case "S":
                     if (last?.kind !== "try") throw new LessonError("solution without a question");
                     last.solution = playSans(last.fen, sanTokens(body));

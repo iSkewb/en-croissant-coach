@@ -45,6 +45,9 @@ H The bishop on g7 wants the long diagonal to open.
 W ...e5 challenges d4. White cannot win a pawn with dxe5 dxe5 Qxd8 Rxd8 Nxe5, because ...Nxe4 regains it. ...c5 is the other main break.
 M When should you hold a break back? | When your pieces are not yet placed to use the lines it opens | When it is legal | When you have castled
 W Prepare, then break. Opening a line that the opponent's rook takes first helps them.
+B rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 1
+P hold 8 | Find your break and prepare it.
+W In this structure it is c5. Everything else supports it.
 R Every structure has one or two natural breaks. Name yours by move ten.
 R Prepare the break so that your pieces use the line first.
 
@@ -69,6 +72,9 @@ W Without minor pieces White has no attack, and the pawn on d4 is only a target.
 B 3r2k1/pp2bppp/4p3/3n4/3P4/5N2/PP3PPP/3R1BK1 b - - 0 1
 A d5d4r
 T This is what Black dreams of. The knight on d5 cannot be driven away by a pawn, the d4 pawn is stuck, and the white pieces have to guard it.
+B r1bq1rk1/pp2bppp/2n1pn2/8/2BP4/2N2N2/PP3PPP/R1BQ1RK1 w - - 0 1
+P hold 8 | You have the isolated pawn. Play actively.
+W Pieces towards the king, d5 in the air, and no trades without a reason.
 R With the isolated pawn: attack, use e5, look for d5.
 R Against it: blockade, trade minor pieces, then attack it.
 
@@ -86,6 +92,9 @@ W Once one pawn advances, the pair stops covering the square next to it. A white
 B r2q1rk1/pb1nbppp/5n2/2pp4/8/1PN1PN2/PB2BPPP/2RQ1RK1 b - - 0 13
 M Which squares will White try to occupy or control? | d4 and c4, in front of the pawns | a5 and h5 | e8 and f8
 W Block the pawns and they are targets.
+B r2q1rk1/pb1nbppp/5n2/2pp4/8/1PN1PN2/PB2BPPP/R2Q1RK1 w - - 0 1
+P hold 8 | Put pressure on the hanging pawns.
+W Rooks on c1 and d1, trades, and pressure until one pawn has to move.
 R Hanging pawns want to stand side by side and advance at the right moment.
 R Against them: put rooks in front, force one to move, take the square it leaves.
 
@@ -111,6 +120,9 @@ A b1b7r c2c6b
 T After bxc6 bxc6 or pressure on b7 like this, White has a lasting target. The c6 and b7 pawns cannot run away, and the pressure can last for the rest of the game. This is what "a small but permanent advantage" means.
 M White can also change plans. What is the other main idea in this structure? | f3 and e4, building a centre | h4 and g4 at once | Trading queens on move ten
 W With the knight on e2 instead of f3, White plays f3 and prepares e4. Botvinnik made this plan famous.
+B r1bqrnk1/pp2bppp/2p2n2/3p2B1/3P4/2NBPN2/PPQ2PPP/R4RK1 w - - 0 1
+P hold 8 | Start the minority attack.
+W Rab1, b4 and b5. The weak pawn on c6 is what you want.
 R Two pawns attack three to leave one weak pawn behind.
 R If they attack on the queenside, answer in the centre or against the king.
 
@@ -130,6 +142,9 @@ W a3 prepares b4, which takes the pressure off d4. Be2 and Bd3 are also played, 
 M Where does White usually attack in this structure? | On the kingside, where the chain points | On the c-file | Nowhere, he only defends
 W The e5 pawn takes f6 from Black's knight. White has room for Bd3, Ng5, h4 or f4-f5.
 T Nimzowitsch's advice was to attack a chain at its base. It is a good first idea. Attacking the head with ...f6 is the second front, and it works best when Black has already castled and developed.
+B r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP3PPP/RNBQKB1R w KQkq - 0 1
+P hold 8 | Hold the base of your chain on d4.
+W As long as d4 stands, e5 gives you space.
 R Attack the base first, then the head.
 R Play on the side where your chain points.
 
@@ -154,6 +169,9 @@ Q A protected passed pawn already exists. Which piece should do the work now?
 S Kf1
 H In the endgame the king is a strong piece.
 W Bring the king to the centre. The c5 pawn takes care of itself and ties the black king down.
+B 6k1/5ppp/8/1P6/8/8/5PPP/6K1 w - - 0 1
+P win 10 | A passed pawn far from the kings. Win this.
+W The passed pawn draws his king away, or it queens.
 R Rooks behind passed pawns.
 R Blockade theirs with a knight. Push yours when the next square is safe.
 
@@ -172,6 +190,9 @@ T Doubled pawns are not automatically bad. They give a half-open file and often 
 B 6k1/pp3ppp/8/8/8/P1P5/2P2PPP/6K1 w - - 0 1
 M Whose queenside pawns are better in this ending? | Black's, because two healthy pawns can hold or beat three damaged ones | White's, three is more than two | They are equal
 W White's doubled pawns cannot create a passed pawn by force. That is the real cost of doubled pawns in an endgame.
+B r1bq1rk1/1p2bppp/p1np1n2/4p3/4P3/1NN1B3/PPP1BPPP/R2Q1RK1 w - - 0 1
+P hold 8 | Play against d6 and the hole on d5.
+W Control the square in front of the weak pawn, then attack it.
 R A pawn is weak if it can be attacked and cannot be protected by another pawn.
 R Look at the square in front of the weak pawn first.
 
@@ -189,6 +210,9 @@ T Black often trades knights on d4 to get breathing space, then puts pieces on c
 M Why does White avoid trading many pieces here? | Space matters less with fewer pieces on the board | Trades lose material | Because of the clock
 W The same rule as always: more space, fewer trades.
 T The hedgehog is the same clamp with Black's pawns on a6, b6, d6 and e6. It looks passive, but every black piece is ready for ...b5 or ...d5. White must keep watching both.
+B r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2Q1RK1 w - - 0 1
+P hold 8 | You have the bind. Keep it and avoid needless trades.
+W Space only helps if he cannot break. You kept ...b5 and ...d5 under control.
 R With the bind: stop the breaks, avoid trades, improve slowly.
 R Against it: trade a pair of minor pieces and prepare one break well.
 
@@ -211,6 +235,9 @@ L d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6
 T The Benoni has a different balance. White has a central majority and wants e4-e5. Black has a queenside majority and wants ...a6 and ...b5, helped by the bishop on g7 and a rook on e8.
 M Which white piece is ideally placed on c4 in the Benoni? | A knight, pressing d6 | A rook | The king
 W From c4 the knight attacks d6 and supports e5. Black will try to drive it away with ...b5.
+B r1bq1rk1/ppp1npbp/3p1np1/3Pp3/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1 w - - 0 1
+P hold 8 | Play on the queenside before he arrives on the other wing.
+W b4 and c5: the chain points the way.
 R Locked centre: attack on the side where your pawns point.
 R In a race, count moves and keep one defender near your king.
 
@@ -228,6 +255,9 @@ H Which pawn has no opponent on its file?
 W The b-pawn is the candidate. If White plays a4 first, ...a5 holds two pawns with one.
 M Why is a queenside majority often useful when both sides castled short? | The passed pawn appears far from the enemy king | Queenside pawns are worth more | It protects your king
 W Distance is the advantage. The enemy king needs many moves to reach the pawn.
+B 6k1/p4ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+P win 10 | Turn the majority into a passed pawn and win.
+W The pawn without an opponent goes first, and the king helps.
 R Push the candidate first, the pawn with no enemy in front.
 
 == pawn-sac | Pawn sacrifices for activity | 4 | 9
@@ -244,6 +274,9 @@ B start | w
 L e4 e5 d4 exd4 c3 dxc3 Bc4
 M White offers a second pawn in the Danish Gambit. What does he get? | Two open diagonals and a big lead in development | A won endgame | Nothing
 W The danger is time. If Black gives a pawn back with ...d5 and finishes development, the attack is gone.
+B rn1qkb1r/3ppppp/b4n2/2pP4/8/8/PP2PPPP/RNBQKBNR w KQkq - 0 1
+P hold 8 | You accepted the Benko pawn. Develop and stay safe.
+W Good development takes the sting out of a gambit.
 R Ask what the pawn buys: time, lines or squares. Name it before you give it.
 R Defending against a gambit: give the pawn back for development.
 
@@ -266,6 +299,9 @@ T Black needs a plan too, and it always begins with the knight on c6 that stands
 M When is it all right to spend three moves on moving one piece? | When the centre is closed, so the opponent cannot open lines fast | Never | Only in the endgame
 W Time counts double in open positions and half in closed ones.
 T The bishop on c2 looks sad behind its own e4 pawn. It has one big day: when e4-e5 is played or when Black takes on e4, it looks at h7. So White does not trade it, and Black likes to put a pawn on g6 later.
+B r1b2rk1/2q1bppp/p2p1n2/npp1p3/3PP3/2P2N1P/PPBN1PP1/R1BQR1K1 b - - 0 1
+P hold 8 | You are Black. Hold the centre and find your play on the queenside.
+W The c-file and the knight on a5 or c6 give you enough.
 R Do not release tension until you know that the new position is better for you.
 R Closed centre: take your time and improve the worst piece. Open centre: hurry.
 R Know the route d2, f1, e3 or g3 to f5 and d5.
@@ -288,6 +324,9 @@ A b3a5 a6a5 f3f4
 T In the middlegame it becomes a race. White castled long and pushes on the kingside. Black pushes on the queenside, and his freeing move is ...d5. If Black gets ...d5 for free, he usually stands better, because his weak pawn is gone and his bishops wake up. So White should ask before every slow move: can he play ...d5 now?
 M In this structure Black plays ...d5 without losing a pawn. Who is happy? | Black | White | Nobody
 W The backward pawn was his only strategic problem. Once it moves with everything protected, he has nothing left to worry about.
+B r2q1rk1/1p1nbppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/2KR1B1R w - - 0 1
+P hold 8 | White against the Najdorf: attack, and never allow a free ...d5.
+W You looked at ...d5 before each slow move. Keep that habit.
 R A hole is only a weakness when a piece can sit in it and stay.
 R Trade the pieces that guard the square, then occupy it with a piece, not a pawn.
 R Sicilian with a backward d-pawn: always count how ...d5 works.
@@ -308,6 +347,9 @@ T White's play is on the kingside with f4 and later f5, or on the queenside with
 B r1bq1rk1/pp2npbp/2np2p1/2p1p3/2P1P3/2NP2P1/PP2NPBP/R1BQ1RK1 w - - 0 1
 M Now Black has played ...e5 too. What does he have to accept? | A hole on d5, just as White has one on d4 | A weak king | A lost pawn
 W Total symmetry with a hole on each side. White moves first, and has the choice between f4 and b4.
+B r1bq1rk1/pp2npbp/2np2p1/2p1p3/2P1P3/2NP2P1/PP2NPBP/R1BQ1RK1 w - - 0 1
+P hold 8 | Prepare f4 or b4 and keep d5 under control.
+W The first break at the right moment gives you the open line.
 R Holding a square with pawns costs you another one. Know which you give away.
 R Prepare a break with every piece first, then play it.
 
@@ -328,6 +370,9 @@ A d2f3 f3e5 g1f3
 T From White's side: pawns on c3, d4, e3 and f4. If you play the London, you can reach this with Ne5 and f4. The plan nearly plays itself: a knight to e5, the queen to f3 and h3 or h5, a rook to f3 and h3. The danger is on e4. If Black gets ...f6 or ...Ne4 in with a good version, White's extra space turns into a set of holes.
 M You have a Stonewall and your opponent offers to trade the bishop that is not blocked by your pawns. | Refuse if you can: it guards the squares your pawns cannot | Take it, fewer pieces are better | It has no importance
 W Your pawns cover squares of one colour. The good bishop covers the others. Without it half of the board belongs to the opponent.
+B r1bqk2r/pp1nbppp/2p1pn2/3p4/3P1P2/2PBP3/PP1N2PP/R1BQK1NR w KQkq - 0 1
+P hold 8 | Build the Stonewall attack: a knight on e5, then the queen and a rook.
+W You held e4 while you built up. That is the important square.
 R In a Stonewall count two squares: yours on e4 (or e5), and the one you gave away.
 R Keep the good bishop and find a job for the bad one.
 
@@ -352,6 +397,9 @@ O Ke2: Good too, the king is needed. The majority still needs its first step.
 H Move the pawns where you have more of them.
 W First the pawn that has no opponent in front of it, or the one next to it. In a majority the free pawn leads the way, and the f-pawn here gives support to e5.
 T And on the other side White keeps a2, b2 and c2 as they are. Three healthy pawns that don't move hold four crippled ones. Each pawn move by White could give Black the trade he needs.
+B 4k3/1pp2ppp/p1p5/8/4P3/8/PPP2PPP/4K3 w - - 0 1
+P hold 10 | Use the healthy majority. Leave the queenside alone.
+W His doubled pawns cannot make a passed pawn, and yours can.
 R Doubled pawns in a majority make it worthless in the ending.
 R With the better structure trade pieces, with the bishops keep them.
 R Do not move pawns on the side where you only have to hold.
@@ -371,5 +419,8 @@ W Knight on a5, bishop on a6, and a second attacker on the c-file later. The paw
 T White's plan is to open lines for the bishops. That can be f4 in the centre or a4-a5 on the queenside. Sometimes he gives a pawn for it. Remember the general idea: the side with the bishops must break, and the side with the knights must hold it closed.
 M In general, which of two doubled pawns is weaker? | The one that has no neighbour able to protect it and that stands on an open line | Always the rear one | Always the front one
 W Doubled is not the same as weak. Isolated on an open file is weak, doubled or not.
+B r1bqk2r/pp2nppp/3p1n2/2pPp3/2P1P3/2PB1N2/P4PPP/R1BQK2R w KQkq - 0 1
+P hold 8 | You have the bishops. Look for ways to open the game.
+W f4 is the natural break. Prepare it well.
 R Ask what doubled pawns give: an open file and squares. Then ask whether anyone can attack them.
 R Against two bishops, close the position.

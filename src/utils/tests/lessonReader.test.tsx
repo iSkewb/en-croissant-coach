@@ -19,12 +19,16 @@ vi.mock("@/components/coach/MistakeBoard", async (orig) => ({
   },
 }));
 const saveLesson = vi.fn(async () => {});
+const analyse = vi.fn();
+let engine: string | null = null;
+vi.mock("@/components/coach/useEnginePath", () => ({ useCoachEnginePath: () => engine }));
 vi.mock("@/utils/training", async (orig) => {
   const real: any = await orig();
   return {
     ...real,
     training: {
       saveLesson: (...a: any[]) => saveLesson(...(a as [])),
+      analyse: (...a: any[]) => analyse(...a),
       today: async () => ({ date: "2026-12-23" }),
       mistakes: async () => [],
     },
@@ -65,6 +69,8 @@ beforeAll(() => {
 });
 beforeEach(() => {
   saveLesson.mockClear();
+  analyse.mockReset();
+  engine = null;
   box = document.createElement("div");
   document.body.appendChild(box);
   root = createRoot(box);
@@ -79,11 +85,11 @@ const click = (label: string) =>
     if (!b) throw new Error(`no button "${label}" in: ${box.textContent}`);
     b.click();
   });
-const show = (check = false) =>
+const show = (check = false, lesson = LESSON) =>
   act(async () =>
     root.render(
       <MantineProvider>
-        <LessonReader lesson={LESSON} check={check} onExit={() => {}} />
+        <LessonReader lesson={lesson} check={check} onExit={() => {}} />
       </MantineProvider>,
     ),
   );
@@ -129,4 +135,68 @@ test("a wrong move is explained, and help counts against the score", async () =>
   await click("Finish");
   expect(box.textContent).toContain("Not there yet");
   expect(saveLesson).toHaveBeenLastCalledWith(expect.objectContaining({ stage: 0, last: 0 }), true);
+});
+
+const chapter = (body: string) =>
+  parseLessons("tactics", `== p | Hands on | 2 | 5\nwhy: because\n${body}\nR Play it.`)[0];
+
+test("you play the moves of a line, and the text follows once you have", async () => {
+  await show(false, chapter("B start\nL e4 e5 Nf3\nT Knights before bishops."));
+  expect(box.textContent).toContain("Play the move for White");
+  expect(box.textContent).not.toContain("Knights before bishops.");
+  await act(async () => move!("d2d4"));
+  expect(box.textContent).toContain("d4 is not the move here");
+  await act(async () => move!("e2e4"));
+  await sleep(800); // Black answers by itself.
+  expect(box.textContent).toContain("1 move to go.");
+  await act(async () => move!("g1f3"));
+  expect(box.textContent).toContain("Knights before bishops.");
+});
+
+test("a line can be watched instead", async () => {
+  await show(false, chapter("B start\nL e4 e5\nT Two pawns."));
+  await click("Just watch");
+  expect(box.textContent).toContain("Two pawns.");
+  expect(move).toBeUndefined();
+  await click("Play the moves myself");
+  expect(box.textContent).toContain("Play the move for White");
+});
+
+const PLAY = chapter(
+  "B 6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1\nP win 1 | Keep it.\nW Rooks belong on open files.",
+);
+const line = (cp: number, uci: string, san: string) => [
+  { cp, mate: null, pvUci: [uci], pvSan: [san] },
+];
+
+test("playing it out: a slip is taken back, a good move is answered", async () => {
+  engine = "/engine";
+  await show(false, PLAY);
+  analyse.mockResolvedValueOnce(line(900, "d1d8", "Rd8#")); // the start
+  analyse.mockResolvedValueOnce(line(0, "g8f8", "Kf8")); // after your slip
+  await act(async () => move!("d1a1"));
+  expect(box.textContent).toContain("Ra1 lets it slip. The answer is Kf8.");
+  await click("Take it back");
+  analyse.mockResolvedValueOnce(line(-900, "g7g6", "g6"));
+  await act(async () => move!("d1d7"));
+  expect(box.textContent).toContain("You kept the advantage.");
+  expect(box.textContent).toContain("Rooks belong on open files.");
+  await click("Finish");
+  // One slip that you repaired still counts as solved.
+  expect(box.textContent).toContain("Chapter complete");
+});
+
+test("playing it out: mate ends it at once", async () => {
+  engine = "/engine";
+  await show(false, PLAY);
+  await act(async () => move!("d1d8"));
+  expect(box.textContent).toContain("Checkmate.");
+  expect(analyse).not.toHaveBeenCalled();
+});
+
+test("without an engine the chapter can still be finished", async () => {
+  await show(false, PLAY);
+  expect(box.textContent).toContain("You need an engine");
+  await click("Skip");
+  expect(box.textContent).toContain("Chapter complete");
 });

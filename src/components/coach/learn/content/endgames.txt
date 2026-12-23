@@ -27,6 +27,9 @@ Q White's king went to d5. Defend again.
 S Kd7
 H Face his king.
 W Always answer in front of the king, not in front of the pawn.
+B 8/8/4k3/8/4K3/8/4P3/8 w - - 0 1
+P win mate | Take the opposition, promote and mate.
+W The king went first and the pawn followed. The spare move e3 decided it.
 R King first, pawn second.
 R Defending: stay in front of the pawn and answer the king with the opposition.
 
@@ -47,6 +50,9 @@ H Step into the square.
 W From d6 the king reaches c7 and b7 in time.
 M A pawn on its starting square is on a2. How do you draw the square? | As if it stood on a3, because it can move two squares first | From a2 as usual | It has no square
 W The double step gains one move.
+B 8/8/8/P7/8/6k1/8/K7 w - - 0 1
+P win mate | Outside the square. Queen the pawn and mate.
+W Count, push, then use the queen as in the basic mates.
 R Pawn, promotion square, same distance sideways. Inside on your move means caught.
 
 == end-breakthrough | Pawn breakthroughs | 3 | 8
@@ -64,6 +70,9 @@ W If ...cxb6, then a6 comes first and the c-pawn runs. The idea is to open a fil
 B 6k1/ppp5/8/PPP5/8/8/8/6K1 b - - 0 1
 M Black to move first in the starting position. How does Black stop the idea? | Move the middle pawn, ...b6 | Move the king | There is no defence
 W ...b6 stops everything. In such endings one tempo decides.
+B 6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1
+P win 8 | Break through and convert.
+W One pawn gives itself so that another one runs.
 R Far enemy king, pawns face to face: look for the middle pawn push.
 
 == end-lucena | Rook endings: Lucena and the bridge | 2 | 11
@@ -84,6 +93,9 @@ H The rook goes to the fourth rank.
 W Now Kc7 Rc2+ Kb6 Rb2+ Kc6 Rc2+ Kb5 Rb2+ Rb4, and the rook blocks the last check. That is the bridge.
 M Why the fourth rank and not the third? | The rook blocks the check exactly where the king needs it | The fifth rank is always bad | It attacks more pawns
 W The king comes down to b5 and the rook stands on b4. Any other rank gives Black another check.
+B 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+P win mate | Build the bridge, queen, and mate.
+W Rook to the fourth rank, king out, block the check.
 R Pawn on the seventh, king in front: check the king away, rook to the fourth, walk out, block.
 
 == end-philidor | Rook endings: Philidor and defending a pawn down | 2 | 10
@@ -101,6 +113,9 @@ H The king has lost its shelter on e6. Attack it from far away.
 W The pawn no longer covers its king from checks along the files. Black gives checks from behind and White cannot hide. Draw.
 M Your king is not on the promotion square and you missed Philidor. What is the second method? | Checks from the side with the rook far away | Trade rooks | Push the king forward
 W With the king on the short side of the pawn and the rook on the long side, at least three files away, side checks usually hold.
+B 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1
+P hold 10 | Hold the draw with Philidor's defence.
+W Wait on the sixth rank, and give checks from behind once the pawn moves.
 R Rook on the sixth until the pawn steps there. Then go behind and check.
 
 == end-rookactive | Rook activity | 3 | 10
@@ -118,6 +133,9 @@ W Behind the pawn it gains space with every step. In front, it loses it.
 B 8/R4pk1/6p1/7p/7P/4P1P1/5PK1/1r6 w - - 0 1
 M Four pawns against three, all on one wing. What result do you expect with correct play? | Draw | Win for the side with four | Win for the side with three
 W With all pawns on one wing, the defender usually holds rook endings a pawn down.
+B 8/p4pk1/6p1/7p/P6P/2r3P1/5P2/R4K2 b - - 0 1
+P hold 10 | Your rook is active and White's is passive. Press.
+W You kept his rook tied down and brought your king.
 R Active rook first, pawns second.
 R Rooks behind passed pawns, yours or theirs.
 
@@ -135,6 +153,9 @@ M You are a pawn down in the middlegame. Which ending should you aim for? | Oppo
 W With only bishops left it is the most drawish ending there is. With queens or rooks still on the board, opposite bishops help the attacker, because the defender cannot challenge that colour.
 M A bishop and pawns on both wings against a knight. Who is happier? | The bishop | The knight | Equal
 W The bishop acts on both wings at once. The knight needs many moves to cross the board.
+B 6k1/5p1p/6p1/1P6/8/5N2/5PPP/6K1 w - - 0 1
+P win 10 | The pawn and the knight work together. Win this.
+W Pawn runs, knight guards the squares, king joins.
 R Pawn down: head for opposite bishops without other pieces.
 R Pawns on both wings: prefer the bishop. Blocked on one wing: prefer the knight.
 
@@ -148,6 +169,9 @@ T Against a pawn on the seventh, the queen wins if she can force the king in fro
 M Against which pawns on the seventh does this method usually fail? | Rook and bishop pawns, because of stalemate tricks | Central pawns | Knight pawns
 W With an a-, c-, f- or h-pawn the defender uses stalemate. If your king is close enough you still win.
 T In queen against queen endings, a passed pawn that is far advanced is worth more than an extra pawn. The queen alone can escort it. The defender's hope is perpetual check, so your king needs a hiding place.
+B 3Q4/8/8/8/8/8/3pk3/7K w - - 0 1
+P win mate | Queen against a centre pawn on the seventh. Win and mate.
+W Checks force the king in front of the pawn, and each time your king gains a step.
 R Queen against pawn: check until the king blocks the pawn, then bring your king one step.
 R Queen endings: the most advanced passed pawn counts most.
 
@@ -164,6 +188,9 @@ H The king.
 W Kf1 and Ke2 bring the king to the middle before any pawn is touched.
 M You are clearly better and the opponent has no counterplay. What is the best attitude? | Improve quietly and repeat moves to gain time on the clock | Force matters at once | Offer trades of pawns
 W Doing nothing in a useful way is a weapon.
+B 8/pp3pp1/2p1k2p/8/8/1P2P3/P4PPP/6K1 w - - 0 1
+P hold 10 | A level pawn ending, or nearly. Do not hurry and hold it.
+W King to the centre first, pawn moves later.
 R King, pawns, rook. Improve all of them before you act.
 R Think in schemes: where do I want every piece? Then find the order.
 
@@ -181,6 +208,9 @@ H The white king has three squares to walk around. The black king has only two.
 W Black is in the same position with the move. If ...Kc7, White plays Kc5 and wins the a-pawn. If ...Kd8, White plays Kd6 and the c-pawn queens.
 M Why keep a spare pawn move, such as h3 or h4, for the end? | It passes the move when both kings are in zugzwang | It gains space | It creates a passed pawn
 W Spare tempi win pawn endings. Do not spend them early.
+B 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+P win mate | Lose a move, win the pawn, and mate.
+W Triangulation brought the same position with Black to move.
 R Count spare pawn moves before you trade into a pawn ending.
 R If you need to lose a move, look for a triangle.
 
@@ -214,7 +244,10 @@ S Rf1 Kd8 Rf8#
 O Rh8+: ...Kf7 and he escapes to the middle again.
 H Take the f-file away.
 W With the f-file closed, d8 is his only square, and there the kings face each other. Quiet moves like this are how rook mates are won, not checks.
-T Two bishops also mate a bare king. They stand next to each other and cut off two diagonals at once, and your king helps to push him into a corner. Any corner will do. Bishop and knight can mate as well, but only in a corner of the bishop's colour, and it can take more than thirty exact moves. It hardly ever comes up. Learn it when everything else here is easy. Two knights cannot force mate at all.
+T Two bishops also mate a bare king. They stand next to each other and cut off two diagonals at once, and your king helps to push him into a corner. Any corner will do. Bishop and knight can mate as well, but only in a corner of the bishop's colour, and it can take more than thirty exact moves. It hardly ever comes up, and it has its own chapter at the end of this book. Two knights cannot force mate at all.
+B 8/8/8/3k4/8/8/4K3/7R w - - 0 1
+P win mate | King and rook against king. Mate him.
+W Face the king, check from the side, and wait when you need to.
 R Queen: a knight's jump away, copy his moves, then bring your king.
 R Rook: face the king, then check from the side.
 R When he has two squares left on the edge, check for stalemate before every move.
@@ -241,6 +274,9 @@ W Every trade brings the decoy closer. Pawns on the other wing must stay, becaus
 B 8/8/3k4/1p1p1p2/1P1P1P2/3K4/8/8 w - - 0 1
 M All the pawns are blocked and neither king can get in. What is the result? | A draw | White wins | Black wins
 W No passed pawn, no way in for the king, no win. Before you trade into a pawn ending, check that somebody can still make progress.
+B 8/5p2/3k2p1/7p/P2K3P/6P1/5P2/8 w - - 0 1
+P win 10 | Use the outside pawn as a decoy and win.
+W He ate the decoy and you ate the rest.
 R An outside passed pawn is a decoy: give it up and win on the other side.
 R Before trading into a pawn ending, find the pawn that will pull a king away.
 
@@ -265,6 +301,9 @@ T The rule from this: when both sides can attack a pawn, come from the far side 
 B 8/8/1p6/1P1k4/8/3K4/8/8 b - - 0 1
 M Black's king will win the b5 pawn. When does Black win the game? | When the king reaches a key square in front of its own b-pawn after taking | Always, a pawn up is enough | Never
 W Winning a pawn in a king ending is only the first half. The pawn that is left still needs its key squares. For a pawn on b6 with Black moving down the board, those are a4, b4 and c4.
+B 8/8/8/3p1K2/1k1P4/8/8/8 w - - 0 1
+P win mate | Win the pawn, promote and mate.
+W Step beside the pawn last. After that it is the opposition again.
 R Ask who has to move when the kings meet.
 R Attack a blocked pawn from behind, and step beside it last.
 
@@ -287,6 +326,9 @@ T The same idea appears without bishops. A rook pawn alone draws if the defender
 B 5k2/8/5K2/7P/8/8/8/8 w - - 0 1
 M Only the h-pawn is left, and Black's king is near the corner. Result? | A draw | White wins | It depends on who moves
 W Black's king reaches the corner or locks yours in front of the pawn. Both are draws.
+B 7k/8/8/8/6P1/7P/8/6K1 w - - 0 1
+P win mate | Two pawns against a king in the corner. Promote and mate without stalemate.
+W Keep the g-pawn. It wins, the h-pawn alone does not.
 R Rook pawn plus a bishop that cannot reach the corner square: a draw.
 R When you are worse, steer for a rook pawn and the wrong bishop. When you are better, avoid it from far away.
 
@@ -308,6 +350,9 @@ W The king cannot cross the fifth rank. If the pawn runs alone, ...b4 and ...b3,
 M How do you decide if the rook wins? | Count whether my king arrives in front of the pawn in time | Count the pawns on the board | Look whether the rook gives check
 W The rook stops the pawn, and the king wins it. Without the king the rook can only be given up for the new queen.
 T A last trick is worth knowing for the defender. A knight's pawn or a rook's pawn on the second rank, with its king in front, can lead to stalemate. The bishop's and the centre pawns do not have that. And sometimes promoting to a knight with check saves the game. If you see your opponent's king on the third rank and yours in the corner, always look for that knight.
+B 7K/8/2k5/1p6/8/8/8/7R w - - 0 1
+P win 8 | Cut the king off and win.
+W The pawn cannot walk alone, and your king comes back in time.
 R First count king moves, then look for a cut-off on the rank in front of the king.
 R The defender's friends are stalemate and underpromotion to a knight.
 
@@ -336,6 +381,9 @@ S Re8+ Kd7 a8=Q
 H Your rook wants to leave with check.
 W The rook leaves with check, and the pawn promotes. Remember this whenever a pawn stands on the seventh.
 T If the pawn is still on the sixth rank, leave it there. Then your own king can hide from checks on a7. That is one more reason to improve everything else before you push a pawn to the seventh.
+B r7/5pk1/P5p1/7p/7P/6P1/5PK1/R7 w - - 0 1
+P win 10 | Your rook is behind the pawn. March the king.
+W His rook is tied to a8 while yours is free. That decides it.
 R Rooks belong behind passed pawns, yours and theirs.
 R Do not push the pawn to the seventh when your rook stands in front of it.
 R As the defender keep the king on g7 or h7.
@@ -363,6 +411,9 @@ T There is a third idea, for the time when the pawn has not passed the middle ye
 M The pawn is on the fourth rank and your king is cut off one file away. Which defence fits? | Checks from the front | Back-rank defence | Giving up the rook
 W The less advanced the pawn, the more room your rook has in front of it.
 T And when does the back rank alone hold? Only against rook pawns and knight pawns, with your king in front of the pawn. Against centre pawns the passive rook on the first rank loses, because the attacker switches his rook to the other wing. You can see it in the chapter on Lucena and Philidor: passive rooks lose, checking rooks draw.
+B 8/3K2k1/4P3/8/8/8/r7/4R3 b - - 0 1
+P hold 10 | Hold the draw with checks from the long side.
+W Distance made your rook strong. The short side was the right place for your king.
 R King on the short side, rook on the long side.
 R A rook needs at least three files or ranks of distance to keep checking.
 
@@ -386,6 +437,9 @@ T There is a surprise on the other side of the coin. With queens or rooks still 
 B none
 M You are attacking the king and there are opposite bishops. What about the queens? | Keep them on | Trade them, simple is best | It makes no difference
 W On the squares of your bishop's colour the opponent has no defender. Without queens that same advantage is worth nothing.
+B 8/2b1k3/8/3PP3/4K3/8/8/5B2 b - - 0 1
+P hold 10 | Two pawns down. Hold the blockade.
+W Bishop on the diagonal, king in front, and no pawn moves.
 R In pure opposite-bishop endings the defender chooses his colour and blocks.
 R To win, make two passed pawns with at least three files between them.
 R With heavy pieces on, opposite bishops favour the attacker.
@@ -410,6 +464,9 @@ T A knight can hold a pawn without its king if it reaches a square in front of t
 B 8/6k1/8/4n3/8/3K2P1/8/8 w - - 0 1
 M How should White treat the check on d3? | Ke4, where the knight has no check next move | Kd4, attacking the knight | Kc3
 W Kd4 allows ...Nf3+ or ...Nc6+. On e4 the king also attacks the knight, and there is no check at all. A king right beside a knight cannot be checked at once, and a king two squares away on the diagonal is safe for even longer.
+B 8/5p2/4k1p1/4n2p/P6P/4K1P1/5P2/3N4 w - - 0 1
+P win 10 | A knight ending with an outside passed pawn. Win it like a pawn ending.
+W The a-pawn ties him up, and your king does the rest.
 R Judge a knight ending as if it were a pawn ending.
 R Rook pawns are the knight's worst enemy.
 R To avoid checks, put the king two squares away on the diagonal.
@@ -433,6 +490,9 @@ B 8/5k2/8/n2B4/8/2K5/8/8 b - - 0 1
 M Black to move, the knight on a5 is attacked by nobody. Where can it go safely, apart from squares the king covers? | Nowhere: the bishop takes b7, c6 and c4, and the king takes b3 and c4 | b7 | c6
 W The bishop on d5 sees b7, c6, c4 and b3. That is the whole circle. The king only has to walk up and collect it.
 T Put your own pawns on the opposite colour of your bishop. Then the bishop covers the other squares and pawns and bishop do not get in each other's way. Pawns on the bishop's own colour are safe from the enemy bishop, but against a knight there is no such danger, so there is no reason to do it.
+B 8/pp3k1p/3n2p1/8/8/1P3BP1/P4K1P/8 w - - 0 1
+P hold 10 | Your bishop against a knight on an open board. Improve step by step.
+W King to the centre, pawns on dark squares, bishop on the long diagonal.
 R Bishop: open board, two wings. Knight: closed board, one wing.
 R A bishop three squares from a knight on the edge locks it in.
 
@@ -450,6 +510,9 @@ W The safe corner has the opposite colour of your bishop.
 T Rook against knight is also a draw if the knight stays near its king. Away from it, the knight gets caught. If your knight is far away when the last pawns go, bring it home first, whatever it costs. The corner is a bad place here: a king in the corner and a knight next to it on g7 or b7 lose.
 M Rook against knight, you have the knight. Where do you want your pieces? | King near the middle of the edge and the knight right beside it | King in the corner | Knight in the centre alone
 W Close together and out of the corner.
+B k7/8/1K6/8/5b2/8/8/7R b - - 0 1
+P hold 12 | Rook against bishop. You are in the right corner. Hold it.
+W The corner your bishop does not control is the safe one.
 R Bishop: go to the corner your bishop does not control.
 R Knight: stay beside your king and out of the corner.
 
@@ -468,6 +531,9 @@ W It stops the advance that would push you back, and it does not weaken the seve
 T If the attacker does have an outside passed pawn as well, everything changes. Rook endings with pawns on both wings are often won. So when you are a pawn up, keep pawns on both sides, even if you have to refuse a trade. When you are a pawn down, trade the pawns on the side where the extra pawn is.
 M You are a pawn down in a rook ending. Your opponent offers to trade the last queenside pawns. | Accept, everything on one wing is a normal draw | Refuse, fewer pawns help him | Resign
 W The number of pawns matters less than how far apart they are.
+B 1r4k1/5ppp/8/8/8/4P3/5PPP/2R3K1 b - - 0 1
+P hold 10 | Three pawns against four. Hold the draw.
+W ...h5, an active rook, and no hurry.
 R All pawns on one wing: draws are normal, so defend with ...h5 and an active rook.
 R A pawn up: keep pawns on both wings.
 
@@ -491,4 +557,74 @@ T You can use this every week. When your king has a job, look for a way there th
 B none
 M You need to reach f3 from f7 in four moves. How many shortest routes are there? | Many, because the king may bend sideways and back | One, straight down | Two
 W f7-e6-d5-e4-f3 takes the same four moves as walking straight down. Choose the route that bothers your opponent.
+B 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+P hold 6 | It looks lost. Draw it.
+W Down the diagonal, towards both pawns.
 R A diagonal route costs nothing. Choose the one with a second threat.
+
+== end-knight-bishop-mate | Mate with bishop and knight | 5 | 12
+why: The hardest of the basic mates. It is rare, but it teaches you to make three pieces work as one.
+themes: endgame
+tags: was_winning
+books: Jose Raul Capablanca, Chess Fundamentals (free on Project Gutenberg); Karsten Muller and Frank Lamprecht, Fundamental Chess Endings
+B none
+T You can force mate only in a corner of the bishop's colour, because the bishop has to give or support the last check there. A clever defender therefore runs to the other corner. So the ending has two parts. First you drive the king to the edge, with your king in the lead. Then you drive him along the edge from the wrong corner to the right one. You have fifty moves, and good play needs a little more than thirty at most.
+B k7/8/2K5/3N4/5B2/8/8/8 w - - 0 1
+A a8a1
+T The first part is over. Capablanca uses this position in Chess Fundamentals. The bishop runs on dark squares and the king sits in the light corner a8. He must go to a1. The knight and the king take the light squares from him, the bishop takes the dark ones.
+Q First chase him out of the corner.
+S Nb6+ Ka7 Bc7 Ka6
+H The knight covers a8 and the way back.
+W The knight on b6 closes a8 for good. The bishop on c7 takes b8, so he has to step down the a-file.
+L Bb8 Ka5 Nd5 Ka4
+A c6c5 d5b4
+T Bb8 is a waiting move that takes a7. Now the king tries to run towards the middle. This is the moment at which most people lose him. Capablanca's advice is to use your own king as much as possible.
+Q Follow him.
+S Kc5
+O Be5: It works too, but it is harder to remember.
+H The king leads, the pieces follow.
+W The king stays next to his path. The knight comes to b4 next and shuts the way over b3 and c3.
+L Kb3 Nb4 Kc3 Bf4 Kb3 Be5 Ka4 Kc4 Ka5 Bc7+ Ka4 Nd3 Ka3 Bb6 Ka4 Nb2+ Ka3 Kc3 Ka2 Kc2 Ka3 Bc5+ Ka2 Nd3 Ka1
+T Play through these moves slowly and watch the box get smaller. Every white move takes a square, and there are quiet moves in between. Now he sits in the right corner.
+Q Finish with the bishop and knight.
+S Bb4 Ka2 Nc1+ Ka1 Bc3#
+H First take a3, then give two checks.
+W The bishop takes a3, the knight pushes him from a2 to a1, and the bishop mates on the long diagonal. Your king holds b1 and b2.
+M Your bishop runs on light squares. In which corners can you force mate? | a8 and h1 | a1 and h8 | All four
+W Those are the light corners. The bishop must be able to attack the corner square.
+B k7/8/2K5/3N4/5B2/8/8/8 w - - 0 1
+P win mate | Mate with bishop and knight. Take your time.
+W If you got there in under thirty moves, you know it better than many masters.
+R Mate in the corner of the bishop's colour.
+R King in the lead, the knight closes the squares the bishop cannot.
+R Practise the second part from a8 until you can do it without thinking.
+
+== end-queen-rook | Queen against rook | 5 | 9
+why: It appears after pawn races. The queen wins, but only if you know the key position.
+themes: queenEndgame, zugzwang
+tags: was_winning, was_losing
+books: Jose Raul Capablanca, Chess Fundamentals (free on Project Gutenberg); Jesus de la Villa, 100 Endgames You Must Know
+B 1k6/1r6/2K5/Q7/8/8/8/8 b - - 0 1
+A c6b7 a5b7
+T The rook stays next to its king, and together they hold for a long time. The position on the board has been known since Philidor. If it is Black to move, he is in zugzwang. The rook has to leave the king, and then a queen fork picks it up. So your task is always the same: reach this position with him to move.
+M It is Black to move. Why does he lose quickly? | The rook must leave its king and falls to a fork or a mate | He is in check | The rook is pinned
+W A king move gives up the rook at once, and a rook move takes it away from its guard.
+B 1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1
+T If it is White to move, you have to lose a move. The king cannot do that well here, but the queen can walk in a triangle and come back.
+Q Pass the move to Black.
+S Qe5+ Ka8 Qa1+ Kb8 Qa5
+O Qa6: ...Rc7+! and if you take the rook, it is stalemate.
+H Two checks, then return to a5.
+W The queen went e5, a1, a5 and the same position is on the board with Black to move. It is triangulation with a queen.
+L Rb3
+Q The rook has gone. Hunt it or mate.
+S Qe5+ Ka8 Qh8+ Ka7 Qg7+ Ka8 Qg8+ Rb8 Qa2#
+H Check from far away until the rook has to step in between.
+W When the rook comes back to b8 to block, it takes the last square from its own king. Not every rook move ends in mate. Often the checks win the rook with a fork instead.
+T If you defend, stay close to your king with the rook and look for stalemate: a rook that gives itself with check can save the game. Fifty moves without a capture are a draw as well, and many players do not manage it in time.
+B 1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1
+P win mate | Queen against rook. Win the rook or mate.
+W Reach the key position with him to move, then hunt the rook with checks.
+R Key position: your king and queen attack the rook beside its king, and he has to move.
+R Do not hurry with quiet queen moves. Check for stalemate.
+R As the defender keep the rook next to the king.

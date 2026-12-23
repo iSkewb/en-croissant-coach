@@ -14,6 +14,9 @@ S Qxc8+
 H Count attackers and defenders of c8.
 W Two attackers, no defenders. The routine takes seconds and it never misses a move like this.
 T When two moves look equal, do not calculate both to the end. Compare the critical reply to each one. The move whose worst case is better is the one you play.
+B r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 1
+P hold 8 | Name two or three candidates before each move, then choose.
+W Candidates first, calculation second. The habit counts more than the result.
 R What changed, forcing moves, natural plans. Then calculate.
 R Compare worst cases, not best cases.
 
@@ -32,6 +35,9 @@ M When do you stop calculating a line? | When the position is quiet and I can ju
 W Stop at a quiet position: no checks, no captures, no big threats for either side. Then judge it.
 B 4rrk1/ppp2ppp/8/8/8/8/PPPR1PPP/3R2K1 w - - 0 1
 T Two rules keep a calculation honest. Always look for your opponent's best reply, not the one you hope for. And at the end of the line, look once more at the final position for loose pieces and checks.
+B r2q1rk1/ppp2ppp/2n5/3p4/1b1P2b1/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+P win 8 | You are a piece up. Look two moves ahead each time and keep it.
+W Most extra pieces are lost to a simple threat that nobody looked at.
 R Calculate to a quiet position, then judge.
 R Give your opponent the best reply every time.
 
@@ -48,6 +54,9 @@ H Simple, but say the final position out loud.
 W Practise on easy positions so the habit is there in hard ones.
 M You see a five-move line, but the picture is blurry. What do you do? | Go back to the last clear position and start again from there | Trust the feeling and play it | Pick another move
 W A blurry picture hides a loose piece. Going back costs little.
+B r5k1/5ppp/8/8/8/8/3Q1PPP/6K1 w - - 0 1
+P win 8 | Queen against rook and pawns. Say each move and his reply in your head before you play it.
+W If you saw his reply before it came, you trained the right thing.
 R Rebuild the board every two moves.
 R Practise with Look ahead, where the moves are written and not shown.
 
@@ -63,6 +72,9 @@ W Equal time per move is a waste. Three or four moments decide the game.
 T With an increment, get into the habit of using it. With no increment, aim to have a third of your time left when the endgame starts.
 M You have found a winning move. What now? | Take five seconds to look for a better one and for their reply | Play it at once | Offer a draw
 W The easy moment is when attention drops. The five-second check catches most of what your games show as blunders while winning.
+B r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+P hold 8 | Spend no more than half a minute on each move.
+W In quiet positions good and quick is better than perfect and late.
 R Never play a non-forced move in under three seconds outside the opening.
 R Slow down when the structure changes and when you think you are winning.
 
@@ -77,6 +89,9 @@ T Here both kings are safe, material is equal and development is level. The pawn
 M White is a pawn up, but his king is stuck in the centre with files opening. Who is better? | Often Black, king safety comes first | White, a pawn is a pawn | Nobody can say
 W The list is in order of urgency. Many opening gambits are built on this.
 T Then turn the answer into a plan. If your pieces are better placed, open the position. If theirs are, trade the active ones. If you have more space, avoid trades. If you have less, look for them.
+B r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 1
+P hold 8 | Before each move say who is better and why.
+W Judging a position often is how you learn to judge it well.
 R King safety, material, activity, structure, space. In that order.
 R More space: keep pieces. Less space: trade them.
 
@@ -90,6 +105,9 @@ T First go through the game without the engine. Write one sentence at each momen
 T Look for the first real mistake, not the last. The blunder on move 40 often comes from a bad plan on move 18, and the plan is what will repeat in your next game.
 M What is the most useful thing to write down after a lost game? | One habit to change in the next game | The engine's best line on every move | The opponent's rating
 W One habit per game is something you can act on. Coach keeps the positions for you and brings them back.
+B r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 0 1
+P hold 10 | Play ten moves, then ask yourself which one you were least sure about.
+W That move is the one to look at after a real game too.
 R Your own words first, engine second.
 R One habit per game.
 
@@ -117,6 +135,9 @@ S Nxd5 Bxd2+ Qxd2
 O dxe5: Black moves the queen and it was only a pawn trade.
 H Is the knight on c3 really pinned?
 W It is not pinned: the bishop on d2 is in between. After Nxd5 Black has one check, so you have to look at it. You take back with the queen and are a queen up.
+B r1bqkb1r/ppp2ppp/2n5/3pp3/4N3/3B1N2/PPPP1PPP/R1BQK2R b KQkq - 0 1
+P hold 8 | You are Black. Take back your piece and keep looking for forcing moves.
+W Alarms first, plans second.
 R Calculate when there is a check, a capture, a loose piece or a break. Otherwise improve a piece.
 R A line ends when nobody has a check, a capture or a threat.
 
@@ -142,6 +163,9 @@ W Zwischenzug is the German name. The capture you were about to make is still th
 B 4k3/8/8/3q4/8/2N5/3R4/3QK3 b - - 0 1
 M Black's queen is attacked by the knight. Before she just runs away, what must Black look at? | Checks she can give while leaving | The colour of the square | Pawn moves
 W Always look at the checks of an attacked piece first. A desperate piece may also take something on its way.
+B r1bq1rk1/ppp2ppp/2n5/3n4/1b1P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+P win 8 | There are several captures. Pick the right one first.
+W The order matters most when both sides have something hanging.
 R Try your ideas in every order before you reject them.
 R Checks first, because they change the position without costing time.
 R An attacked piece may give a check or take something before it goes.
@@ -162,6 +186,9 @@ B r2q1rk1/ppp2ppp/2n1bn2/2bpp3/4P3/2PP1N2/PP1NBPPP/R1BQ1RK1 w - - 0 1
 M White plays exd5 Nxd5 Nxe5. Then Black plays Nxe5. Which of White's pieces can take back on e5? | None of them, because the f3 knight was the one that took | The knight on f3 | The bishop on c1
 W That is the ghost. The knight on f3 jumped to e5 and has been taken there. It cannot recapture.
 T A training plan for four days a week: take one position from a chapter or from your games. Read a line of four plies. Close your eyes and name the squares of all pieces that moved. Then one more pair of moves. Look ahead in Practice does the same thing with a score. Five minutes a day will change your calculation in two months more than an hour of blitz.
+B r1bq1rk1/pp3ppp/2n2n2/2bp4/8/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 1
+P hold 8 | Play against the isolated pawn. Picture the board after his reply each time.
+W The blockade on d4 and trades of minor pieces make the pawn weak.
 R After two or three moves stop and rebuild the board from kings to pawns.
 R Look for ghosts: a piece that has left no longer protects.
 
@@ -184,6 +211,9 @@ B 5rk1/5ppp/8/8/8/6P1/q4P1P/3Q1RK1 b - - 0 1
 T The other half of the method: eliminate by threat. If you have two or three sensible moves of about equal value, ask for each one what the opponent's most unpleasant answer is. Often one of the moves has no unpleasant answer. Play that one, and do it quickly.
 M You have three good moves and cannot choose. What is a sensible method? | Take the one that leaves the opponent the fewest good replies | Think until your time is over | Play the most surprising one
 W Such decisions rarely lose games. The time you spend on them does.
+B r1b2rk1/ppp2ppp/3b4/3P4/8/2N3q1/PPPQ2P1/R1B1KB1R w KQ - 0 1
+P win 8 | You are in check and a piece up. Survive and keep the piece.
+W You found the only moves by crossing out the others.
 R In check or under threat: list all answers first, then cross out.
 R If only one move does not lose at once, play it without further thinking.
 
@@ -204,6 +234,9 @@ O Qg5: That threatens mate as well. Black answers ...f6 or ...g6 and everything 
 O Bxg7: Kxg7 and nothing happens, the queen alone is not enough.
 H Line them up.
 W Queen and bishop stand on the same diagonal. The threat is Qxg7 mate, and c7 hangs too. Black can only stop one.
+B r4rk1/ppp2ppp/8/8/8/1P6/PBPQ1PPP/R5K1 w - - 0 1
+P win 8 | Use the queen and bishop. Look for quiet moves with a threat.
+W A threat that he cannot fully stop is worth more than a check.
 R When a forcing line is almost enough, look for a quiet move at its end.
 R Ask: if I had a free move here, what would win?
 R In positions with few pieces, check for stalemate before a quiet move.
@@ -227,6 +260,9 @@ Q Last test. There are many good moves. Choose the simplest one that wins.
 S Rxc8#
 H Do not compare when there is a mate on the board.
 W The comparison is only for quiet positions. Checks and captures come first, always.
+B r2q1rk1/pp2bppp/2n1bn2/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 0 1
+P hold 8 | Compare two moves each turn and take the one that keeps more options.
+W Quick, sound decisions save the time you need later.
 R Play first the move that will not be there next time.
 R Do not repair your opponent's weaknesses.
 R With two equal moves, decide in one minute.

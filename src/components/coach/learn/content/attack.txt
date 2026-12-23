@@ -10,6 +10,9 @@ T Count your attackers against their defenders near the king. White has a bishop
 T A useful rule: you need at least one more attacker than they have defenders, and at least one weakness to aim at. A pawn on e5 counts as an attacker, because it keeps a knight off f6.
 M Your attack has two pieces, and they have three defenders. What do you do? | Bring more pieces before opening lines | Sacrifice now while it is a surprise | Give up the attack for good
 W Attack with everything. The move that brings the last sleeping rook is often the strongest one on the board.
+B r1bq1rk1/ppppnppp/4p3/3nP3/3P4/2PB1N2/PP3PPP/R1BQK2R w KQ - 0 1
+P win 6 | All the ingredients are there. Attack the king.
+W The defenders are far away and your pieces are close. That is why it works.
 R Count attackers and defenders before you sacrifice.
 R A pawn on e5 or e4 that takes away f6 or f3 is worth a piece in the attack.
 
@@ -35,6 +38,9 @@ H Threaten mate on h7.
 W Black has to answer the threat on h7, and the only way is to move the f8 rook to give the king a square. Then Qh7+ and Qh8+ or Qxf7 follow.
 M Which condition matters most? | Black cannot bring a piece to h7, g6 or f6 in time to defend | White has castled | Black's queen is on d8
 W Look for ...Nf6, ...Bf5 and ...Qd3. If one of them works, the sacrifice probably does not.
+B rnbq1rk1/pppn1ppp/4p3/3pP3/1b1P4/2NB1N2/PPP2PPP/R1BQK2R w KQ - 0 1
+P win 6 | Every condition for the sacrifice is there. Go for it.
+W Bxh7+, Ng5+ and the queen to the h-file. The order is always the same.
 R Bishop on d3, knight able to reach g5, queen able to reach h5, no black defender for h7.
 R Calculate ...Kg6 every time. It is the reply that people forget.
 
@@ -54,6 +60,9 @@ W h5 comes next. Bh6 then trades the defender on g7. These are the three steps o
 M Black played ...h5 to stop the pawn. What is the usual idea now? | Prepare g4 to open the file anyway | Give up on the kingside | Trade queens
 W g4 offers a second pawn. If Black takes, the h5 pawn hangs or a file opens.
 B r4rk1/pp2ppbp/6p1/7Q/8/8/PPP2PPP/2KR3R b - - 0 1
+B 2rq1rk1/pp1bppbp/3p1np1/4n3/3NP2P/1BN1BP2/PPPQ2P1/2KR3R w - - 0 1
+P hold 8 | Open the h-file against the Dragon, and watch your own king.
+W Every move must either open a line or stop his play on the c-file.
 R A pawn on g6 or h6 is a hook. Push at it.
 R Against the fianchetto: h-pawn, trade the bishop on g7, bring the queen.
 
@@ -71,6 +80,9 @@ M Black can win a pawn on the far side, or push ...b5-b4 at White's knight. What
 W ...b4 drives away the knight that protects the white king and guards d5. Time is worth more than a pawn here.
 M Should you move pawns in front of your own castled king in a race? | No, unless it closes the line they are trying to open | Yes, to gain space | Yes, always one step
 W Every pawn you touch becomes a hook for them.
+B r1bq1rk1/1p2bppp/p1nppn2/8/3NP1P1/2N1BP2/PPPQ3P/2KR1B1R w - - 0 1
+P hold 8 | You are White with the move. Win the race.
+W If your pawns came with threats, he never had time for his own attack.
 R Count moves until lines open, yours and theirs.
 R Do not take pawns that cost a tempo unless they are part of their attack.
 
@@ -110,6 +122,9 @@ A e1e3 e3g3 e3h3
 T A rook goes from e1 to e3 and then to g3 or h3. It crosses in front of its own pawns, so no pawn has to move. In positions with an isolated pawn on d4 this is a standard way to add an attacker.
 M When is a rook lift a bad idea? | When the rook can be attacked by minor pieces on the third rank, or is needed on its file | When you have castled short | When queens are on
 W Check the diagonals from b7, b8 and c5 to the third rank before you lift.
+B r2q1rk1/pb2bppp/1p2pn2/8/3P4/P1NB4/1P2QPPP/R1B1R1K1 w - - 0 1
+P hold 8 | Bring a rook over the third rank without losing the d-pawn.
+W The lift needs preparation. The d4 pawn is the price if you rush.
 R If your attack needs one more piece, look at the rook that has not moved.
 
 == att-defenders | Trading off the key defender | 4 | 8
@@ -122,6 +137,9 @@ A e3h6 h6g7r
 T The bishop on g7 protects every dark square around the black king. After Bh6 and Bxg7 those squares become entry points for the queen. Trading one piece makes the other attackers stronger.
 M In the castled position, which piece is usually the most important defender? | The knight on f6 | The rook on a8 | The queen
 W The knight on f6 guards h7, g8 and h5. Chase it with e5 or g4-g5, or trade it with Bg5 and Bxf6 or Nd5.
+B r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 0 1
+P hold 8 | Trade the g7 bishop and start the attack.
+W Bh6 trades the piece that guards his king and hits yours.
 R Name the best defender. Trade it, chase it or block it.
 
 == att-sacs | Typical sacrifices: Nd5, Bxh6, Rxf6, Nf5 | 4 | 11
@@ -135,6 +153,9 @@ T White left the bishop on g5, protected by the h-pawn. If Black takes, hxg5 ope
 T Four ideas come back all the time. Bxh6 opens the g-file or strips the king. Nf5 against a king with ...exf5 leaves the e-file and the diagonal open. Nd5 against the Sicilian opens the e-file against a king in the centre. Rxf6 removes the main defender.
 M How do you judge a sacrifice you cannot calculate to the end? | Count attackers, open lines and their safe replies, and check that I keep a draw at worst | Trust the beauty | Never play it
 W Tal and Spielmann called these real sacrifices. A perpetual check in reserve makes the risk small.
+B r1b2rk1/1pq1bpp1/p1nppn1p/6B1/3NP2P/2N5/PPPQ1PP1/2KR1B1R w - - 0 1
+P hold 8 | The bishop on g5 is attacked. Decide what to do and keep the attack going.
+W If he takes on g5, the h-file opens. That is the idea behind the pawn on h4.
 R Learn the four ideas. Look for them when their king has lost a pawn or a knight.
 
 == att-centre-king | The king in the middle | 3 | 10
@@ -192,6 +213,9 @@ T As the defender you know now what to do. Keep the bishop: if White plays Bh6, 
 B r4rk1/pp1bpp1p/3p2pB/8/8/2q2P2/PPPQ2PP/2KR3R w - - 0 1
 M Your queen on d2 is attacked and yours attacks c3. Black's bishop on g7 is gone. What do you check first? | Whether the trade on c3 helps you, or whether you can keep queens for the attack | Whether the h-pawn hangs | How to move the king
 W Without queens there is no attack on dark squares. If you want to mate, keep the queens. If you have the better structure, trade them.
+B r4rk1/pp1bpp1p/3p2pB/8/8/2q2P2/PPPQ2PP/2KR3R w - - 0 1
+P win 6 | You are a clear piece ahead if you play well. Take it from here.
+W Trading queens was fine here. A big material lead is easier to use without risk.
 R A pawn on g6 without the bishop on g7 means holes on f6 and h6.
 R Bishop or pawn to f6, queen to h6: learn this picture by heart.
 R As the defender, do not give up the g7 bishop for a rook without thinking twice.
@@ -214,6 +238,9 @@ B r1b2rk1/1pq1bppp/p1nppn2/6P1/3NP3/2N1BP2/PPPQ3P/2KR1B1R b - - 0 11
 T Count like this. How many moves until my file is open? Here: h4, h5, g6, then a trade. That is four. Black: ...b5, ...b4, chasing the knight, then a break on the c-file. If you are a move behind, one of your moves must be a threat. That is why pawns that attack a knight on their way are the fastest pawns.
 M What makes g4-g5 particularly good in this structure? | It drives the f6 knight, which guards h7 and d5 | It protects f3 | It prevents castling
 W The knight on f6 is the best defender. A pawn move that chases it costs no time.
+B r1b2rk1/1pqnbppp/p1npp3/6P1/3NP3/2N1BP2/PPPQ3P/2KR1B1R w - - 0 1
+P hold 8 | The knight has moved out of the way. Continue the storm.
+W Pawns that attack a piece gain time. Quiet pawn moves lose it.
 R Storm only when the centre is stable and your king stands on the other side.
 R Look for the hook: a pawn on h6 or g6 tells you which pawn to push.
 R Count moves for both sides before you start.
@@ -234,6 +261,9 @@ T There is also the opposite mistake: to wait for ever. If your opponent brings 
 M Black can play ...Ne4 next move, which closes the diagonal of your bishop. You are nearly ready. What do you do? | Prevent it or strike before it, whatever the calculation says | Ignore it, attacks play themselves | Move the king
 W One move by the defender may be worth more than two of yours. So ask before every quiet move in the attack: what is his best move, and does it stop me?
 T Another tool is the double purpose. A move that attacks on the kingside and also protects something in the centre costs the defender twice. The queen on f3 is such a piece: she looks at the king and holds e4.
+B r2q1rk1/pb3ppp/1pnbpn2/2ppN3/3P1P2/2PBP1B1/PP1N2PP/R2QK2R w KQ - 0 1
+P hold 8 | Your London attack. Bring the pieces first, then strike.
+W If your queen and rook joined before anything was sacrificed, you followed the plan.
 R Bring all pieces first, then sacrifice.
 R Before every quiet attacking move, look for the defender's best move.
 R The attack is ripe when you cannot improve it and he can.
@@ -258,6 +288,9 @@ H Give checks that bring the queen to a central square.
 W The queen in the centre covers your king and supports the pawns. Now you can push the h-pawn or make a window for the king without fear.
 M Your attack has run out, you are a pawn up, and all your pieces are on the kingside. What now? | Bring them back to normal squares, trade, and play the ending | Sacrifice another piece | Offer a draw
 W Change of plan is a skill. The most dangerous moment of an attack is when it is over and you don't notice.
+B 6k1/5pp1/7p/8/8/3Q4/q4PPP/3R2K1 w - - 0 1
+P win 8 | The attack brought you a rook. Bring it home safely.
+W Safe king, active pieces, trades. Nothing else is needed.
 R A mate threat is a tool to win material.
 R When the attack is finished, regroup before you do anything else.
 R Before you search for beauty, check for mate in one.

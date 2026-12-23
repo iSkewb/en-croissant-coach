@@ -1,6 +1,8 @@
 // Pure rules of the lesson reader (unit-tested).
+import { positionFromFen } from "@/utils/chessops";
+import { getWinChance } from "@/utils/score";
 import { playUci, sameMove } from "../drillLogic";
-import type { Lesson, Step, TryStep } from "./format";
+import type { Lesson, LinePly, PlayStep, Step, TryStep } from "./format";
 
 export type Verdict =
     | { kind: "right"; fen: string; san: string; done: boolean }
@@ -53,4 +55,34 @@ export function shuffled<T>(items: T[], seed: string): T[] {
         [out[i], out[j]] = [out[j], out[i]];
     }
     return out;
+}
+
+/** Moves of a line that you play yourself; the reader plays the others. */
+export function yourTurn(fen: string, side: "white" | "black"): boolean {
+    return fen.split(" ")[1] === side[0];
+}
+
+/** Nobody can guess opening moves, so those are shown with an arrow. Later you find them. */
+export const showsMove = (fen: string) => Number(fen.split(" ")[5]) <= 8;
+
+export function lineFen(start: string, line: LinePly[], at: number): string {
+    return at === 0 ? start : line[at - 1].fen;
+}
+
+/** Winning chances (0-100) a game must keep: clearly better, or not worse than slightly worse. */
+const FLOOR = { win: 63, hold: 41 };
+const SLACK = 8;
+
+/** Is the game still on course? Both evaluations in centipawns from your side. */
+export function onCourse(goal: PlayStep["goal"], startCp: number, cp: number): boolean {
+    return getWinChance(cp) >= Math.min(getWinChance(startCp), FLOOR[goal]) - SLACK;
+}
+
+/** How a finished game ended for the side that just moved, or null when it goes on. */
+export function ended(fen: string): "mate" | "draw" | null {
+    const [pos] = positionFromFen(fen);
+    if (!pos) return null;
+    if (pos.isCheckmate()) return "mate";
+    if (pos.isStalemate() || pos.isInsufficientMaterial()) return "draw";
+    return null;
 }
