@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from "react";
 import { enginesAtom } from "@/state/atoms";
 import { type LessonLength, type Weekday, WEEKDAY_NAMES } from "./lesson/lessonPlan";
 import { lessonPrefsAtom } from "./lesson/settings";
+import { PageHeader } from "./ui";
 import type { LocalEngine } from "@/utils/engines";
 import {
   type CoachProvider,
@@ -149,6 +150,7 @@ export default function CoachSettings() {
 
   return (
     <Stack maw={640}>
+      <PageHeader title="Settings" />
       <LessonSettingsCard />
       <Card withBorder>
         <Stack>

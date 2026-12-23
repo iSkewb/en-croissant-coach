@@ -1,6 +1,6 @@
 // The Coach: one shell, seven places. Home tells you what to do today; the rest is there when
 // you want to choose for yourself.
-import { Alert, ScrollArea, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
+import { Alert, Group, ScrollArea, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
 import { useCallback, useEffect, useState } from "react";
 import {
   type GameSummary,
@@ -26,7 +26,7 @@ import StudiesPage, { useAutoStudies } from "./studies/StudiesPage";
 import TrainersPage from "./trainers/TrainersPage";
 import type { GameId } from "./trainers/trainerLogic";
 import { TRAINERS } from "./trainers/trainerLogic";
-import { PageHeader, SectionTitle } from "./ui";
+import { PageHeader, Piece, SectionTitle } from "./ui";
 
 const TABS = [
   { id: "home", label: "Home" },
@@ -42,18 +42,31 @@ type Tab = (typeof TABS)[number]["id"];
 const AREAS = [
   {
     id: "drills",
+    piece: "pawn-white",
     title: "My mistakes",
     text: "Positions where you went wrong. Find the better move this time.",
   },
-  { id: "puzzles", title: "Puzzles", text: "Aimed at your weak spots, or any theme you pick." },
+  {
+    id: "puzzles",
+    piece: "queen-white",
+    title: "Puzzles",
+    text: "Aimed at your weak spots, or any theme you pick.",
+  },
   {
     id: "openings",
+    piece: "knight-white",
     title: "My repertoire",
     text: "Your own opening lines, reviewed just before you forget them.",
   },
-  { id: "endgames", title: "Endgame drills", text: "Play the key endings out against the engine." },
+  {
+    id: "endgames",
+    piece: "king-white",
+    title: "Endgame drills",
+    text: "Play the key endings out against the engine.",
+  },
   {
     id: "studies",
+    piece: "rook-white",
     title: "Lichess studies",
     text: "Lessons on any topic, sent to your Lichess account.",
   },
@@ -119,17 +132,20 @@ function PracticePage({
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
         {AREAS.map((a) => (
           <UnstyledButton key={a.id} className={classes.tile} onClick={() => setArea(a.id)}>
-            <Text fw={600} fz={17}>
-              {a.title}
-            </Text>
-            <Text size="sm" c="dimmed" mt={4}>
-              {a.text}
-            </Text>
-            {a.id === "drills" && stats && stats.cardsDue > 0 && (
-              <Text size="sm" mt={6}>
-                {stats.cardsDue} waiting
-              </Text>
-            )}
+            <Group wrap="nowrap" align="center" gap="md">
+              <Piece name={a.piece} />
+              <div>
+                <Text fw={500} fz={20}>
+                  {a.title}
+                </Text>
+                <Text c="dimmed" mt={2} lh={1.4}>
+                  {a.text}
+                </Text>
+                {a.id === "drills" && stats && stats.cardsDue > 0 && (
+                  <Text mt={4}>{stats.cardsDue} waiting</Text>
+                )}
+              </div>
+            </Group>
           </UnstyledButton>
         ))}
       </SimpleGrid>

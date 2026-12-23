@@ -66,7 +66,7 @@ function Guides({ data, onOpen }: { data: LearnData; onOpen: (id: string) => voi
       {GROUP_ORDER.filter((k) => guides.some((g) => g.group === k)).map((k) => (
         <div key={k}>
           <SectionTitle>{GROUP_TITLES[k]}</SectionTitle>
-          <div className={classes.list}>
+          <div className={classes.leaf}>
             {guides
               .filter((g) => g.group === k)
               .map((g) => (
@@ -269,7 +269,7 @@ function AllLines({ onPractise }: { onPractise: (row: NamedRow, side: Side) => v
         Stockfish's, for the side that chooses the line.
       </Text>
       <Group align="flex-start" wrap="nowrap" gap="xl">
-        <div className={classes.list} style={{ flex: 1, minWidth: 0 }}>
+        <div className={classes.leaf} style={{ flex: 1, minWidth: 0 }}>
           {hits.slice(0, shown).map((r) => {
             const v = soundness(r[3], lineOwner(r[2]));
             return (

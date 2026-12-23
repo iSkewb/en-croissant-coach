@@ -42,7 +42,9 @@ import {
   type MaiaSummary,
   training,
 } from "@/utils/training";
+import duel from "@/assets/club/duel.webp";
 import { analyzePgnFile, pickEngine } from "./autoAnalyze";
+import classes from "./Coach.module.css";
 import { playUci } from "./drillLogic";
 import { MistakeBoard, uciToShape } from "./MistakeBoard";
 import {
@@ -259,100 +261,107 @@ export default function CoachPlay() {
   const elo = setup.elo ?? summary.suggestedElo;
   return (
     <Stack>
-      <Card withBorder maw={640}>
-        <Stack gap="sm">
-          <Title order={4}>
-            <IconRobot size="1.1rem" /> Play a human-like opponent
-          </Title>
-          <Group align="flex-end">
-            <NumberInput
-              label="Maia level"
-              description={`≈ Chess.com rapid ${toChessComRapid(elo)}`}
-              min={600}
-              max={2600}
-              step={50}
-              value={elo}
-              onChange={(v) => setSetup({ ...setup, elo: Number(v) || summary.suggestedElo })}
-              w={180}
-            />
-            {elo !== summary.suggestedElo && (
-              <Button variant="subtle" size="xs" onClick={() => setSetup({ ...setup, elo: null })}>
-                Use suggested ({summary.suggestedElo})
-              </Button>
-            )}
-          </Group>
-          <Text size="xs" c="dimmed">
-            The suggested level adapts: win 2 of your last 3 at a level and it goes up 50; lose them
-            and it goes down. The Chess.com number is a rough conversion.
-          </Text>
-          <Group grow>
-            <Stack gap={4}>
-              <Text size="sm" fw={500}>
-                Your colour
-              </Text>
-              <SegmentedControl
-                value={setup.color}
-                onChange={(v) => setSetup({ ...setup, color: v as Setup["color"] })}
-                data={[
-                  { value: "white", label: "White" },
-                  { value: "random", label: "Random" },
-                  { value: "black", label: "Black" },
-                ]}
+      <Group align="stretch" gap="xl">
+        <Card withBorder style={{ flex: "1 1 480px" }} p="xl">
+          <Stack gap="sm">
+            <Title order={2} fz={30}>
+              Play a human-like opponent
+            </Title>
+            <Group align="flex-end">
+              <NumberInput
+                label="Maia level"
+                description={`≈ Chess.com rapid ${toChessComRapid(elo)}`}
+                min={600}
+                max={2600}
+                step={50}
+                value={elo}
+                onChange={(v) => setSetup({ ...setup, elo: Number(v) || summary.suggestedElo })}
+                w={180}
               />
-            </Stack>
-            <Select
-              label="Clock"
-              data={TIME_CONTROLS.map((t) => ({ value: t.id, label: t.label }))}
-              value={setup.tc}
-              onChange={(v) => setSetup({ ...setup, tc: v ?? "none" })}
-              allowDeselect={false}
-            />
-          </Group>
-          <Group>
-            <Switch
-              label="Allow hints"
-              checked={setup.hints}
-              onChange={(e) => setSetup({ ...setup, hints: e.currentTarget.checked })}
-            />
-            <Switch
-              label="Allow takebacks"
-              checked={setup.takebacks}
-              onChange={(e) => setSetup({ ...setup, takebacks: e.currentTarget.checked })}
-            />
-          </Group>
-          <Group>
-            <Button
-              leftSection={<IconPlayerPlay size="1rem" />}
-              onClick={() =>
-                setGame({
-                  id: `${Date.now()}`,
-                  you:
-                    setup.color === "random"
-                      ? Math.random() < 0.5
-                        ? "white"
-                        : "black"
-                      : setup.color,
-                  elo,
-                  tc: TIME_CONTROLS.find((t) => t.id === setup.tc) ?? TIME_CONTROLS[0],
-                  allowHints: setup.hints,
-                  allowTakebacks: setup.takebacks,
-                })
-              }
-            >
-              Play
-            </Button>
-            {summary.games > 0 && (
-              <Text size="sm" c="dimmed">
-                {summary.wins}W · {summary.draws}D · {summary.losses}L overall
-              </Text>
-            )}
-          </Group>
-          <Text size="xs" c="dimmed">
-            You can pause any time. Finished games are analysed like your online games: mistakes
-            become drill cards and count toward your coach insights.
-          </Text>
-        </Stack>
-      </Card>
+              {elo !== summary.suggestedElo && (
+                <Button
+                  variant="subtle"
+                  size="xs"
+                  onClick={() => setSetup({ ...setup, elo: null })}
+                >
+                  Use suggested ({summary.suggestedElo})
+                </Button>
+              )}
+            </Group>
+            <Text size="xs" c="dimmed">
+              The suggested level adapts: win 2 of your last 3 at a level and it goes up 50; lose
+              them and it goes down. The Chess.com number is a rough conversion.
+            </Text>
+            <Group grow>
+              <Stack gap={4}>
+                <Text size="sm" fw={500}>
+                  Your colour
+                </Text>
+                <SegmentedControl
+                  value={setup.color}
+                  onChange={(v) => setSetup({ ...setup, color: v as Setup["color"] })}
+                  data={[
+                    { value: "white", label: "White" },
+                    { value: "random", label: "Random" },
+                    { value: "black", label: "Black" },
+                  ]}
+                />
+              </Stack>
+              <Select
+                label="Clock"
+                data={TIME_CONTROLS.map((t) => ({ value: t.id, label: t.label }))}
+                value={setup.tc}
+                onChange={(v) => setSetup({ ...setup, tc: v ?? "none" })}
+                allowDeselect={false}
+              />
+            </Group>
+            <Group>
+              <Switch
+                label="Allow hints"
+                checked={setup.hints}
+                onChange={(e) => setSetup({ ...setup, hints: e.currentTarget.checked })}
+              />
+              <Switch
+                label="Allow takebacks"
+                checked={setup.takebacks}
+                onChange={(e) => setSetup({ ...setup, takebacks: e.currentTarget.checked })}
+              />
+            </Group>
+            <Group>
+              <Button
+                leftSection={<IconPlayerPlay size="1rem" />}
+                onClick={() =>
+                  setGame({
+                    id: `${Date.now()}`,
+                    you:
+                      setup.color === "random"
+                        ? Math.random() < 0.5
+                          ? "white"
+                          : "black"
+                        : setup.color,
+                    elo,
+                    tc: TIME_CONTROLS.find((t) => t.id === setup.tc) ?? TIME_CONTROLS[0],
+                    allowHints: setup.hints,
+                    allowTakebacks: setup.takebacks,
+                  })
+                }
+              >
+                Play
+              </Button>
+              {summary.games > 0 && (
+                <Text size="sm" c="dimmed">
+                  {summary.wins}W · {summary.draws}D · {summary.losses}L overall
+                </Text>
+              )}
+            </Group>
+            <Text size="xs" c="dimmed">
+              You can pause any time. Finished games are analysed like your online games: mistakes
+              become drill cards and count toward your coach insights.
+            </Text>
+          </Stack>
+        </Card>
+        <div className={classes.photo} style={{ backgroundImage: `url(${duel})` }} />
+      </Group>
       <Stats summary={summary} />
       <Group>
         <Button

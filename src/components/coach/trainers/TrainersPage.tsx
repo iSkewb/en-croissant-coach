@@ -23,7 +23,7 @@ import alternatives from "../learn/data/alternatives.json";
 import type { TryStep } from "../learn/format";
 import { altKey } from "../learn/readerLogic";
 import { MistakeBoard, uciToShape } from "../MistakeBoard";
-import { PageHeader, plyOf } from "../ui";
+import { PageHeader, Piece, plyOf } from "../ui";
 import {
   type AheadCard,
   aheadCards,
@@ -43,6 +43,13 @@ import {
   TRAINERS,
 } from "./trainerLogic";
 
+const PIECES: Record<GameId, string> = {
+  loose: "bishop-white",
+  safe: "rook-black",
+  sprint: "queen-black",
+  ahead: "king-black",
+  knight: "knight-black",
+};
 const ALTERNATIVES = alternatives as Record<string, string[]>;
 
 /** A board whose squares can be clicked. The buttons lie over it, so any position works. */
@@ -702,25 +709,25 @@ export default function TrainersPage({
               data-testid={`trainer-${t.id}`}
               onClick={() => (onPick ?? setGame)(t.id)}
             >
-              <Stack gap={6} h="100%">
-                <Text
-                  size="sm"
-                  c={t.id === next ? "var(--mantine-primary-color-filled)" : "dimmed"}
-                >
-                  {t.id === next ? `Best for you now · ${t.skill}` : t.skill}
-                </Text>
-                <Text fw={600} fz={17}>
-                  {t.title}
-                </Text>
-                <Text size="sm" c="dimmed" style={{ flex: 1 }}>
-                  {t.how}
-                </Text>
-                {b && (
-                  <Text size="sm">
-                    Best {b.best} {t.unit} · {b.accuracy}% this month
+              <Group wrap="nowrap" align="center" gap="md">
+                <Piece name={PIECES[t.id]} />
+                <Stack gap={4}>
+                  <Text c={t.id === next ? "var(--mantine-primary-color-light-color)" : "dimmed"}>
+                    {t.id === next ? `Best for you now · ${t.skill}` : t.skill}
                   </Text>
-                )}
-              </Stack>
+                  <Text fw={500} fz={20}>
+                    {t.title}
+                  </Text>
+                  <Text c="dimmed" lh={1.4}>
+                    {t.how}
+                  </Text>
+                  {b && (
+                    <Text size="sm">
+                      Best {b.best} {t.unit} · {b.accuracy}% this month
+                    </Text>
+                  )}
+                </Stack>
+              </Group>
             </UnstyledButton>
           );
         })}

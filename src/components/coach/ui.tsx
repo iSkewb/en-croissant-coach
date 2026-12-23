@@ -4,6 +4,37 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import classes from "./Coach.module.css";
 
+const pieceImages = import.meta.glob<string>("@/assets/club/piece-*.webp", {
+  eager: true,
+  import: "default",
+});
+
+/** A carved wooden piece, such as "knight-black", to tell tiles apart at a glance. */
+export function Piece({ name, height = 72 }: { name: string; height?: number }) {
+  const src = Object.entries(pieceImages).find(([k]) => k.endsWith(`piece-${name}.webp`))?.[1];
+  return src ? (
+    <span className={classes.pieceBox}>
+      <img src={src} height={height} alt="" />
+    </span>
+  ) : null;
+}
+
+export function BackButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <Button
+      variant="subtle"
+      color="gray"
+      size="compact-md"
+      ml={-8}
+      mb={6}
+      leftSection={<IconArrowLeft size={16} />}
+      onClick={onClick}
+    >
+      {label}
+    </Button>
+  );
+}
+
 export function PageHeader({
   title,
   text,
@@ -19,22 +50,10 @@ export function PageHeader({
 }) {
   return (
     <div>
-      {onBack && (
-        <Button
-          variant="subtle"
-          color="gray"
-          size="compact-sm"
-          ml={-8}
-          mb={6}
-          leftSection={<IconArrowLeft size={15} />}
-          onClick={onBack}
-        >
-          {backLabel}
-        </Button>
-      )}
+      {onBack && <BackButton label={backLabel} onClick={onBack} />}
       <Group justify="space-between" align="flex-start" wrap="nowrap" gap="lg">
         <div>
-          <Title order={2} fz={26} fw={650}>
+          <Title order={2} fz={34} fw={500} lh={1.15}>
             {title}
           </Title>
           {text && (
@@ -52,7 +71,7 @@ export function PageHeader({
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <Group justify="space-between" mb="xs">
-      <Title order={3} fz={17} fw={600}>
+      <Title order={3} fz={21} fw={500}>
         {children}
       </Title>
       {right}

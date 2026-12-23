@@ -1,0 +1,7 @@
+/* On white, the pale brass and grey that suit the dark scheme are too faint for text. */
+html:root[data-mantine-color-scheme="light"] {
+  --mantine-color-gray-light-color: var(--mantine-color-gray-7);
+  --mantine-color-dark-light-color: var(--mantine-color-dark-7);
+  --mantine-color-brass-light-color: var(--mantine-color-brass-7);
+  --mantine-color-dimmed: #5d655f;
+}

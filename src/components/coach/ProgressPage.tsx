@@ -364,7 +364,7 @@ export default function ProgressPage({
             h={200}
             data={stats!.monthlyRate}
             dataKey="month"
-            series={[{ name: "mistakesPerGame", label: "Mistakes / game", color: "blue.6" }]}
+            series={[{ name: "mistakesPerGame", label: "Mistakes / game", color: "brass.4" }]}
             curveType="monotone"
           />
         </Card>

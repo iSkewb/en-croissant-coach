@@ -4,11 +4,10 @@ import {
   Button,
   Group,
   Loader,
-  Progress,
-  SimpleGrid,
   Stack,
   Text,
   TextInput,
+  Title,
   UnstyledButton,
 } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
@@ -17,7 +16,7 @@ import { type LessonProgress, tagLabel, training } from "@/utils/training";
 import classes from "../Coach.module.css";
 import { tzOffsetMinutes } from "../lesson/settings";
 import { toChessComRapid } from "../playLogic";
-import { PageHeader, SectionTitle } from "../ui";
+import { BackButton, PageHeader, SectionTitle } from "../ui";
 import {
   allChapters,
   BOOKS,
@@ -30,6 +29,7 @@ import {
   openingGuides,
   OPENINGS_BOOK,
 } from "./catalog";
+import { BookShelf, Cover } from "./BookArt";
 import LessonReader from "./LessonReader";
 import {
   bookProgress,
@@ -195,7 +195,7 @@ function Shelf({
     <Stack gap={28}>
       <PageHeader
         title="Learn"
-        text={`${chapters.length} chapters and ${guides.length} opening guides. A chapter is mastered after you solve it again on later days.`}
+        text={`${chapters.length} chapters and ${guides.length} opening guides.`}
         right={
           <TextInput
             placeholder="Search lessons"
@@ -208,7 +208,7 @@ function Shelf({
         }
       />
       {q ? (
-        <div className={classes.list}>
+        <div className={classes.leaf}>
           {hits.length === 0 && (
             <Text p="md" c="dimmed">
               No chapter mentions that. Named opening lines have their own search under Openings.
@@ -220,18 +220,35 @@ function Shelf({
         </div>
       ) : (
         <>
+          <BookShelf
+            onOpen={onBook}
+            books={[...BOOKS, OPENINGS_BOOK].map((b) => {
+              const list = b.id === "openings" ? guides : chapters.filter((c) => c.track === b.id);
+              const s = bookProgress(list, data.map);
+              return {
+                id: b.id,
+                title: b.title,
+                blurb: b.blurb,
+                note: s.learned > 0 ? `${s.learned} of ${s.total}` : `${s.total}`,
+              };
+            })}
+          >
+            The numbers count each book's chapters. You master one by solving it again on later
+            days.
+          </BookShelf>
           {next && (
-            <div className={classes.surface}>
-              <Group justify="space-between" wrap="nowrap">
+            <div className={classes.feature}>
+              <Cover track={next.lesson.track} width={96} />
+              <Group justify="space-between" wrap="nowrap" style={{ flex: 1 }}>
                 <div>
-                  <Text size="sm" c="dimmed">
+                  <Text c="dimmed">
                     {next.reason}
                     {next.kind === "check" && due > 1 ? ` ${due} are due.` : ""}
                   </Text>
-                  <Text fz={19} fw={600}>
+                  <Text fz={26} fw={500} lh={1.25}>
                     {next.lesson.title}
                   </Text>
-                  <Text c="dimmed" size="sm">
+                  <Text c="dimmed">
                     {bookOf(next.lesson.track).title} · {next.lesson.minutes} min
                   </Text>
                 </div>
@@ -245,48 +262,6 @@ function Shelf({
               </Group>
             </div>
           )}
-          <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
-            {[...BOOKS, OPENINGS_BOOK].map((b) => {
-              const list = b.id === "openings" ? guides : chapters.filter((c) => c.track === b.id);
-              const s = bookProgress(list, data.map);
-              return (
-                <UnstyledButton
-                  key={b.id}
-                  className={classes.tile}
-                  onClick={() => onBook(b.id)}
-                  data-testid={`book-${b.id}`}
-                >
-                  <Group wrap="nowrap" gap={14} align="stretch" h="100%">
-                    <span
-                      className={classes.spine}
-                      style={{ background: `var(--mantine-color-${b.color}-6)` }}
-                    />
-                    <Stack gap={6} style={{ flex: 1 }}>
-                      <Text fw={600} fz={17}>
-                        {b.title}
-                      </Text>
-                      <Text size="sm" c="dimmed" style={{ flex: 1 }}>
-                        {b.blurb}
-                      </Text>
-                      <Text size="sm" c="dimmed">
-                        {s.learned > 0
-                          ? `${s.learned} of ${s.total} learned`
-                          : `${s.total} ${b.id === "openings" ? "guides" : "chapters"}`}
-                      </Text>
-                      {s.learned > 0 && (
-                        <Progress
-                          value={s.percent}
-                          size={4}
-                          color={b.color}
-                          aria-label={`${s.percent}%`}
-                        />
-                      )}
-                    </Stack>
-                  </Group>
-                </UnstyledButton>
-              );
-            })}
-          </SimpleGrid>
         </>
       )}
     </Stack>
@@ -308,19 +283,32 @@ function BookPage({
   const chapters = allChapters().filter((c) => c.track === id);
   const levels = [...new Set(chapters.map((c) => c.level))].sort();
   const reading = [...new Set(chapters.flatMap((c) => c.books))];
+  const s = bookProgress(chapters, data.map);
   let no = 0;
   return (
-    <Stack gap="xl">
-      <PageHeader title={book.title} text={book.blurb} onBack={onBack} backLabel="Learn" />
-      {levels.map((level) => (
-        <div key={level}>
-          <SectionTitle>
-            {LEVEL_LABELS[level]}{" "}
-            <Text span c="dimmed" fw={400} size="sm">
-              {LEVEL_RATINGS[level]}
-            </Text>
-          </SectionTitle>
-          <div className={classes.list}>
+    <div className={classes.openBook}>
+      <div className={classes.bookSide}>
+        <BackButton label="Learn" onClick={onBack} />
+        <Cover track={id} width={270} />
+        <Text c="dimmed" mt="md">
+          {book.blurb}
+        </Text>
+        <Text mt="sm">
+          {s.learned} of {s.total} chapters learned
+        </Text>
+      </div>
+      <div className={classes.leaf}>
+        <Title order={2} fz={32} mb="lg">
+          {book.title}
+        </Title>
+        {levels.map((level) => (
+          <div key={level} className={classes.part}>
+            <SectionTitle>
+              {LEVEL_LABELS[level]}{" "}
+              <Text span c="dimmed" fw={400}>
+                {LEVEL_RATINGS[level]}
+              </Text>
+            </SectionTitle>
             {chapters
               .filter((c) => c.level === level)
               .map((c) => (
@@ -334,17 +322,17 @@ function BookPage({
                 />
               ))}
           </div>
-        </div>
-      ))}
-      {reading.length > 0 && (
-        <div>
-          <SectionTitle>Books to read alongside</SectionTitle>
-          <Text size="sm" c="dimmed" style={{ lineHeight: 1.8 }}>
-            {reading.join(" · ")}
-          </Text>
-        </div>
-      )}
-    </Stack>
+        ))}
+        {reading.length > 0 && (
+          <div className={classes.part}>
+            <SectionTitle>Books to read alongside</SectionTitle>
+            <Text size="sm" c="dimmed" style={{ lineHeight: 1.8 }}>
+              {reading.join(" · ")}
+            </Text>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 

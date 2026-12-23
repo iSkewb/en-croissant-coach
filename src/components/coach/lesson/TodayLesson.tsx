@@ -37,7 +37,9 @@ import {
   training,
 } from "@/utils/training";
 import { connectedAccounts } from "../autoAnalyze";
+import hero from "@/assets/club/hero.webp";
 import classes from "../Coach.module.css";
+import { Cover } from "../learn/BookArt";
 import { type Game, InstallCard, PlayGame, playSetupAtom } from "../CoachPlay";
 import { PuzzleSession } from "../CoachPuzzles";
 import MistakeDrill from "../MistakeDrill";
@@ -48,6 +50,7 @@ import OpeningsStep from "../openings/OpeningsStep";
 import { Chapter, type LearnData, loadLearnData, suggestionFor } from "../learn/LearnPage";
 import type { Suggestion } from "../learn/mastery";
 import { StudiesTodayLine } from "../studies/StudiesPage";
+import { SectionTitle } from "../ui";
 import { counts as openingCounts, parseLine } from "../openings/repertoire";
 import { coachMessage, stepIntro } from "./coachVoice";
 import {
@@ -195,7 +198,7 @@ function WeekStrip({
                 fontWeight: 600,
                 background: done ? "var(--mantine-primary-color-filled)" : "transparent",
                 color: done
-                  ? "white"
+                  ? "var(--mantine-primary-color-contrast)"
                   : planned
                     ? "var(--mantine-color-text)"
                     : "var(--mantine-color-dimmed)",
@@ -589,24 +592,41 @@ export default function TodayLesson({
   const last = data.lastGame;
   return (
     <Stack gap="xl">
-      <Group justify="space-between" align="flex-start" wrap="nowrap" gap="xl">
-        <div>
-          <Text c="dimmed" mb={4}>
-            {dateLabel}
-            {plan.kind === "lesson" ? ` · Lesson ${lessonNumber}` : " · Rest day"}
-            {streak > 0 ? ` · ${streak} in a row` : ""}
-          </Text>
-          <Text fz={24} fw={600} lh={1.35} maw={680} data-testid="coach-message">
-            {message}
-          </Text>
-        </div>
-        <WeekStrip history={data.history} trainingDays={trainingDays} todayDate={data.today.date} />
-      </Group>
+      <div className={classes.hero} style={{ backgroundImage: `url(${hero})` }}>
+        <Text c="#cdd6c6" mb={8}>
+          {dateLabel}
+          {plan.kind === "lesson" ? ` · Lesson ${lessonNumber}` : " · Rest day"}
+          {streak > 0 ? ` · ${streak} in a row` : ""}
+        </Text>
+        <Text className={classes.heroText} data-testid="coach-message">
+          {message}
+        </Text>
+        <Group mt="lg">
+          {current && (
+            <Button size="lg" onClick={() => setActive(current.id)}>
+              {started ? `Continue: ${current.title}` : `Start: ${current.title}`}
+            </Button>
+          )}
+          {plan.kind === "rest" && (
+            <Button size="lg" variant="default" onClick={() => mark("train_anyway", true)}>
+              Train anyway
+            </Button>
+          )}
+        </Group>
+      </div>
 
       <Group align="flex-start" gap="xl">
         <Stack style={{ flex: "2 1 460px" }} gap="md">
           {plan.steps.length > 0 && (
-            <div className={classes.list}>
+            <div>
+              <Group justify="space-between" mb="sm">
+                <SectionTitle>Today</SectionTitle>
+                <WeekStrip
+                  history={data.history}
+                  trainingDays={trainingDays}
+                  todayDate={data.today.date}
+                />
+              </Group>
               {plan.steps.map((s, i) => (
                 <StepRow
                   key={s.id}
@@ -620,22 +640,23 @@ export default function TodayLesson({
               ))}
             </div>
           )}
-          <Group>
-            {current && (
-              <Button size="md" onClick={() => setActive(current.id)}>
-                {started ? `Continue: ${current.title}` : `Start: ${current.title}`}
-              </Button>
-            )}
-            {plan.kind === "rest" && (
-              <Button variant="light" onClick={() => mark("train_anyway", true)}>
-                Train anyway
-              </Button>
-            )}
-          </Group>
           <StudiesTodayLine />
         </Stack>
 
-        <Stack style={{ flex: "1 1 280px" }} gap="md">
+        <Stack style={{ flex: "1 1 300px" }} gap="md">
+          {data.chapter && !plan.steps.some((s) => s.id === "learn") && (
+            <UnstyledButton className={classes.tile} onClick={() => setActive("learn")}>
+              <Group wrap="nowrap" gap="md">
+                <Cover track={data.chapter.lesson.track} width={104} />
+                <div>
+                  <Text c="dimmed">{data.chapter.reason}</Text>
+                  <Text fz={20} fw={500} lh={1.25}>
+                    {data.chapter.lesson.title}
+                  </Text>
+                </div>
+              </Group>
+            </UnstyledButton>
+          )}
           {focus && plan.kind === "lesson" && (
             <div className={classes.surface}>
               <Text size="sm" c="dimmed">

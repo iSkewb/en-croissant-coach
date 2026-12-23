@@ -168,7 +168,7 @@ function ReadPage({
           onMove={turn ? onMove : undefined}
         />
       )}
-      <div className={classes.side}>
+      <div className={classes.leafSide}>
         {limit > 0 && step.fen && (
           <MoveList
             sans={step.line.slice(0, limit).map((p) => p.san)}
@@ -383,7 +383,7 @@ function PlayPage({
         shapes={shape ? [shape] : []}
         onMove={state === "solving" && enginePath ? onMove : undefined}
       />
-      <div className={classes.side}>
+      <div className={classes.leafSide}>
         <div>
           <Text size="sm" c="dimmed">
             {state === "done"
@@ -607,7 +607,7 @@ function TryPage({
         onMove={state === "solving" ? onMove : undefined}
         highlightSquare={state === "solving" && hint >= 2 ? from : null}
       />
-      <div className={classes.side}>
+      <div className={classes.leafSide}>
         <div>
           <Text size="sm" c="dimmed">
             {state === "done" ? "Solved" : step.lead ? `After ${step.lead}` : `${turn} to move`}
@@ -691,7 +691,7 @@ function QuizPage({
   return (
     <div className={classes.study}>
       {step.fen && <MistakeBoard fen={step.fen} orientation={step.side} />}
-      <div className={classes.side}>
+      <div className={classes.leafSide}>
         {step.lead && (
           <Text size="sm" c="dimmed">
             After {step.lead}
