@@ -5,6 +5,7 @@ import { makeSquare, parseSquare, parseUci } from "chessops";
 import { chessgroundDests } from "chessops/compat";
 import { Chessground } from "@/chessground/Chessground";
 import classes from "@/styles/Chessboard.module.css";
+import coach from "./Coach.module.css";
 import { positionFromFen } from "@/utils/chessops";
 
 export function uciToShape(uci: string, brush: string): DrawShape | null {
@@ -43,9 +44,10 @@ export function MistakeBoard({
 
   return (
     <Box
-      w={size === "large" ? "min(calc(100vh - 215px), 62vw)" : size}
+      w={size === "large" ? "min(calc(100vh - var(--board-chrome, 215px)), 62vw)" : size}
       miw={size === "large" ? 320 : undefined}
       maw="100%"
+      className={size === "large" ? coach.frame : undefined}
     >
       <Box className={classes.chessboard}>
         <Chessground

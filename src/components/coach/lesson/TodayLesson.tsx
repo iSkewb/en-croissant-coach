@@ -7,7 +7,6 @@ import {
   Card,
   Group,
   Loader,
-  Paper,
   Stack,
   Text,
   ThemeIcon,
@@ -27,6 +26,7 @@ import { selectedPuzzleDbAtom } from "@/state/atoms";
 import { getPuzzleDatabases } from "@/utils/puzzles";
 import {
   type DayActivity,
+  type GameSummary,
   type Insight,
   type MaiaStatus,
   type MaiaSummary,
@@ -37,6 +37,9 @@ import {
   training,
 } from "@/utils/training";
 import { connectedAccounts } from "../autoAnalyze";
+import hero from "@/assets/club/hero.webp";
+import classes from "../Coach.module.css";
+import { Cover } from "../learn/BookArt";
 import { type Game, InstallCard, PlayGame, playSetupAtom } from "../CoachPlay";
 import { PuzzleSession } from "../CoachPuzzles";
 import MistakeDrill from "../MistakeDrill";
@@ -44,7 +47,10 @@ import { TIME_CONTROLS } from "../playLogic";
 import { type Drill, nextDrill } from "../endgame/curriculum";
 import EndgameSession from "../endgame/EndgameSession";
 import OpeningsStep from "../openings/OpeningsStep";
+import { Chapter, type LearnData, loadLearnData, suggestionFor } from "../learn/LearnPage";
+import type { Suggestion } from "../learn/mastery";
 import { StudiesTodayLine } from "../studies/StudiesPage";
+import { SectionTitle } from "../ui";
 import { counts as openingCounts, parseLine } from "../openings/repertoire";
 import { coachMessage, stepIntro } from "./coachVoice";
 import {
@@ -72,6 +78,10 @@ type Data = {
   lastGamePattern: string | null;
   endgame: Drill | null;
   openings: { due: number; fresh: number; hasLines: boolean } | null;
+  learn: LearnData | null;
+  /** Chosen when the page loads, so finishing the chapter doesn't swap it for the next one. */
+  chapter: Suggestion | null;
+  lastGame: GameSummary | null;
 };
 
 export function focusFromInsight(insight: Insight | null): Focus | null {
@@ -86,20 +96,35 @@ function daysBetween(a: string, b: string): number {
 async function loadData(selectedDb: string | null): Promise<Data> {
   const tz = tzOffsetMinutes();
   const safe = <T,>(p: Promise<T>, fallback: T) => p.catch(() => fallback);
-  const [today, history, stats, insight, maia, maiaSummary, dbs, profile, recent, endgames, rep] =
-    await Promise.all([
-      training.today(tz),
-      safe(training.history(120, tz), [] as DayActivity[]),
-      safe(training.stats(), null),
-      safe(training.latestInsight(), null),
-      safe(training.maiaStatus(), null),
-      safe(training.maiaSummary(), null),
-      safe(getPuzzleDatabases(), []),
-      safe(training.puzzleProfile(), null),
-      safe(training.mistakes({ limit: 40 }), []),
-      safe(training.endgameStats(tz), null),
-      safe((async () => Promise.all([training.repLines(), training.repCards()]))(), null),
-    ]);
+  const [
+    today,
+    history,
+    stats,
+    insight,
+    maia,
+    maiaSummary,
+    dbs,
+    profile,
+    recent,
+    endgames,
+    rep,
+    learn,
+    games,
+  ] = await Promise.all([
+    training.today(tz),
+    safe(training.history(120, tz), [] as DayActivity[]),
+    safe(training.stats(), null),
+    safe(training.latestInsight(), null),
+    safe(training.maiaStatus(), null),
+    safe(training.maiaSummary(), null),
+    safe(getPuzzleDatabases(), []),
+    safe(training.puzzleProfile(), null),
+    safe(training.mistakes({ limit: 40 }), []),
+    safe(training.endgameStats(tz), null),
+    safe((async () => Promise.all([training.repLines(), training.repCards()]))(), null),
+    safe(loadLearnData(), null),
+    safe((async () => training.games("", 1))(), [] as GameSummary[]),
+  ]);
   const db = dbs.find((d) => d.path === selectedDb) ?? dbs[0];
   // Costliest serious mistake in the most recent analysed game.
   const lastGame = recent[0]?.gameId;
@@ -123,6 +148,9 @@ async function loadData(selectedDb: string | null): Promise<Data> {
           hasLines: rep[0].length > 0,
         }
       : null,
+    learn,
+    chapter: learn ? suggestionFor(learn) : null,
+    lastGame: games[0] ?? null,
   };
 }
 
@@ -170,7 +198,7 @@ function WeekStrip({
                 fontWeight: 600,
                 background: done ? "var(--mantine-primary-color-filled)" : "transparent",
                 color: done
-                  ? "white"
+                  ? "var(--mantine-primary-color-contrast)"
                   : planned
                     ? "var(--mantine-color-text)"
                     : "var(--mantine-color-dimmed)",
@@ -207,76 +235,68 @@ function StepRow({
 }) {
   const showProgress = step.target > 1 && !step.done;
   return (
-    <Paper
-      withBorder
-      p="sm"
-      radius="md"
+    <div
+      className={classes.row}
       data-testid={`step-${step.id}`}
-      style={{
-        borderColor: current ? "var(--mantine-primary-color-filled)" : undefined,
-        opacity: step.done ? 0.6 : 1,
-      }}
+      data-active={current || undefined}
+      style={{ opacity: step.done ? 0.6 : 1 }}
     >
-      <Group justify="space-between" wrap="nowrap">
-        <UnstyledButton onClick={onStart} style={{ flex: 1 }} aria-label={`Start ${step.title}`}>
-          <Group gap="sm" wrap="nowrap">
-            <ThemeIcon
-              radius="xl"
-              size={28}
-              variant={step.done ? "filled" : current ? "light" : "default"}
-              color={step.skipped ? "gray" : undefined}
-            >
-              {step.done && !step.skipped ? (
-                <IconCheck size={16} />
-              ) : (
-                <Text size="xs" fw={700}>
-                  {index + 1}
-                </Text>
-              )}
-            </ThemeIcon>
-            <div>
-              <Text fw={600} td={step.skipped ? "line-through" : undefined}>
-                {step.title}
+      <UnstyledButton onClick={onStart} style={{ flex: 1 }} aria-label={`Start ${step.title}`}>
+        <Group gap="md" wrap="nowrap">
+          <ThemeIcon
+            radius="xl"
+            size={30}
+            variant={step.done && !step.skipped ? "filled" : "default"}
+            color={step.done && !step.skipped ? "teal" : undefined}
+          >
+            {step.done && !step.skipped ? (
+              <IconCheck size={16} />
+            ) : (
+              <Text size="sm" fw={600}>
+                {index + 1}
               </Text>
-              <Text size="sm" c="dimmed">
-                {step.skipped ? "Skipped" : step.detail}
-                {showProgress ? ` · ${step.progress}/${step.target}` : ""}
-              </Text>
-            </div>
-          </Group>
-        </UnstyledButton>
-        <Group gap={4} wrap="nowrap">
-          <Text size="xs" c="dimmed">
-            {step.minutes} min
-          </Text>
-          {step.skipped ? (
-            <Tooltip label="Undo skip">
-              <ActionIcon
-                variant="subtle"
-                color="gray"
-                onClick={onUnskip}
-                aria-label={`Undo skip ${step.title}`}
-              >
-                <IconArrowBackUp size={16} />
-              </ActionIcon>
-            </Tooltip>
-          ) : (
-            !step.done && (
-              <Tooltip label="Skip today">
-                <ActionIcon
-                  variant="subtle"
-                  color="gray"
-                  onClick={onSkip}
-                  aria-label={`Skip ${step.title}`}
-                >
-                  <IconPlayerSkipForward size={16} />
-                </ActionIcon>
-              </Tooltip>
-            )
-          )}
+            )}
+          </ThemeIcon>
+          <div>
+            <Text fw={550} td={step.skipped ? "line-through" : undefined}>
+              {step.title}
+            </Text>
+            <Text size="sm" c="dimmed">
+              {step.skipped ? "Skipped" : step.detail}
+              {showProgress ? ` · ${step.progress}/${step.target}` : ""}
+            </Text>
+          </div>
         </Group>
-      </Group>
-    </Paper>
+      </UnstyledButton>
+      <Text size="sm" c="dimmed" style={{ flex: "none" }}>
+        {step.minutes} min
+      </Text>
+      {step.skipped ? (
+        <Tooltip label="Undo skip">
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            onClick={onUnskip}
+            aria-label={`Undo skip ${step.title}`}
+          >
+            <IconArrowBackUp size={16} />
+          </ActionIcon>
+        </Tooltip>
+      ) : step.done ? (
+        <span style={{ width: 28 }} />
+      ) : (
+        <Tooltip label="Skip today">
+          <ActionIcon
+            variant="subtle"
+            color="gray"
+            onClick={onSkip}
+            aria-label={`Skip ${step.title}`}
+          >
+            <IconPlayerSkipForward size={16} />
+          </ActionIcon>
+        </Tooltip>
+      )}
+    </div>
   );
 }
 
@@ -408,6 +428,16 @@ function ActiveStep({
         onDone={onBack}
       />,
     );
+  if (id === "learn" && data.learn && data.chapter)
+    return (
+      <Chapter
+        id={data.chapter.lesson.id}
+        data={data.learn}
+        onData={(learn) => onData({ learn })}
+        onExit={onBack}
+        exitLabel="Lesson"
+      />
+    );
   if (id === "endgame" && data.endgame)
     return shell(
       <EndgameSession
@@ -431,7 +461,14 @@ function ActiveStep({
   );
 }
 
-export default function TodayLesson({ onDataChanged }: { onDataChanged?: () => void }) {
+export default function TodayLesson({
+  onDataChanged,
+  onReview,
+}: {
+  onDataChanged?: () => void;
+  /** Open the review of a game. */
+  onReview?: (g: GameSummary) => void;
+}) {
   const prefs = useAtomValue(lessonPrefsAtom);
   const selectedDb = useAtomValue(selectedPuzzleDbAtom);
   const [data, setData] = useState<Data | null>(null);
@@ -474,6 +511,11 @@ export default function TodayLesson({ onDataChanged }: { onDataChanged?: () => v
       totalMistakes: data.stats?.mistakes ?? 0,
       endgame: data.endgame,
       openings: data.openings,
+      learn: data.chapter && {
+        title: data.chapter.lesson.title,
+        minutes: data.chapter.lesson.minutes,
+        kind: data.chapter.kind,
+      },
     });
   }, [data, prefs, focus]);
 
@@ -540,7 +582,6 @@ export default function TodayLesson({ onDataChanged }: { onDataChanged?: () => v
     daySeed: Number(data.today.date.replaceAll("-", "")),
   });
   const current = plan.steps.find((s) => s.id === plan.currentId) ?? null;
-  const remainingMin = plan.steps.filter((s) => !s.done).reduce((a, s) => a + s.minutes, 0);
   const dateLabel = new Date(`${data.today.date}T12:00:00`).toLocaleDateString(undefined, {
     weekday: "long",
     month: "long",
@@ -548,67 +589,97 @@ export default function TodayLesson({ onDataChanged }: { onDataChanged?: () => v
   });
   const started = plan.steps.some((s) => s.done || s.progress > 0);
 
+  const last = data.lastGame;
   return (
-    <Stack gap="lg" maw={720}>
-      <Group justify="space-between" align="flex-end">
-        <div>
-          <Text size="sm" c="dimmed">
-            {dateLabel}
-            {plan.kind === "lesson" ? ` · Lesson ${lessonNumber}` : " · Rest day"}
-            {streak > 0 ? ` · ${streak} in a row` : ""}
-          </Text>
-          {plan.kind === "lesson" && !plan.complete && (
-            <Text size="sm" c="dimmed">
-              About {remainingMin} minutes left
-            </Text>
+    <Stack gap="xl">
+      <div className={classes.hero} style={{ backgroundImage: `url(${hero})` }}>
+        <Text c="#cdd6c6" mb={8}>
+          {dateLabel}
+          {plan.kind === "lesson" ? ` · Lesson ${lessonNumber}` : " · Rest day"}
+          {streak > 0 ? ` · ${streak} in a row` : ""}
+        </Text>
+        <Text className={classes.heroText} data-testid="coach-message">
+          {message}
+        </Text>
+        <Group mt="lg">
+          {current && (
+            <Button size="lg" onClick={() => setActive(current.id)}>
+              {started ? `Continue: ${current.title}` : `Start: ${current.title}`}
+            </Button>
           )}
-        </div>
-        <WeekStrip history={data.history} trainingDays={trainingDays} todayDate={data.today.date} />
-      </Group>
+          {plan.kind === "rest" && (
+            <Button size="lg" variant="default" onClick={() => mark("train_anyway", true)}>
+              Train anyway
+            </Button>
+          )}
+        </Group>
+      </div>
 
-      <Text fz={19} fw={500} lh={1.5} data-testid="coach-message">
-        {message}
-      </Text>
-
-      {focus && plan.kind === "lesson" && (
-        <Card withBorder radius="md" p="sm" bg="var(--mantine-color-default-hover)">
-          <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
-            This week's focus
-          </Text>
-          <Text fw={600}>{focus.title}</Text>
-          <Text size="sm">{focus.rule}</Text>
-        </Card>
-      )}
-
-      <StudiesTodayLine />
-
-      {plan.steps.length > 0 && (
-        <Stack gap="xs">
-          {plan.steps.map((s, i) => (
-            <StepRow
-              key={s.id}
-              step={s}
-              index={i}
-              current={s.id === plan.currentId}
-              onStart={() => setActive(s.id)}
-              onSkip={() => mark(`skip:${s.id}`, true)}
-              onUnskip={() => mark(`skip:${s.id}`, false)}
-            />
-          ))}
+      <Group align="flex-start" gap="xl">
+        <Stack style={{ flex: "2 1 460px" }} gap="md">
+          {plan.steps.length > 0 && (
+            <div>
+              <Group justify="space-between" mb="sm">
+                <SectionTitle>Today</SectionTitle>
+                <WeekStrip
+                  history={data.history}
+                  trainingDays={trainingDays}
+                  todayDate={data.today.date}
+                />
+              </Group>
+              {plan.steps.map((s, i) => (
+                <StepRow
+                  key={s.id}
+                  step={s}
+                  index={i}
+                  current={s.id === plan.currentId}
+                  onStart={() => setActive(s.id)}
+                  onSkip={() => mark(`skip:${s.id}`, true)}
+                  onUnskip={() => mark(`skip:${s.id}`, false)}
+                />
+              ))}
+            </div>
+          )}
+          <StudiesTodayLine />
         </Stack>
-      )}
 
-      <Group>
-        {current && (
-          <Button size="md" onClick={() => setActive(current.id)}>
-            {started ? `Continue: ${current.title}` : `Start: ${current.title}`}
-          </Button>
-        )}
-        {plan.kind === "rest" && (
-          <Button variant="light" onClick={() => mark("train_anyway", true)}>
-            Train anyway
-          </Button>
-        )}
+        <Stack style={{ flex: "1 1 300px" }} gap="md">
+          {data.chapter && !plan.steps.some((s) => s.id === "learn") && (
+            <UnstyledButton className={classes.tile} onClick={() => setActive("learn")}>
+              <Group wrap="nowrap" gap="md">
+                <Cover track={data.chapter.lesson.track} width={104} />
+                <div>
+                  <Text c="dimmed">{data.chapter.reason}</Text>
+                  <Text fz={20} fw={500} lh={1.25}>
+                    {data.chapter.lesson.title}
+                  </Text>
+                </div>
+              </Group>
+            </UnstyledButton>
+          )}
+          {focus && plan.kind === "lesson" && (
+            <div className={classes.surface}>
+              <Text size="sm" c="dimmed">
+                This week's focus
+              </Text>
+              <Text fw={600}>{focus.title}</Text>
+              <Text mt={4}>{focus.rule}</Text>
+            </div>
+          )}
+          {last && onReview && (
+            <UnstyledButton className={classes.tile} onClick={() => onReview(last)}>
+              <Text size="sm" c="dimmed">
+                Your last game
+              </Text>
+              <Text fw={600}>
+                against {(last.color === "white" ? last.black : last.white) || "unknown"}
+              </Text>
+              <Text mt={4}>
+                {last.accuracy === null ? "Review it move by move." : "Open the review again."}
+              </Text>
+            </UnstyledButton>
+          )}
+        </Stack>
       </Group>
     </Stack>
   );

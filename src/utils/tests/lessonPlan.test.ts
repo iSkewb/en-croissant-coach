@@ -46,6 +46,26 @@ describe("planLesson", () => {
         expect(p.steps.find((s) => s.id === "play")!.detail).toContain("Maia 1100");
     });
 
+    test("a chapter from the library takes the place of the focus puzzles", () => {
+        const learn = { title: "The pin", minutes: 8, kind: "next" };
+        const p = planLesson({ ...base, learn });
+        const ids = p.steps.map((s) => s.id);
+        expect(ids).toContain("learn");
+        expect(ids).not.toContain("focus");
+        expect(p.steps.find((s) => s.id === "learn")!.detail).toBe("The pin");
+
+        const studied = planLesson({ ...base, learn, today: { ...base.today, lessonsDone: 1 } });
+        expect(studied.steps.find((s) => s.id === "learn")!.done).toBe(true);
+
+        const long = planLesson({
+            ...base,
+            learn,
+            settings: { ...base.settings, length: 60 },
+        }).steps.map((s) => s.id);
+        expect(long).toContain("learn");
+        expect(long).toContain("focus");
+    });
+
     test("steps tick off from activity, marks and skips", () => {
         const p = planLesson({
             ...base,

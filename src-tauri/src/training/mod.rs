@@ -17,6 +17,7 @@ pub mod coach;
 pub mod features;
 pub mod ingest;
 pub mod maia;
+pub mod review;
 pub mod store;
 pub mod uci;
 
@@ -430,6 +431,8 @@ pub struct TodayCounts {
     pub games_analyzed: u32,
     /// Manual marks for today (e.g. "lookback", "lesson_complete", "skip:warmup").
     pub marks: Vec<String>,
+    /// Lessons from the library finished today.
+    pub lessons_done: u32,
     pub insight_today: bool,
     /// Local date of the latest pattern analysis, if any.
     pub latest_insight_date: Option<String>,
@@ -530,4 +533,68 @@ pub struct StudyChapter {
     pub pgn: String,
     pub lichess_chapter_id: Option<String>,
     pub created_at: Option<String>,
+}
+
+/// How far you are with one lesson of the library (`src/components/coach/learn`).
+/// The schedule itself is computed in the frontend (`learn/mastery.ts`); Rust only stores it.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct LessonProgress {
+    pub lesson_id: String,
+    /// 0 = started, 1 = learned, 2 = solid, 3 = strong, 4 = mastered.
+    pub stage: u32,
+    /// Local date (YYYY-MM-DD) of the next check, if any.
+    pub due: Option<String>,
+    /// Best and latest share of exercises solved without help, 0–100.
+    pub best: u32,
+    pub last: u32,
+    pub runs: u32,
+    /// Step to continue from when the lesson was left half-way.
+    pub step: u32,
+    pub updated_at: Option<String>,
+}
+
+/// One finished round of a training game.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GameScore {
+    pub game: String,
+    pub score: u32,
+    /// Exercises tried in the round.
+    pub total: u32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct GameBest {
+    pub game: String,
+    pub best: u32,
+    pub rounds: u32,
+    pub last: u32,
+    /// Correct answers out of everything tried in the last 30 days, in percent.
+    pub accuracy: u32,
+    pub last_date: Option<String>,
+}
+
+/// A question about a position ("Ask Coach").
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct AskRequest {
+    pub engine_path: String,
+    pub fen: String,
+    /// The colour you play: "white" | "black".
+    pub side: String,
+    /// The move that was played from this position, if the question is about one.
+    pub played_uci: Option<String>,
+    /// SAN moves that led here.
+    pub moves_before: Vec<String>,
+    pub question: String,
+    pub history: Vec<AskTurn>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize, Type)]
+#[serde(rename_all = "camelCase")]
+pub struct AskTurn {
+    pub question: String,
+    pub answer: String,
 }

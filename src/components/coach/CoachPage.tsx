@@ -1,512 +1,162 @@
-import { LineChart } from "@mantine/charts";
-import {
-  Alert,
-  Button,
-  Card,
-  Collapse,
-  Group,
-  List,
-  Progress,
-  ScrollArea,
-  SegmentedControl,
-  Select,
-  SimpleGrid,
-  Stack,
-  Table,
-  Tabs,
-  Text,
-  Title,
-} from "@mantine/core";
-import { IconChevronDown, IconChevronRight, IconPuzzle, IconRefresh } from "@tabler/icons-react";
+// The Coach: one shell, seven places. Home tells you what to do today; the rest is there when
+// you want to choose for yourself.
+import { Alert, Group, ScrollArea, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
 import { useCallback, useEffect, useState } from "react";
-import { events } from "@/bindings";
 import {
+  type GameSummary,
   type Insight,
-  INGEST_PROGRESS_ID,
-  type MaiaSummary,
   type Mistake,
-  type PuzzleProfile,
-  primaryLabel,
   type TrainingStats,
-  TAG_LABELS,
-  tagLabel,
   training,
 } from "@/utils/training";
-import { analyzeAccount, connectedAccounts } from "./autoAnalyze";
+import classes from "./Coach.module.css";
 import CoachPlay from "./CoachPlay";
 import CoachPuzzles, { type PracticeTarget } from "./CoachPuzzles";
 import CoachSettings from "./CoachSettings";
+import EndgameCourse from "./endgame/EndgameCourse";
+import GameReview from "./games/GameReview";
+import GamesPage from "./games/GamesPage";
+import LearnPage from "./learn/LearnPage";
+import TodayLesson from "./lesson/TodayLesson";
 import { MistakeDetail } from "./MistakeDetail";
 import MistakeDrill from "./MistakeDrill";
-import TodayLesson from "./lesson/TodayLesson";
-import EndgameCourse from "./endgame/EndgameCourse";
 import OpeningsPage from "./openings/OpeningsPage";
-import { toChessComRapid } from "./playLogic";
+import ProgressPage from "./ProgressPage";
 import StudiesPage, { useAutoStudies } from "./studies/StudiesPage";
+import TrainersPage from "./trainers/TrainersPage";
+import type { GameId } from "./trainers/trainerLogic";
+import { TRAINERS } from "./trainers/trainerLogic";
+import { PageHeader, Piece, SectionTitle } from "./ui";
 
-function StatTile({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return (
-    <Card withBorder p="sm">
-      <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
-        {label}
-      </Text>
-      <Text fz={26} fw={700}>
-        {value}
-      </Text>
-      {hint && (
-        <Text size="xs" c="dimmed">
-          {hint}
-        </Text>
-      )}
-    </Card>
-  );
-}
+const TABS = [
+  { id: "home", label: "Home" },
+  { id: "learn", label: "Learn" },
+  { id: "practice", label: "Practice" },
+  { id: "games", label: "Games" },
+  { id: "play", label: "Play" },
+  { id: "progress", label: "Progress" },
+  { id: "settings", label: "Settings" },
+] as const;
+type Tab = (typeof TABS)[number]["id"];
 
-function AnalyzeGames({ onDone }: { onDone: () => void }) {
-  const [running, setRunning] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [message, setMessage] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const AREAS = [
+  {
+    id: "drills",
+    piece: "pawn-white",
+    title: "My mistakes",
+    text: "Positions where you went wrong. Find the better move this time.",
+  },
+  {
+    id: "puzzles",
+    piece: "queen-white",
+    title: "Puzzles",
+    text: "Aimed at your weak spots, or any theme you pick.",
+  },
+  {
+    id: "openings",
+    piece: "knight-white",
+    title: "My repertoire",
+    text: "Your own opening lines, reviewed just before you forget them.",
+  },
+  {
+    id: "endgames",
+    piece: "king-white",
+    title: "Endgame drills",
+    text: "Play the key endings out against the engine.",
+  },
+  {
+    id: "studies",
+    piece: "rook-white",
+    title: "Lichess studies",
+    text: "Lessons on any topic, sent to your Lichess account.",
+  },
+] as const;
+type Area = (typeof AREAS)[number]["id"] | GameId;
 
-  useEffect(() => {
-    const unlisten = events.progressEvent.listen(({ payload }) => {
-      if (payload.id === INGEST_PROGRESS_ID) setProgress(payload.progress);
-    });
-    return () => {
-      unlisten.then((f) => f());
-    };
-  }, []);
-
-  async function run() {
-    setRunning(true);
-    setError(null);
-    setMessage(null);
-    const accounts = connectedAccounts();
-    if (accounts.length === 0) {
-      setError("Connect your Chess.com or Lichess account on the Accounts page first.");
-      setRunning(false);
-      return;
-    }
-    let games = 0;
-    let mistakes = 0;
-    let refreshed = false;
-    try {
-      for (const acc of accounts) {
-        const s = await analyzeAccount(acc);
-        if (!s) continue;
-        games += s.gamesAnalyzed;
-        mistakes += s.mistakesFound;
-        refreshed ||= s.insightRefreshed;
-        if (s.cancelled) break;
-      }
-      setMessage(
-        games === 0
-          ? "No new games. Use “Download games” on the Accounts page to fetch recent ones."
-          : `Analysed ${games} game${games === 1 ? "" : "s"}, found ${mistakes} mistakes.${refreshed ? " Coach insights updated." : ""}`,
-      );
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setRunning(false);
-      onDone();
-    }
-  }
-
-  return (
-    <Card withBorder>
-      <Stack gap="xs">
-        <Group justify="space-between">
-          <Title order={5}>Your games</Title>
-          <Group gap="xs">
-            {running && (
-              <Button
-                size="xs"
-                variant="subtle"
-                color="red"
-                onClick={() => training.cancelIngest()}
-              >
-                Stop
-              </Button>
-            )}
-            <Button size="xs" onClick={run} loading={running}>
-              Analyse new games
-            </Button>
-          </Group>
-        </Group>
-        {running && <Progress value={progress} animated />}
-        {message && <Text size="sm">{message}</Text>}
-        {error && (
-          <Text size="sm" c="red">
-            {error}
-          </Text>
-        )}
-      </Stack>
-    </Card>
-  );
-}
-
-function InsightCard({
-  insight,
-  onOpenMistake,
-  onRefreshed,
-  onPractice,
-}: {
-  insight: Insight | null;
-  onOpenMistake: (id: number) => void;
-  onRefreshed: () => void;
-  onPractice: (t: PracticeTarget) => void;
-}) {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function refresh() {
-    setLoading(true);
-    setError(null);
-    try {
-      await training.runInsights();
-      onRefreshed();
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  return (
-    <Card withBorder>
-      <Stack gap="sm">
-        <Group justify="space-between">
-          <Title order={5}>What the coach sees</Title>
-          <Button
-            size="xs"
-            variant="light"
-            leftSection={<IconRefresh size="0.9rem" />}
-            loading={loading}
-            onClick={refresh}
-          >
-            {insight ? "Refresh" : "Analyse my patterns"}
-          </Button>
-        </Group>
-        {error && (
-          <Text size="sm" c="red">
-            {error}
-          </Text>
-        )}
-        {!insight && !error && (
-          <Text size="sm" c="dimmed">
-            After a few analysed games, the coach looks across all your mistakes and finds the
-            habits that cost you the most.
-          </Text>
-        )}
-        {insight && (
-          <>
-            <Text>{insight.summary}</Text>
-            {[...insight.weaknesses]
-              .sort((a, b) => a.priority - b.priority)
-              .map((w) => (
-                <Card key={w.title} withBorder p="sm" bg="var(--mantine-color-default-hover)">
-                  <Stack gap={4}>
-                    <Text fw={600}>
-                      {w.priority}. {w.title}
-                    </Text>
-                    <Text size="sm">{w.evidence}</Text>
-                    <Text size="sm" fw={500}>
-                      Rule: {w.ruleOfThumb}
-                    </Text>
-                    {w.puzzleThemes.length > 0 && (
-                      <Group>
-                        <Button
-                          size="compact-xs"
-                          variant="light"
-                          leftSection={<IconPuzzle size="0.8rem" />}
-                          onClick={() => onPractice({ title: w.title, themes: w.puzzleThemes })}
-                        >
-                          Practise this
-                        </Button>
-                      </Group>
-                    )}
-                    {w.mistakeIds.length > 0 && (
-                      <Group gap={4}>
-                        <Text size="xs" c="dimmed">
-                          Examples:
-                        </Text>
-                        {w.mistakeIds.map((id) => (
-                          <Button
-                            key={id}
-                            size="compact-xs"
-                            variant="subtle"
-                            onClick={() => onOpenMistake(id)}
-                          >
-                            #{id}
-                          </Button>
-                        ))}
-                      </Group>
-                    )}
-                  </Stack>
-                </Card>
-              ))}
-            {insight.plan.length > 0 && (
-              <>
-                <Text fw={600} size="sm">
-                  This week
-                </Text>
-                <List size="sm">
-                  {insight.plan.map((p) => (
-                    <List.Item key={p}>{p}</List.Item>
-                  ))}
-                </List>
-              </>
-            )}
-            {insight.strengths.length > 0 && (
-              <Text size="sm" c="dimmed">
-                Strengths: {insight.strengths.join(" · ")}
-              </Text>
-            )}
-            {insight.progressNote && (
-              <Text size="sm" c="dimmed">
-                Progress: {insight.progressNote}
-              </Text>
-            )}
-            <Text size="xs" c="dimmed">
-              Based on {insight.mistakesAnalyzed} mistakes · {insight.createdAt}
-            </Text>
-          </>
-        )}
-      </Stack>
-    </Card>
-  );
-}
-
-function CountBars({
-  title,
-  rows,
-  label = (k: string) => k,
-}: {
-  title: string;
-  rows: { key: string; count: number }[];
-  label?: (k: string) => string;
-}) {
-  const max = Math.max(1, ...rows.map((r) => r.count));
-  return (
-    <Card withBorder>
-      <Title order={6} mb="xs">
-        {title}
-      </Title>
-      <Stack gap={6}>
-        {rows.length === 0 && (
-          <Text size="sm" c="dimmed">
-            No data yet
-          </Text>
-        )}
-        {rows.slice(0, 8).map((r) => (
-          <div key={r.key}>
-            <Group justify="space-between" gap={4}>
-              <Text size="xs">{label(r.key)}</Text>
-              <Text size="xs" c="dimmed">
-                {r.count}
-              </Text>
-            </Group>
-            <Progress value={(r.count / max) * 100} size="sm" />
-          </div>
-        ))}
-      </Stack>
-    </Card>
-  );
-}
-
-function ProgressView({
+function PracticePage({
+  area,
+  setArea,
   stats,
   insight,
+  target,
+  onTargetUsed,
   reload,
-  openMistake,
-  onPractice,
 }: {
+  area: Area | null;
+  setArea: (a: Area | null) => void;
   stats: TrainingStats | null;
   insight: Insight | null;
+  target: PracticeTarget | null;
+  onTargetUsed: () => void;
   reload: () => void;
-  openMistake: (id: number) => void;
-  onPractice: (t: PracticeTarget) => void;
 }) {
-  const [profile, setProfile] = useState<PuzzleProfile | null>(null);
-  const [maia, setMaia] = useState<MaiaSummary | null>(null);
-  const [details, setDetails] = useState(false);
-  const [library, setLibrary] = useState(false);
-  const [selected, setSelected] = useState<Mistake | null>(null);
-
-  useEffect(() => {
-    training
-      .puzzleProfile()
-      .then(setProfile)
-      .catch(() => {});
-    training
-      .maiaSummary()
-      .then(setMaia)
-      .catch(() => {});
-  }, []);
-
-  // Exclude pure context tags from the "what goes wrong" chart.
-  const contextTags = new Set(["was_winning", "was_losing", "time_pressure", "rushed"]);
-  return (
-    <Stack maw={960}>
-      <SimpleGrid cols={{ base: 1, sm: 3 }}>
-        <StatTile
-          label="Mistakes per game"
-          value={(stats?.mistakesPerGame ?? 0).toFixed(1)}
-          hint={`${stats?.games ?? 0} games analysed · lower is better`}
-        />
-        <StatTile
-          label="Puzzle rating"
-          value={profile && profile.attempts > 0 ? String(Math.round(profile.rating)) : "–"}
-          hint={profile ? `${profile.solved}/${profile.attempts} solved` : undefined}
-        />
-        <StatTile
-          label="Beating Maia at"
-          value={maia && maia.games > 0 ? String(maia.suggestedElo) : "–"}
-          hint={
-            maia && maia.games > 0
-              ? `≈ ${toChessComRapid(maia.suggestedElo)} Chess.com rapid · ${maia.games} games`
-              : "Play a game to find your level"
+  const weak = [
+    ...[...(insight?.weaknesses ?? [])]
+      .sort((a, b) => a.priority - b.priority)
+      .flatMap((w) => w.drillTags),
+    ...(stats?.byTag ?? []).map((t) => t.key),
+  ];
+  const info = AREAS.find((a) => a.id === area);
+  if (info)
+    return (
+      <Stack gap="lg">
+        <PageHeader
+          title={info.title}
+          text={
+            info.id === "drills" && stats && stats.cardsRetired > 0
+              ? `${stats.cardsRetired} solved for good. They only come back now and then for a quick re-test.`
+              : undefined
           }
+          onBack={() => setArea(null)}
+          backLabel="Practice"
         />
-      </SimpleGrid>
-      {(stats?.monthlyRate.length ?? 0) > 1 && (
-        <Card withBorder>
-          <Title order={6} mb="xs">
-            Mistakes per game over time
-          </Title>
-          <LineChart
-            h={200}
-            data={stats!.monthlyRate}
-            dataKey="month"
-            series={[{ name: "mistakesPerGame", label: "Mistakes / game", color: "blue.6" }]}
-            curveType="monotone"
-          />
-        </Card>
-      )}
-      <InsightCard
-        insight={insight}
-        onOpenMistake={openMistake}
-        onRefreshed={reload}
-        onPractice={onPractice}
-      />
-      <AnalyzeGames onDone={reload} />
-      <Button
-        variant="subtle"
-        justify="flex-start"
-        leftSection={details ? <IconChevronDown size={16} /> : <IconChevronRight size={16} />}
-        onClick={() => setDetails((d) => !d)}
-      >
-        Breakdown
-      </Button>
-      <Collapse expanded={details}>
-        <SimpleGrid cols={{ base: 1, md: 2 }}>
-          <CountBars
-            title="What goes wrong"
-            rows={(stats?.byTag ?? []).filter((r) => !contextTags.has(r.key))}
-            label={tagLabel}
-          />
-          <CountBars
-            title="When it goes wrong"
-            rows={[
-              ...(stats?.byPhase ?? []),
-              ...(stats?.byTag ?? [])
-                .filter((r) => contextTags.has(r.key))
-                .map((r) => ({ ...r, key: tagLabel(r.key) })),
-            ]}
-          />
-          <CountBars title="By opening" rows={stats?.byOpening ?? []} />
-          <CountBars title="By time control" rows={stats?.byTimeControl ?? []} />
-        </SimpleGrid>
-      </Collapse>
-      <Button
-        variant="subtle"
-        justify="flex-start"
-        leftSection={library ? <IconChevronDown size={16} /> : <IconChevronRight size={16} />}
-        onClick={() => setLibrary((d) => !d)}
-      >
-        All my mistakes
-      </Button>
-      <Collapse expanded={library}>{library && <MistakeList openMistake={setSelected} />}</Collapse>
-      <MistakeDetail mistake={selected} onClose={() => setSelected(null)} />
-    </Stack>
-  );
-}
-
-function MistakeList({ openMistake }: { openMistake: (m: Mistake) => void }) {
-  const [tag, setTag] = useState<string | null>(null);
-  const [phase, setPhase] = useState<string | null>(null);
-  const [severity, setSeverity] = useState<string | null>(null);
-  const [rows, setRows] = useState<Mistake[]>([]);
-
-  useEffect(() => {
-    training
-      .mistakes({ tag, phase, severity, limit: 300 })
-      .then(setRows)
-      .catch(() => setRows([]));
-  }, [tag, phase, severity]);
+        {info.id === "drills" ? (
+          <MistakeDrill onChange={reload} />
+        ) : info.id === "openings" ? (
+          <OpeningsPage />
+        ) : info.id === "endgames" ? (
+          <EndgameCourse />
+        ) : info.id === "studies" ? (
+          <StudiesPage />
+        ) : (
+          <CoachPuzzles insight={insight} initialTarget={target} onTargetUsed={onTargetUsed} />
+        )}
+      </Stack>
+    );
+  if (area && TRAINERS.some((t) => t.id === area))
+    return <TrainersPage key={area} initial={area as GameId} onExit={() => setArea(null)} />;
 
   return (
-    <Stack>
-      <Group>
-        <Select
-          placeholder="Any pattern"
-          clearable
-          data={Object.entries(TAG_LABELS).map(([value, label]) => ({ value, label }))}
-          value={tag}
-          onChange={setTag}
-        />
-        <Select
-          placeholder="Any phase"
-          clearable
-          data={["opening", "middlegame", "endgame"]}
-          value={phase}
-          onChange={setPhase}
-        />
-        <Select
-          placeholder="Any severity"
-          clearable
-          data={["blunder", "mistake", "inaccuracy"]}
-          value={severity}
-          onChange={setSeverity}
-        />
-        <Text size="sm" c="dimmed">
-          {rows.length} shown
+    <Stack gap={28}>
+      <PageHeader title="Practice" />
+      <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+        {AREAS.map((a) => (
+          <UnstyledButton key={a.id} className={classes.tile} onClick={() => setArea(a.id)}>
+            <Group wrap="nowrap" align="center" gap="md">
+              <Piece name={a.piece} />
+              <div>
+                <Text fw={500} fz={20}>
+                  {a.title}
+                </Text>
+                <Text c="dimmed" mt={2} lh={1.4}>
+                  {a.text}
+                </Text>
+                {a.id === "drills" && stats && stats.cardsDue > 0 && (
+                  <Text mt={4}>{stats.cardsDue} waiting</Text>
+                )}
+              </div>
+            </Group>
+          </UnstyledButton>
+        ))}
+      </SimpleGrid>
+      <div>
+        <SectionTitle>Practice games</SectionTitle>
+        <Text c="dimmed" size="sm" mb="md" maw={640}>
+          Short rounds of about three minutes. Each trains one skill you use in every real game, and
+          you only compete with your own best.
         </Text>
-      </Group>
-      <ScrollArea h="calc(100vh - 220px)">
-        <Table highlightOnHover>
-          <Table.Thead>
-            <Table.Tr>
-              <Table.Th>Date</Table.Th>
-              <Table.Th>Opponent</Table.Th>
-              <Table.Th>Move</Table.Th>
-              <Table.Th>Played / Best</Table.Th>
-              <Table.Th>Win % lost</Table.Th>
-              <Table.Th>What happened</Table.Th>
-            </Table.Tr>
-          </Table.Thead>
-          <Table.Tbody>
-            {rows.map((m) => (
-              <Table.Tr key={m.id} style={{ cursor: "pointer" }} onClick={() => openMistake(m)}>
-                <Table.Td>{m.date}</Table.Td>
-                <Table.Td>{m.opponent}</Table.Td>
-                <Table.Td>{Math.floor(m.ply / 2) + 1}</Table.Td>
-                <Table.Td>
-                  <Text span c="red">
-                    {m.playedSan}
-                  </Text>{" "}
-                  /{" "}
-                  <Text span c="green">
-                    {m.bestSan}
-                  </Text>
-                </Table.Td>
-                <Table.Td>{Math.round(m.winDrop)}</Table.Td>
-                <Table.Td>{primaryLabel(m.tags)}</Table.Td>
-              </Table.Tr>
-            ))}
-          </Table.Tbody>
-        </Table>
-      </ScrollArea>
+        <TrainersPage weakTags={weak} onPick={setArea} />
+      </div>
     </Stack>
   );
 }
@@ -516,19 +166,16 @@ export default function CoachPage() {
   const [insight, setInsight] = useState<Insight | null>(null);
   const [selected, setSelected] = useState<Mistake | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [tab, setTab] = useState<string | null>("today");
-  const [practiceKind, setPracticeKind] = useState<
-    "drills" | "openings" | "puzzles" | "endgames" | "studies"
-  >("drills");
+  const [tab, setTab] = useState<Tab>("home");
+  // Clicking the tab you are on takes you back to its first page.
+  const [visit, setVisit] = useState(0);
+  const [area, setArea] = useState<Area | null>(null);
   const [practice, setPractice] = useState<PracticeTarget | null>(null);
+  const [chapter, setChapter] = useState<string | null>(null);
+  const [review, setReview] = useState<GameSummary | null>(null);
   useAutoStudies();
   const clearPractice = useCallback(() => setPractice(null), []);
-
-  function startPractice(t: PracticeTarget) {
-    setPractice(t);
-    setPracticeKind("puzzles");
-    setTab("practice");
-  }
+  const clearChapter = useCallback(() => setChapter(null), []);
 
   const reload = useCallback(() => {
     training
@@ -540,92 +187,81 @@ export default function CoachPage() {
       .then(setInsight)
       .catch(() => {});
   }, []);
-
   useEffect(() => {
     reload();
   }, [reload]);
 
-  async function openMistakeById(id: number) {
-    setSelected(await training.mistake(id));
+  function go(t: Tab) {
+    setReview(null);
+    setArea(null);
+    setTab(t);
+    setVisit((v) => v + 1);
   }
 
   return (
-    <Stack p="md" h="100%" gap="sm">
-      {loadError && <Alert color="red">{loadError}</Alert>}
-      <Tabs value={tab} onChange={setTab} keepMounted={false} variant="pills" radius="xl">
-        <Tabs.List>
-          <Tabs.Tab value="today">Today</Tabs.Tab>
-          <Tabs.Tab value="practice">Practice</Tabs.Tab>
-          <Tabs.Tab value="play">Play</Tabs.Tab>
-          <Tabs.Tab value="progress">Progress</Tabs.Tab>
-          <Tabs.Tab value="settings">Settings</Tabs.Tab>
-        </Tabs.List>
-        <ScrollArea h="calc(100vh - 110px)" pt="md">
-          <Tabs.Panel value="today">
-            <TodayLesson onDataChanged={reload} />
-          </Tabs.Panel>
-          <Tabs.Panel value="practice">
-            <Stack>
-              <SegmentedControl
-                w="fit-content"
-                value={practiceKind}
-                onChange={(v) =>
-                  setPracticeKind(v as "drills" | "openings" | "puzzles" | "endgames" | "studies")
-                }
-                data={[
-                  {
-                    value: "drills",
-                    label: `My mistakes${stats && stats.cardsDue > 0 ? ` (${stats.cardsDue})` : ""}`,
-                  },
-                  { value: "openings", label: "Openings" },
-                  { value: "puzzles", label: "Puzzles" },
-                  { value: "endgames", label: "Endgames" },
-                  { value: "studies", label: "Studies" },
-                ]}
-              />
-              {practiceKind === "drills" ? (
-                <Stack gap="xs">
-                  {stats && stats.cardsRetired > 0 && (
-                    <Text size="xs" c="dimmed">
-                      Retired: {stats.cardsRetired}. Solved drills leave the rotation and come back
-                      now and then for a quick re-test.
-                    </Text>
-                  )}
-                  <MistakeDrill onChange={reload} />
-                </Stack>
-              ) : practiceKind === "openings" ? (
-                <OpeningsPage />
-              ) : practiceKind === "endgames" ? (
-                <EndgameCourse />
-              ) : practiceKind === "studies" ? (
-                <StudiesPage />
-              ) : (
-                <CoachPuzzles
-                  insight={insight}
-                  initialTarget={practice}
-                  onTargetUsed={clearPractice}
-                />
-              )}
-            </Stack>
-          </Tabs.Panel>
-          <Tabs.Panel value="play">
-            <CoachPlay />
-          </Tabs.Panel>
-          <Tabs.Panel value="progress">
-            <ProgressView
+    <div className={classes.page}>
+      <nav className={classes.nav} aria-label="Coach">
+        {TABS.map((t) => (
+          <UnstyledButton
+            key={t.id}
+            className={classes.navItem}
+            data-active={tab === t.id || undefined}
+            aria-current={tab === t.id ? "page" : undefined}
+            ml={t.id === "settings" ? "auto" : undefined}
+            onClick={() => go(t.id)}
+          >
+            {t.label}
+          </UnstyledButton>
+        ))}
+      </nav>
+      <ScrollArea style={{ flex: 1, minHeight: 0 }}>
+        <div className={classes.body} key={`${tab}-${visit}`}>
+          {loadError && (
+            <Alert color="red" mb="md">
+              {loadError}
+            </Alert>
+          )}
+          {tab === "home" &&
+            (review ? (
+              <GameReview game={review} onExit={() => setReview(null)} exitLabel="Home" />
+            ) : (
+              <TodayLesson onDataChanged={reload} onReview={setReview} />
+            ))}
+          {tab === "learn" && <LearnPage initial={chapter} onUsed={clearChapter} />}
+          {tab === "practice" && (
+            <PracticePage
+              area={area}
+              setArea={setArea}
+              stats={stats}
+              insight={insight}
+              target={practice}
+              onTargetUsed={clearPractice}
+              reload={reload}
+            />
+          )}
+          {tab === "games" && <GamesPage onChanged={reload} />}
+          {tab === "play" && <CoachPlay />}
+          {tab === "progress" && (
+            <ProgressPage
               stats={stats}
               insight={insight}
               reload={reload}
-              openMistake={openMistakeById}
-              onPractice={startPractice}
+              openMistake={async (id) => setSelected(await training.mistake(id))}
+              onPractice={(t) => {
+                setPractice(t);
+                setArea("puzzles");
+                setTab("practice");
+              }}
+              onBook={(id) => {
+                setChapter(id);
+                setTab("learn");
+              }}
             />
-          </Tabs.Panel>
-          <Tabs.Panel value="settings">
-            <CoachSettings />
-          </Tabs.Panel>
-        </ScrollArea>
-      </Tabs>
+          )}
+          {tab === "settings" && <CoachSettings />}
+        </div>
+      </ScrollArea>
       <MistakeDetail mistake={selected} onClose={() => setSelected(null)} />
-    </Stack>
+    </div>
   );
 }

@@ -14,7 +14,6 @@ import {
 } from "@mantine/core";
 import { IconBolt, IconPlayerPlay, IconQuestionMark } from "@tabler/icons-react";
 import { makeUci } from "chessops";
-import { useAtomValue } from "jotai";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
@@ -25,12 +24,12 @@ import {
   type MoveGrade,
   sameMove,
 } from "@/components/coach/drillLogic";
+import AskCoach from "@/components/coach/games/AskCoach";
+import { useCoachEnginePath } from "@/components/coach/useEnginePath";
 import { TreeStateContext } from "@/components/common/TreeStateContext";
-import { enginesAtom } from "@/state/atoms";
 import { positionFromFen } from "@/utils/chessops";
-import type { LocalEngine } from "@/utils/engines";
 import { normalizeScore } from "@/utils/score";
-import { coachIngestSettingsAtom, type DrillLine, formatEval, training } from "@/utils/training";
+import { type DrillLine, formatEval, training } from "@/utils/training";
 import { treeIteratorMainLine } from "@/utils/treeReducer";
 import {
   coverage,
@@ -42,15 +41,6 @@ import {
 
 const SCAN_DEPTH = 12;
 const MOVE_DEPTH = 14;
-
-function useCoachEnginePath(): string | null {
-  const ingest = useAtomValue(coachIngestSettingsAtom);
-  const engines = useAtomValue(enginesAtom);
-  return useMemo(() => {
-    const local = (engines ?? []).filter((e): e is LocalEngine => e.type === "local");
-    return (local.find((e) => e.id === ingest.engineId) ?? local[0])?.path ?? null;
-  }, [engines, ingest.engineId]);
-}
 
 /** White-POV centipawns for a drill line evaluated at `fen` (side-to-move POV). */
 function whiteCpOf(fen: string, line: DrillLine | undefined): number {
@@ -443,6 +433,41 @@ function WhyNotMyMove({ enginePath }: { enginePath: string | null }) {
   );
 }
 
+/** Questions about the move you are looking at (or the position, at the start). */
+function AskAboutThis() {
+  const store = useContext(TreeStateContext)!;
+  const orientation = useStore(store, (s) => s.headers.orientation ?? "white");
+  const cur = useStore(
+    store,
+    useShallow((s) => {
+      const n = s.currentNode();
+      const parent = s.position.length > 0 ? s.getNode(s.position.slice(0, -1)) : null;
+      return {
+        fen: parent?.fen ?? n.fen,
+        san: n.san,
+        uci: parent && n.move ? makeUci(n.move) : null,
+      };
+    }),
+  );
+  return (
+    <Card withBorder p="sm">
+      <Title order={6} mb="xs">
+        Ask Coach
+      </Title>
+      <AskCoach
+        fen={cur.fen}
+        side={orientation}
+        playedUci={cur.uci}
+        suggestions={
+          cur.uci
+            ? [`Is ${cur.san} a good move, and why?`, "What is the plan for me here?"]
+            : ["What is the plan here?"]
+        }
+      />
+    </Card>
+  );
+}
+
 export default function CoachPanel() {
   const enginePath = useCoachEnginePath();
   return (
@@ -456,6 +481,7 @@ export default function CoachPanel() {
         )}
         <WhyNotMyMove enginePath={enginePath} />
         <CriticalMoments enginePath={enginePath} />
+        {enginePath && <AskAboutThis />}
       </Stack>
     </ScrollArea>
   );

@@ -1,0 +1,360 @@
+/* The Club look for every Coach screen: green room, walnut, brass, and paper for reading. */
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: light-dark(
+    var(--mantine-color-body),
+    radial-gradient(120% 90% at 70% 0%, #1d4030 0%, #14301f 45%, #0f241a 100%)
+  );
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px 0;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.navItem {
+  padding: 8px 14px 12px;
+  font-size: 17px;
+  color: var(--mantine-color-dimmed);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 120ms ease;
+}
+.navItem:hover {
+  color: var(--mantine-color-text);
+}
+.navItem:focus-visible,
+.tile:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+.navItem[data-active] {
+  color: var(--mantine-color-text);
+  border-bottom-color: var(--mantine-primary-color-filled);
+}
+
+.body {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  /* Everything above and below a full-size board, so the whole board stays in view. */
+  --board-chrome: 350px;
+}
+.body :global(.mantine-Badge-label) {
+  text-transform: none;
+}
+
+.surface {
+  background: light-dark(var(--mantine-color-white), rgb(10 30 21 / 55%));
+  border: 1px solid light-dark(var(--mantine-color-default-border), rgb(242 234 217 / 13%));
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.tile {
+  composes: surface;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+.tile:hover {
+  border-color: var(--mantine-color-dimmed);
+  transform: translateY(-1px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border-top: 1px solid light-dark(var(--mantine-color-default-border), rgb(242 234 217 / 12%));
+}
+.row:hover {
+  background: var(--mantine-color-default-hover);
+}
+.row[data-active] {
+  background: var(--mantine-primary-color-light);
+}
+
+.list {
+  composes: surface;
+  padding: 6px;
+}
+
+/* Board on the left, words on the right; stacked on narrow windows. */
+.study {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+/* A game review has its graph above the board. */
+.underGraph {
+  --board-chrome: 445px;
+}
+.side {
+  flex: 1;
+  min-width: 300px;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .study {
+    flex-direction: column;
+  }
+  .side {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.prose {
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 4px;
+  font-size: 17px;
+}
+.option:hover:not([data-locked]) {
+  border-color: var(--mantine-primary-color-filled);
+}
+.option[data-state="right"] {
+  border-color: var(--mantine-color-teal-6);
+  background: var(--mantine-color-teal-light);
+}
+.option[data-state="wrong"] {
+  border-color: var(--mantine-color-red-6);
+  background: var(--mantine-color-red-light);
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.move {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.move:hover {
+  background: var(--mantine-color-default-hover);
+}
+.move[data-active] {
+  background: var(--mantine-primary-color-light);
+  font-weight: 600;
+}
+.moveNo {
+  color: var(--mantine-color-dimmed);
+  font-size: 13px;
+  padding: 3px 0 0 6px;
+}
+
+.steps {
+  display: flex;
+  gap: 3px;
+}
+.stepDot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mantine-color-default-border);
+}
+.stepDot[data-state="done"] {
+  background: var(--mantine-primary-color-filled);
+}
+.stepDot[data-state="clean"] {
+  background: var(--mantine-color-teal-6);
+}
+.stepDot[data-state="helped"] {
+  background: var(--mantine-color-yellow-6);
+}
+.stepDot[data-state="now"] {
+  background: var(--mantine-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .navItem {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}
+
+/* A page of a book. Mantine parts inside it are printed in ink instead of on green. */
+.leaf {
+  --mantine-color-text: #2b2118;
+  --mantine-color-dimmed: #6a5a43;
+  --mantine-color-default: #f8f0de;
+  --mantine-color-default-hover: rgb(120 84 36 / 11%);
+  --mantine-color-default-color: #2b2118;
+  --mantine-color-default-border: #cbb78f;
+  --mantine-primary-color-light: rgb(148 111 48 / 20%);
+  --mantine-primary-color-light-hover: rgb(148 111 48 / 28%);
+  --mantine-primary-color-light-color: #1c4836;
+  --mantine-primary-color-filled: #1f5240;
+  --mantine-primary-color-filled-hover: #286a52;
+  --mantine-color-brass-text: #1c4836;
+  --mantine-color-brass-light: rgb(148 111 48 / 20%);
+  --mantine-color-brass-light-hover: rgb(148 111 48 / 28%);
+  --mantine-color-brass-light-color: #1c4836;
+  --mantine-color-brass-filled: #1f5240;
+  --mantine-color-brass-filled-hover: #286a52;
+  --mantine-color-teal-light: #cfe3cd;
+  --mantine-color-teal-light-color: #1d5637;
+  --mantine-color-teal-6: #2c7a50;
+  --mantine-color-teal-text: #1d5637;
+  --mantine-color-red-light: #f0cfc2;
+  --mantine-color-red-light-color: #8c241a;
+  --mantine-color-red-6: #a83527;
+  --mantine-color-red-text: #8c241a;
+  --mantine-color-yellow-light: #f0dca4;
+  --mantine-color-yellow-light-color: #6d4a05;
+  --mantine-color-yellow-text: #7a5306;
+  --mantine-color-orange-text: #8a4310;
+  --mantine-color-gray-light-color: #4d3f2d;
+  color: #2b2118;
+  background: url("@/assets/club/paper.webp") center / 100% 100%;
+  border-radius: 3px 5px 5px 3px;
+  padding: 32px 36px;
+  /* The edges of the pages below this one. */
+  box-shadow:
+    1px 1px #d8c8a2,
+    2px 2px #a8946a,
+    3px 3px #e0d1ad,
+    4px 4px #a8946a,
+    5px 5px #dccca6,
+    0 22px 34px -10px rgb(0 0 0 / 60%);
+}
+.leaf :global(.mantine-Button-root[data-variant="filled"]) {
+  --button-color: #f8f0de !important;
+}
+.leaf .row {
+  border-color: #d3c199;
+}
+.part + .part {
+  margin-top: 28px;
+}
+
+.leafSide {
+  composes: side;
+  composes: leaf;
+  align-self: stretch;
+  max-width: none;
+}
+
+/* A book: the cover on the left, its contents on the right. */
+.openBook {
+  display: flex;
+  gap: 44px;
+  align-items: flex-start;
+}
+.bookSide {
+  width: 270px;
+  flex: none;
+}
+.openBook > .leaf {
+  flex: 1;
+  min-width: 0;
+}
+
+.pieceBox {
+  width: 58px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  filter: drop-shadow(-6px 5px 4px rgb(0 0 0 / 45%));
+}
+
+.photo {
+  flex: 1 1 380px;
+  min-height: 420px;
+  align-self: stretch;
+  background: #0d2018 center / cover no-repeat;
+  border-radius: 6px;
+  box-shadow: 0 22px 40px -18px rgb(0 0 0 / 75%);
+}
+
+/* Mantine cards on Coach screens look like our own surfaces. */
+.body :global(.mantine-Card-root) {
+  background: light-dark(var(--mantine-color-white), rgb(10 30 21 / 55%));
+  border-color: light-dark(var(--mantine-color-default-border), rgb(242 234 217 / 13%));
+  border-radius: 6px;
+}
+
+.feature {
+  composes: surface;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 28px 16px 20px;
+}
+
+.hero {
+  min-height: 340px;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #f2ead9;
+  background: #0d2018 right center / cover no-repeat;
+  border-radius: 6px;
+  box-shadow: 0 22px 40px -18px rgb(0 0 0 / 75%);
+}
+.heroText {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.25;
+  max-width: min(15em, 42%);
+  text-shadow: 0 1px 12px rgb(0 0 0 / 60%);
+}
+
+/* The wooden rim of a board. */
+.frame {
+  padding: 14px;
+  background: url("@/assets/club/wood.webp") center / cover;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px rgb(255 220 170 / 30%),
+    inset 0 -2px 3px rgb(0 0 0 / 50%),
+    0 22px 38px -14px rgb(0 0 0 / 75%);
+}
+.frame > * {
+  box-shadow:
+    0 0 0 2px #b9904a,
+    0 0 0 3px rgb(0 0 0 / 50%);
+}
+
+@media (max-width: 900px) {
+  .openBook {
+    flex-direction: column;
+  }
+  .heroText {
+    max-width: 60%;
+  }
+}

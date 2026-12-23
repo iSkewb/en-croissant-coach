@@ -12,10 +12,11 @@ use crate::{
     error::Error,
     progress::update_progress,
     training::{
-        claude_code, coach, coach::Backend, features, ingest, store::Store, uci::UciEngine,
+        claude_code, coach, coach::Backend, features, ingest,
+        review::{self, GameReview, GameSummary}, store::Store, uci::UciEngine,
         CoachSettings, CoachSettingsUpdate, CoachSettingsView, DrillCard, DrillLine, IngestOptions,
         maia::{self, MaiaPaths, MaiaStatus},
-        CoachPuzzle, DayActivity, EndgameAttempt, EndgameStat, RepCard, RepGame, RepLine, IngestSummary, Insight, MaiaGameRecord, MaiaSummary, Mistake,
+        AskRequest, CoachPuzzle, DayActivity, GameBest, GameScore, LessonProgress, EndgameAttempt, EndgameStat, RepCard, RepGame, RepLine, IngestSummary, Insight, MaiaGameRecord, MaiaSummary, Mistake,
         TodayCounts,
         MistakeContext, MistakeFilter, Study, StudyChapter,
         PuzzleAttempt, PuzzleProfile, TrainingError, TrainingStats, PROVIDER_API,
@@ -416,23 +417,176 @@ pub async fn training_analyse(
     if shakmaty::Position::is_game_over(&pos) {
         return Ok(vec![]);
     }
+    let found = with_drill_engine(&engine_path, &[(fen, depth.clamp(6, 24), multipv.clamp(1, 4))]).await?;
+    Ok(features::to_drill_lines(&pos, found.first().map(|l| l.as_slice()).unwrap_or(&[])))
+}
+
+/// Run searches (FEN, depth, lines) on the shared drill engine, starting it when needed.
+async fn with_drill_engine(
+    engine_path: &str,
+    searches: &[(String, u32, u32)],
+) -> Result<Vec<Vec<features::EvalLine>>, Error> {
     let mut guard = DRILL_ENGINE.lock().await;
-    if guard.as_ref().map(|(p, _)| p != &engine_path).unwrap_or(true) {
+    if guard.as_ref().map(|(p, _)| p != engine_path).unwrap_or(true) {
         if let Some((_, old)) = guard.take() {
             old.quit().await;
         }
-        let e = UciEngine::spawn(&engine_path, 2, 64).await?;
-        *guard = Some((engine_path.clone(), e));
+        let e = UciEngine::spawn(engine_path, 2, 64).await?;
+        *guard = Some((engine_path.to_string(), e));
     }
-    let (_, engine) = guard.as_mut().expect("engine just set");
-    match engine.analyse(&fen, &[], depth.clamp(6, 24), multipv.clamp(1, 4)).await {
-        Ok(lines) => Ok(features::to_drill_lines(&pos, &lines)),
-        Err(e) => {
-            // Drop a broken engine so the next call starts a fresh one.
-            *guard = None;
-            Err(e.into())
+    let mut out = Vec::new();
+    for (fen, depth, multipv) in searches {
+        let over = features::parse_fen(fen).map(|p| shakmaty::Position::is_game_over(&p)).unwrap_or(true);
+        if over {
+            out.push(vec![]);
+            continue;
+        }
+        let (_, engine) = guard.as_mut().expect("engine just set");
+        match engine.analyse(fen, &[], *depth, *multipv).await {
+            Ok(l) => out.push(l),
+            Err(e) => {
+                *guard = None;
+                return Err(e.into());
+            }
         }
     }
+    Ok(out)
+}
+
+pub const REVIEW_PROGRESS_ID: &str = "training_review";
+
+/// Analysed games for the Games tab, newest first.
+#[tauri::command]
+#[specta::specta]
+pub async fn training_games(
+    query: String,
+    limit: u32,
+    offset: u32,
+    app: tauri::AppHandle,
+) -> Result<Vec<GameSummary>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.game_list(&query, limit.clamp(1, 200), offset)?)
+}
+
+/// Full review of one stored game (cached). Cancel with `cancel_analysis("training_review")`,
+/// which returns `None`.
+#[tauri::command]
+#[specta::specta]
+pub async fn training_review(
+    game_id: String,
+    engine_path: String,
+    depth: u32,
+    refresh: bool,
+    state: tauri::State<'_, AppState>,
+    app: tauri::AppHandle,
+) -> Result<Option<GameReview>, Error> {
+    let db = db_path(&app)?;
+    let (color, start_fen, moves) = {
+        let store = Store::open(&db)?;
+        let Some(game) = store.game_moves(&game_id)? else {
+            return Err(Error::Training("The moves of this game aren't stored.".into()));
+        };
+        if !refresh {
+            if let Some(mut r) = store.get_review(&game_id)? {
+                review::speak_to(&mut r, &game.0);
+                return Ok(Some(r));
+            }
+        }
+        game
+    };
+    let cancel = Arc::new(AtomicBool::new(false));
+    state
+        .analysis_cancel_flags
+        .insert(REVIEW_PROGRESS_ID.to_string(), cancel.clone());
+    let progress_app = app.clone();
+    let result = async {
+        let mut engine = UciEngine::spawn(&engine_path, 2, 128).await?;
+        let r = review::review_game(
+            &mut engine,
+            &game_id,
+            start_fen.as_deref(),
+            &moves,
+            depth.clamp(8, 22),
+            &cancel,
+            |p| {
+                let st = progress_app.state::<AppState>();
+                let _ = update_progress(
+                    &st.progress_state,
+                    &progress_app,
+                    REVIEW_PROGRESS_ID.to_string(),
+                    p.min(99.0),
+                    false,
+                );
+            },
+        )
+        .await;
+        engine.quit().await;
+        r
+    }
+    .await;
+    state.analysis_cancel_flags.remove(REVIEW_PROGRESS_ID);
+    update_progress(&state.progress_state, &app, REVIEW_PROGRESS_ID.to_string(), 100.0, true)?;
+    let Some(mut r) = result? else { return Ok(None) };
+    Store::open(&db)?.save_review(&r)?;
+    review::speak_to(&mut r, &color);
+    Ok(Some(r))
+}
+
+/// Ask Claude about a position. The engine checks the position and every move named in the
+/// question first; Claude only puts the result into words.
+#[tauri::command]
+#[specta::specta]
+pub async fn training_ask(request: AskRequest, app: tauri::AppHandle) -> Result<String, Error> {
+    let db = db_path(&app)?;
+    let b = backend(&load_settings(&app)?, Task::Explain)?;
+    let pos = features::parse_fen(&request.fen).ok_or_else(|| Error::Training("invalid position".into()))?;
+    let mut tried: Vec<String> = request.played_uci.iter().cloned().collect();
+    for u in coach::moves_in_text(&request.fen, &request.question) {
+        if !tried.contains(&u) {
+            tried.push(u);
+        }
+    }
+    let mut searches = vec![(request.fen.clone(), 16, 3)];
+    let mut names = Vec::new();
+    for u in &tried {
+        if let Some(m) = features::parse_uci(&pos, u) {
+            let mut after = pos.clone();
+            shakmaty::Position::play_unchecked(&mut after, m);
+            searches.push((features::fen_of(&after), 15, 1));
+            names.push(u.clone());
+        }
+    }
+    let mut results = with_drill_engine(&request.engine_path, &searches).await?.into_iter();
+    let lines = results.next().unwrap_or_default();
+    let material = coach::AskMaterial { lines, tried: names.into_iter().zip(results).collect() };
+    Ok(coach::ask(&b, &db, &request, &material).await?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_lessons(app: tauri::AppHandle) -> Result<Vec<LessonProgress>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.lessons()?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_save_lesson(
+    progress: LessonProgress,
+    finished: bool,
+    app: tauri::AppHandle,
+) -> Result<(), Error> {
+    Ok(Store::open(&db_path(&app)?)?.save_lesson(&progress, finished)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_record_score(score: GameScore, app: tauri::AppHandle) -> Result<(), Error> {
+    Ok(Store::open(&db_path(&app)?)?.record_score(&score)?)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn training_game_bests(app: tauri::AppHandle) -> Result<Vec<GameBest>, Error> {
+    Ok(Store::open(&db_path(&app)?)?.game_bests()?)
 }
 
 #[tauri::command]

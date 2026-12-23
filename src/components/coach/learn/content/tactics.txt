@@ -1,0 +1,575 @@
+// Track: Tactics. One motif per lesson: how it works, how to spot it, how to stop it.
+== tac-knight-fork | The knight fork | 1 | 9
+why: Forks are the most common way material changes hands. Knights are the best forkers because their targets cannot hit back.
+themes: fork
+tags: missed_fork, allowed_fork
+books: Yasser Seirawan, Winning Chess Tactics; Martin Weteschnik, Chess Tactics from Scratch
+B r3k2r/ppp2ppp/8/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 1
+A d5c7 c7e8r c7a8r
+T A fork is one piece attacking two targets at once. Only one of them can move away. When one target is the king, the opponent has no choice at all.
+Q Play the fork and collect the rook.
+S Nxc7+ Kd7 Nxa8
+H c7 touches both the king and a rook.
+W The check comes first, so Black must move the king and lose the rook. c7 is the most common forking square in the whole game.
+B 2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1
+T To spot forks, look for two pieces standing on the same colour, a knight's jump away from one square. Here the king on g8 and the queen on c8 are both on light squares, so one dark square may hit both.
+Q Find the fork.
+S Ne7+ Kf8 Nxc8
+H Which square is a knight's jump from both c8 and g8?
+W e7 attacks both. Kings and queens on the same colour are always worth a second look.
+B r2qkb1r/ppp2ppp/2n5/3np3/2B5/5N2/PPPP1PPP/RNBQ1RK1 b kq - 0 1
+M How do you avoid knight forks? | Keep king, queen and rooks off squares a knight can hit together | Trade every knight early | Keep all pieces on light squares
+W When an enemy knight is near, look one jump ahead: which squares would hit two of your pieces?
+B r3k3/ppp2ppp/8/3N4/8/8/PPP2PPP/6K1 w q - 0 1
+P win 8 | Win the rook with a fork, then win the game.
+W A fork wins material, and calm moves win the game afterwards.
+R Check forks first: the king must move, and the second piece falls.
+R Two big pieces on the same colour near a knight is the signal.
+
+== tac-double-attack | Double attacks with queen, bishop, rook and pawn | 2 | 9
+why: Any piece can attack two things at once. Queens do it most often because they move in every direction.
+themes: fork, hangingPiece
+tags: missed_fork, allowed_fork, missed_free_piece
+books: Yasser Seirawan, Winning Chess Tactics; Artur Yusupov, Build Up Your Chess 1
+B 6k1/5pp1/7p/r7/8/7P/5PP1/3Q2K1 w - - 0 1
+A d1d8 d8g8r d8a5r
+T A queen gives check and looks along another line for something loose. Loose means unprotected. Before looking for a combination, list the unprotected pieces. They are what double attacks feed on.
+Q The rook on a5 is loose. Find the square that hits it with check.
+S Qd8+ Kh7 Qxa5
+H Which square on the d-file touches both the king and a5?
+W d8 lies on the back rank and on the diagonal down to a5. The check gives Black no time to save the rook.
+B 4k3/pp3ppp/8/2n1n3/8/8/PP1P1PPP/4KB1N w - - 0 1
+Q Pawns fork too, and they are the cheapest attackers. One pawn move attacks two knights.
+S d4
+H Which square touches both c5 and e5?
+W d4 hits both knights, and one of them is lost. Two pieces side by side with a gap between them invite a pawn fork.
+B 6k1/5ppp/8/8/1b6/8/r4PPP/1Q4K1 w - - 0 1
+Q Everything Black has is loose. Win a piece.
+S Qxa2
+H Look at what can simply be taken.
+W Sometimes the double attack is not needed, because a piece is already hanging. Captures come before clever ideas.
+B 6k1/5pp1/7p/r7/8/7P/5PP1/3Q2K1 w - - 0 1
+P win 8 | Win the rook with a double attack and convert.
+W Queen against three pawns: use checks and bring the king if needed.
+R List loose pieces first. Double attacks feed on them.
+R Two pieces with one file between them invite a pawn fork.
+
+== tac-pin | The pin | 1 | 10
+why: A pinned piece cannot do its job. It cannot run, and often it cannot defend.
+themes: pin
+tags: missed_material, allowed_king_attack
+books: Yasser Seirawan, Winning Chess Tactics; Martin Weteschnik, Chess Tactics from Scratch
+B 4k3/8/2n5/1B6/8/8/8/4K3 w - - 0 1
+A b5e8r
+T The knight cannot move, because the king would be in check. That is an absolute pin. When the piece behind is a queen or a rook, moving is legal but expensive: a relative pin.
+B 4k3/pp3ppp/2n5/1B6/3P4/8/PP3PPP/4K3 w - - 0 1
+Q Attack a pinned piece again, with something cheap.
+S d5
+H Which pawn can hit the knight?
+W A pinned piece is a fixed target. Pile up on it, and a pawn is the best attacker because it does not mind being taken.
+B 4k3/pp3ppp/8/3p4/4n3/8/PP3PPP/4R1K1 w - - 0 1
+Q The knight on e4 is pinned to the king. How do you win it?
+S f3
+H Use a pawn again.
+W f3 attacks the knight, and it may not move because the rook would give check. The pawn on d5 protects it, but you win a knight for a pawn.
+B rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR w KQkq - 4 5
+T A relative pin can be broken with tactics. In the opening ...Bg4 or Bg5 pins a knight to the queen. The pinned knight can still move if it wins something bigger.
+B r2qkbnr/ppp2ppp/2np4/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R b KQkq - 0 5
+M White ignored the pin and took on e5. What happens after ...Bxd1? | Bxf7+ Ke7 Nd5 is checkmate | White has lost the queen for nothing | White castles and is equal
+W This is Legal's mate. Black should take the knight on e5 instead of the queen. A relative pin only holds if the piece behind is worth more than what the pinned piece can do.
+B 4k3/pp3ppp/8/3p4/4n3/8/PP3PPP/4R1K1 w - - 0 1
+P win 8 | Win the pinned knight, then use your extra rook.
+W The pin did the hard part.
+R Pile up on pinned pieces, with pawns if you can.
+R Absolute pins hold. Relative pins can be broken by a bigger threat.
+
+== tac-skewer | The skewer | 2 | 7
+why: A skewer is a pin turned around: the valuable piece is in front, has to move, and leaves the one behind it.
+themes: skewer
+tags: missed_material, lost_material
+books: Yasser Seirawan, Winning Chess Tactics
+B 7q/8/8/8/3k4/8/8/B5K1 b - - 0 1
+A a1h8r a1d4
+T The king is in check along the long diagonal and has to step aside. Behind it stands the queen. Kings and queens on the same line as a loose piece are the signal.
+B 8/8/8/3k3r/8/8/4K3/R7 w - - 0 1
+Q Use the rook to win the rook.
+S Ra5+ Kd4 Rxh5
+H Give check along the fifth rank.
+W The king must leave the rank, and the rook behind it falls.
+B 6k1/8/8/8/8/2q5/8/4B1K1 w - - 0 1
+Q There is something simpler here.
+S Bxc3
+H Captures first.
+W The queen was simply loose. Even when you hunt for a motif, go through captures first.
+B 8/P7/8/8/8/8/r5k1/R3K3 w - - 0 1
+T In rook endings the skewer decides races. A pawn on the seventh with a rook in front of it often wins because of a check that skewers king and rook.
+B R7/P4k2/8/8/8/8/r7/6K1 w - - 0 1
+Q A classic endgame trick. The rook leaves the promotion square with a threat.
+S Rh8 Rxa7 Rh7+
+H If Black takes the pawn, where will the king and rook stand?
+W After ...Rxa7, Rh7+ skewers the king and the rook along the seventh rank. If Black does not take, the pawn queens.
+B 6k1/pp4pp/8/8/8/8/PP3PPP/R5K1 w - - 0 1
+P win 8 | A rook up. Attack king and pawns along ranks and files.
+W A check that also looks at a pawn is a small skewer.
+R Look for a king or queen with something loose behind it on the same line.
+
+== tac-discovered | Discovered attacks and discovered checks | 2 | 10
+why: One move, two attackers. A discovered check lets the moving piece do almost anything it likes.
+themes: discoveredAttack
+tags: missed_material, allowed_fork, lost_material
+books: Yasser Seirawan, Winning Chess Tactics; Artur Yusupov, Build Up Your Chess 1
+B 3qk3/8/8/8/3B4/8/8/3RK3 w - - 0 1
+A d1d8r
+T Move the front piece and the one behind it attacks. The moving piece gets a free turn, so send it where it does the most damage.
+B rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPPQPPP/RNB1KB1R b KQkq - 0 1
+L Nf6
+T This is a famous opening trap. Black moved the attacked knight away and forgot what stands on the e-file.
+Q White to move. Use the discovered check.
+S Nc6+ Be7 Nxd8
+H The knight moves with check from the queen behind it. Where does it do the most damage?
+W The knight could go anywhere, because Black must answer the check. It picked the square that attacks the queen.
+B r1bqk2r/ppp2ppp/2n5/3p4/1b1Pn3/2NB1N2/PPP2PPP/R1BQK2R w KQkq - 0 1
+T To defend against discoveries, look at lines rather than pieces. If a rook, bishop or queen of theirs points at your king or queen with one piece in between, treat it as an attack that has already started.
+B 4k3/4r3/8/8/8/8/4B3/4RK2 w - - 0 1
+Q The bishop moves and the rook attacks. Send the bishop somewhere useful.
+S Bh5+
+O Bb5+: Also check, but Black answers by moving the king to f8 or d8 and keeps the rook protected.
+H Can the bishop attack the king at the same moment?
+W Two threats at once. The king is in check and the rook on e7 is attacked by the rook on e1.
+B 6k1/pp3ppp/8/8/8/3N4/PP3PPP/3R2K1 w - - 0 1
+P win 8 | Rook and knight against pawns. Win without letting a pawn run.
+W The knight and rook help each other, just like in a discovered attack.
+R If your line piece points at a target with one of your own pieces in between, look for the best move for that piece.
+R If theirs does, move off the line now.
+
+== tac-double-check | Double check | 3 | 7
+why: Against a double check only the king can move. It is the most forcing move in chess.
+themes: doubleCheck
+tags: missed_mate, allowed_mate
+books: Vladimir Vukovic, The Art of Attack in Chess
+B r1b1kb1r/pppp1ppp/5q2/4n3/3KP3/2N3PN/PPP4P/R1BQ1B1R b kq - 0 1
+T Normally a check can be blocked or the checking piece taken. With two checkers neither works, because dealing with one leaves the other. The king has to run, and sometimes it has nowhere to go.
+B rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9
+Q This finish is from Reti against Tartakower, Vienna 1910. Pull the king into a double check.
+S Qd8+ Kxd8 Bg5+ Kc7 Bd8#
+H Give up the queen to bring the king onto the d-file.
+W After ...Kxd8 the bishop move gives check from the bishop and from the rook at once. The king runs to c7 or e8 and is mated either way.
+M How can you answer a double check? | Only by moving the king | By blocking one line | By taking one of the checkers with any piece
+W The king itself may take a checking piece if that square is safe, but no other piece can help.
+B r1b1kb1r/pppp1ppp/5q2/4n3/3KP3/2N3PN/PPP4P/R1BQ1B1R b kq - 0 1
+P win 6 | White's king is in the middle of the board. Hunt him.
+W Checks that bring in a new piece are the strongest.
+R Look for double checks whenever a discovered check is available: can the moving piece check too?
+
+== tac-back-rank | The back rank | 1 | 9
+why: Three pawns that never moved can cost you the game with one check.
+themes: backRankMate
+tags: allowed_mate, missed_mate
+books: Renaud and Kahn, The Art of the Checkmate; Yasser Seirawan, Winning Chess Tactics
+B 6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1
+Q Finish the game.
+S Rd8#
+H The king has no air.
+W The king's own pawns take away every escape square.
+B 3r2k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1
+Q One defender guards the back rank. How do you break through?
+S Qxd8#
+H Count attackers and defenders of d8.
+W The rook on d8 was attacked twice and protected zero times.
+B 1r4k1/5ppp/8/8/8/1q6/1P3PPP/1Q1R2K1 w - - 0 1
+T A piece that has to guard the back rank cannot do anything else. Look for ways to give it a second job.
+B r5k1/5ppp/8/8/8/8/q4PPP/1Q1R2K1 w - - 0 1
+Q White's queen is attacked, and so is Black's back rank. Find the strongest move.
+S Qxa2 Rxa2 Rd8#
+H If the queens come off, who guards d8?
+W The rook had to leave the back rank to recapture. That is an overloaded defender.
+B 3r2k1/5ppp/8/8/8/8/3R1PPP/3R2K1 b - - 0 1
+M What is the cheapest cure for back-rank trouble? | Move a pawn in front of the king to make an escape square | Keep both rooks on the first rank all game | Bring the king to the middle
+W Play h3 or h6 in a quiet moment. Prefer the square their bishop cannot control.
+B 3r2k1/pp3pp1/7p/8/8/3Q3P/PP3PP1/6K1 w - - 0 1
+P win 8 | His rook on d8 has no guard. Take it, then win step by step.
+W Look at your own back rank first. The h3 pawn already did that for you.
+R Make an escape square before you need it.
+R A defender stuck on the back rank cannot recapture anywhere else.
+
+== tac-remove-defender | Removing the defender | 2 | 9
+why: If a target is protected, go after the protector.
+themes: capturingDefender
+tags: missed_material, removed_defender
+books: Martin Weteschnik, Chess Tactics from Scratch; Artur Yusupov, Build Up Your Chess 1
+B 3r2k1/5ppp/2n5/8/1B6/8/3R1PPP/6K1 w - - 0 1
+T When something is guarded exactly once, ask who the guard is. You can capture it, chase it away, or pull it somewhere else.
+Q Two pairs of rooks and minor pieces. Which capture is simplest?
+S Rxd8+ Nxd8
+H What is protecting the rook?
+W The trade leads to an even endgame. Sometimes the honest answer is that a tactic is not there. Now look at a position where it is.
+B 6k1/5ppp/2n5/3q4/B7/8/3Q1PPP/6K1 w - - 0 1
+T Look at Black's queen. It is protected by nothing, and White's queen faces it.
+Q Take what is free.
+S Qxd5
+H Captures first.
+W The knight on c6 does not guard d5. Always check whether a piece you assume is protected really is.
+B 3r2k1/5ppp/5n2/3b4/8/2N5/3R1PPP/3R2K1 w - - 0 1
+A f6d5r d8d5r
+T The bishop on d5 is attacked three times (knight and two rooks) and protected twice (knight and rook).
+Q Win the bishop.
+S Nxd5 Nxd5 Rxd5 Rxd5 Rxd5
+H Count again: three attackers, two defenders. Cheapest piece first.
+W Start with the knight, the cheapest attacker. After everything is exchanged White is a piece up.
+B r4rk1/ppp2pp1/3b1n1p/3P4/3Q1N2/2q5/P4PPP/1R1R2K1 w - - 0 1
+M Your target is guarded by one knight. Which ways can remove that guard? | Capture it, chase it, or offer it something it must take | Only capture it | Attack the target again
+W Attacking again helps too, but capturing, chasing and luring go straight at the reason the target is safe.
+B 6k1/pp3ppp/2n5/8/3B4/8/PP3PPP/4R1K1 w - - 0 1
+P win 8 | A rook up, and your bishop is attacked. Keep everything under control.
+W Trades helped you, because his knight was his only active piece.
+R Protected once? Go after the protector.
+R Check that a "protected" piece really is protected.
+
+== tac-deflection | Deflection | 3 | 9
+why: Force a defender to leave its post. This is the idea behind the pattern Qa5+, ...b6, Nxb6, ...axb6, Qxa8.
+themes: deflection
+tags: missed_material, missed_mate
+books: Martin Weteschnik, Chess Tactics from Scratch; Susan Polgar and Paul Truong, Chess Tactics for Champions
+B 3r2k1/5pp1/7p/3q4/8/7P/3Q1PP1/4R1K1 w - - 0 1
+A d8d5 e1e8r
+T The rook on d8 has a job: it protects the queen on d5. If White just trades queens, the game is level. A deflection gives the rook something it cannot refuse.
+Q Pull the guard away.
+S Re8+ Rxe8 Qxd5
+O Qxd5: ...Rxd5 and both sides have one rook left. Nothing gained.
+H Give a check that the rook has to answer by leaving the d-file.
+W The rook takes on e8 and the queen on d5 has lost her guard. If the king steps to h7 instead, the queen falls as well, because d8 is attacked too. You give a rook and get a queen. It only works because your own king has a window on h2. Otherwise ...Re1 would be mate.
+B 5rk1/1p3ppp/8/8/8/5Q2/5PPP/3R2K1 w - - 0 1
+M The f7 pawn is protected by the rook and the king. Why is Qxf7+ tempting but wrong here? | ...Rxf7 and then Rd8+ is met by ...Rf8 | It is illegal | It loses to ...Kh8
+W The rook comes back in time. Always check that the deflected piece cannot return.
+B 1k1r4/ppp5/8/8/8/8/5PPP/3QR1K1 w - - 0 1
+Q Use the same idea on the d-file.
+S Qxd8#
+H Is d8 really protected?
+W The rook on d8 had no protection, and the king has no way out behind its own pawns.
+B r2k3r/pp3ppp/5n2/8/2N5/8/5PPP/4Q1K1 w - - 0 1
+A c4b6 e1a5
+T When a pawn blocks your line to a target, offer something on a square the pawn has to capture on. After Qa5+ and ...b6, the a7 pawn stands between White's queen and the rook on a8. A knight on b6 pulls it off the file.
+Q Play the whole pattern.
+S Qa5+ b6 Nxb6 axb6 Qxa8+
+H Check first. When a pawn blocks, take it with the knight.
+W If Black recaptures, the a-file opens and the rook falls. If Black does not, the knight takes the rook itself. Puzzles tag this as deflection.
+R Ask what each defender is doing, then give it a second job it cannot refuse.
+R A pawn blocking your line can be lured off it.
+
+== tac-attraction | Attraction (decoy) | 3 | 8
+why: Pull a piece, usually the king, onto a square where it can be hit.
+themes: attraction
+tags: missed_mate, missed_fork
+books: Yasser Seirawan, Winning Chess Tactics; Martin Weteschnik, Chess Tactics from Scratch
+B 6k1/5ppp/8/3N4/8/q7/5PPP/2R3K1 w - - 0 1
+T Deflection drags a piece away from its job. Attraction drags it onto a bad square.
+Q Drag the king onto a square where the knight can fork it.
+S Rc8+
+O Rc3: Attacking the queen only makes it move.
+H Checks first.
+W The king has no legal move and Black's queen can only block on f8, where it is lost. Before planning a decoy, look for the direct check.
+B 3q1rk1/5ppp/8/6N1/8/3Q4/5PPP/6K1 w - - 0 1
+Q Mate threats beat captures here.
+S Qxh7#
+H The knight protects one square next to the king.
+W Queen and knight together on h7 is one of the most common mates against a castled king.
+B r4rk1/5ppp/8/4N3/8/8/5PPP/3Q2K1 w - - 0 1
+M In an attraction, what does the sacrificed piece have to achieve? | It forces a target onto a square where the next move wins | It opens the opponent's king side | It wins back material straight away
+W The follow-up must exist already. Look for the fork or mate first, then for a way to bring the target there.
+B 6k1/pp3ppp/8/8/8/2Q5/PP3PPP/6K1 w - - 0 1
+P win 8 | A queen up. Win pawns without giving anything back.
+W The queen picks up loose pawns with checks and double attacks.
+R Find the winning follow-up first, then look for a way to drag the target into it.
+
+== tac-overload | The overloaded piece | 3 | 8
+why: A piece with two jobs can only do one of them.
+themes: deflection, capturingDefender
+tags: missed_material
+books: Martin Weteschnik, Chess Tactics from Scratch
+B 3r2k1/5ppp/8/3b4/8/8/3R1PPP/3R2K1 w - - 0 1
+A d8d5b
+T List what each defender guards. A piece with two entries on its list is overloaded.
+Q The rook guards the bishop and the back rank. Exploit it.
+S Rxd5 Rxd5 Rxd5
+H Two attackers, one defender.
+W White wins a whole bishop. If Black does not recapture, White takes on d8 with mate.
+B 2r3k1/2r2ppp/8/8/8/8/2R2PPP/2R3K1 w - - 0 1
+M Both sides have doubled rooks on the c-file and it is White's move. What does Rxc7 Rxc7 Rxc7 do? | Wins a rook, because Black has run out of recaptures | Loses a rook | Trades evenly
+W White has two attackers and Black's front rook has one defender. The side that starts wins the last exchange when attackers outnumber defenders.
+B 2r3k1/2r2ppp/8/8/8/8/2R2PPP/2R3K1 w - - 0 1
+P win 8 | One rook has two jobs. Use it and convert.
+W After the win of a rook, avoid back-rank trouble and trade.
+R Write a mental job list for each defender. Two jobs is one too many.
+
+== tac-zwischenzug | The in-between move | 4 | 8
+why: You do not have to recapture at once. A stronger forcing move first can change everything.
+themes: intermezzo
+tags: missed_material, missed_free_piece
+books: Jacob Aagaard, Excelling at Chess Calculation; Martin Weteschnik, Chess Tactics from Scratch
+B r5k1/5ppp/8/8/3q4/8/3Q1PPP/3R2K1 w - - 0 1
+T Most players recapture automatically. Before you do, look for a check or a bigger threat. The piece you want to take back often stays where it is.
+Q Is there anything better than a routine trade?
+S Qxd4
+H What protects the queen on d4?
+W Nothing protects it. The in-between question is "do I have something better first?" and sometimes the answer is that the simple move is best.
+B 3r2k1/5ppp/8/8/8/2b5/2Q2PPP/3R2K1 w - - 0 1
+Q Black has just taken a piece on c3. Before you recapture, look for a check.
+S Rxd8#
+O Qxc3: This wins the bishop, and it allows ...Rxd1+ with mate on the back rank. Checks first.
+H Look at the back rank.
+W Recapturing would even have lost. The in-between check ends the game.
+M Your opponent takes a piece. What do you look at before recapturing? | Checks and bigger threats, both mine and theirs | Which piece recaptures fastest | Whether the pawn structure changes
+W The recapture usually runs nowhere. One extra look costs two seconds.
+B 6k1/5ppp/3r4/8/8/3Q4/5PPP/6K1 w - - 0 1
+P win 8 | Take what is free, then convert.
+W Look for the strongest move first, also when a capture seems obvious.
+R Before every recapture: is there a check or a bigger threat first?
+R When you calculate, look for their in-between moves too.
+
+== tac-interference | Interference and clearance | 4 | 8
+why: Block a defender's line, or clear your own. Both ideas are easy to miss because nothing is captured.
+themes: interference, clearance
+tags: missed_mate, missed_material
+books: Yasser Seirawan, Winning Chess Tactics; Charles Hertan, Forcing Chess Moves
+B 3r2k1/5ppp/8/3N4/8/8/5PPP/3RR1K1 w - - 0 1
+A d1d8 e1e8
+T Clearance means moving your own piece out of the way with a threat, so another piece can use its square or line. Here the knight stands on the d-file in front of White's rook.
+Q Clear the line with check.
+S Ne7+ Kf8 Rxd8#
+H Which knight move comes with check and opens the d-file?
+W The knight left with check and covered g8 and c8 as well. The rook does the rest.
+B 6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1
+T Interference is the mirror image. You put a piece on the line between a defender and what it defends. The defender has to take it or lose touch. Look for it whenever one long-range piece is holding a position together.
+M A bishop on b7 guards the g2 square along the long diagonal. Which move interferes? | Putting a protected knight on d5 | Attacking the bishop with a rook | Moving the king to g3
+W The knight on d5 cuts the diagonal. If it is protected and comes with a threat, Black has no time.
+B 3r2k1/5ppp/8/3N4/8/8/5PPP/3RR1K1 w - - 0 1
+P win 6 | Cut the guard off from the back rank and finish.
+W A piece in between can be worth more than a capture.
+R If your own piece is in the way, move it with a threat.
+R One long-range defender? Cut its line.
+
+== tac-trapped | Trapping pieces | 2 | 9
+why: A piece with no safe squares is as good as won. Bishops, queens and edge knights are the usual victims.
+themes: trappedPiece
+tags: missed_material, lost_material
+books: Artur Yusupov, Build Up Your Chess 1; Yasser Seirawan, Winning Chess Tactics
+B rnbqkbnr/1ppp1ppp/p7/4p3/B3P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1
+L b5 Bb3
+T The bishop had one retreat and it was enough. To trap a piece, first count its safe squares, then take them away one at a time.
+B r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 8
+T This is the Noah's Ark trap in the Ruy Lopez. White has just recaptured on d4 with the queen.
+Q Black to move. Trap the bishop with pawns.
+S c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4
+H Kick the queen first, then close the door on b3.
+W Each pawn move gained time on the queen. After ...c4 the bishop on b3 has no square left.
+B 6k1/1pp2ppp/p7/8/8/1P6/b1PK1PPP/8 w - - 0 1
+A b3a2r d2c3 c3b2
+M A bishop took a pawn on a2 and White closed the door with b3. When is the bishop really lost? | When the king or a rook can reach it before it breaks out | Always | Never, bishops cannot be trapped
+W Taking the pawn on a2 or a7 is a classic mistake, but only if somebody arrives to collect the bishop. Here the king walks to b2. Count the moves before you decide.
+B r1bqkbnr/2p2ppp/p2p4/1p6/3QP3/1B6/PPP2PPP/RNB1K2R b KQkq - 0 1
+P win 8 | Trap the bishop and use the extra piece.
+W ...c5 and ...c4. The Noah's Ark trap is older than most openings.
+R Count a piece's safe squares. If it has one, take it away.
+R Before grabbing an edge pawn, check your way back.
+
+== tac-promotion | Promotion tactics | 2 | 8
+why: A pawn on the seventh rank turns ordinary moves into threats.
+themes: promotion, advancedPawn, underPromotion
+tags: missed_material, was_winning
+books: Yasser Seirawan, Winning Chess Endings; Artur Yusupov, Boost Your Chess 1
+B 1r4k1/P4ppp/8/8/8/8/5PPP/6K1 w - - 0 1
+Q Pick the best of two promotions.
+S axb8=Q#
+H Take while promoting.
+W The pawn captures the rook and gives mate on the back rank.
+B 8/2P1k3/8/8/8/8/2r5/2R3K1 w - - 0 1
+T The pawn on c7 ties Black's rook to the c-file. If the rook ever leaves, the pawn queens.
+Q What does the capture do?
+S Rxc2
+H Is the black rook protected?
+W It was not. The pawn queens next as well.
+B 5k2/3P1P2/5K2/8/8/8/8/8 w - - 0 1
+Q Two pawns, one careless move away from stalemate. Win at once.
+S d8=Q#
+H Which promotion gives check?
+W d8=Q is mate, because the f7 pawn and the king cover the rest. In these positions always ask whether the opponent has a legal move left.
+B 8/5P1k/8/6K1/8/8/8/8 w - - 0 1
+Q Careful. Which piece do you promote to?
+S f8=R
+O f8=Q: The black king has no legal move and is not in check. That is stalemate, a draw.
+H Count the king's legal moves after each choice.
+W With a rook the king still has g7, and rook and king win easily. Underpromotion is rare, and it matters exactly in positions like this.
+B 8/1P6/8/4k3/8/8/6K1/8 w - - 0 1
+P win mate | Promote and mate.
+W Promotion is half the job. Now you know the other half too.
+R With a pawn on the seventh, look for captures that promote.
+R Before promoting to a queen, check for stalemate.
+
+== tac-xray | X-rays and batteries | 3 | 7
+why: Line pieces work through other pieces. Seeing through the first one shows you attacks nobody notices.
+themes: xRayAttack
+tags: missed_material
+books: Yasser Seirawan, Winning Chess Tactics
+B 3r2k1/3r1ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1
+A d2d7 d1d7b
+T Queen in front of rook, rook in front of queen, queen behind bishop: these are batteries. The piece at the back supports the one in front, even through an enemy piece.
+M Black has two rooks on the d-file. White has queen and rook. What does Qxd7 Rxd7 Rxd7 give? | Two rooks for the queen, and mate threats on the back rank | A lost queen for nothing | A free rook
+W White gets two rooks for a queen, ten points for nine. Rd8 mate is threatened next.
+B 3qr1k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1
+Q Look through the first black piece.
+S Qxe8+ Qxe8 Rxe8#
+H Count on e8, and see where the queen ends up.
+W Two attackers against one defender, and the last capture is mate.
+B 3r2k1/3r1ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1
+P win 6 | Use the battery on the d-file.
+W The rook behind the queen did the work.
+R Put the least valuable piece in front of a battery when you plan to capture.
+R Count attackers through pieces, not only the ones in front.
+
+== tac-desperado | Desperado and counter-captures | 4 | 7
+why: If a piece is lost anyway, sell it for as much as you can.
+themes: intermezzo, hangingPiece
+tags: lost_material, missed_free_piece
+books: Martin Weteschnik, Chess Tactics from Scratch
+B r1bqkb1r/pppp1ppp/2n5/4N3/4n3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1
+T Pieces hang on both sides. When both sides can capture, the player who captures the most valuable thing, or captures with check, comes out ahead. Compare the sequences instead of trusting the first one you see.
+Q Both e4 and c6 can be taken. Which capture is stronger for White?
+S Nxe4
+O Nxc6: Then ...Nxc3 hits your queen, and the captures even out.
+H Which capture leaves your other knight attacked only once?
+W After Nxe4 Black takes on e5 and White has kept the piece count level with a strong centre coming. White can also start with Nxc6, so compare both lines to the end.
+M A knight of yours is trapped and will be lost next move. What do you do? | Capture the most valuable thing it can reach | Leave it and develop | Move the king
+W One pawn is better than nothing, and a check or a damaged king position is better still.
+B r1bqkb1r/pppp1ppp/2n5/4N3/4n3/2N5/PPPP1PPP/R1BQKB1R w KQkq - 0 1
+P hold 8 | Several pieces hang. Take in the right order and stay ahead.
+W A piece that is lost anyway should take something with it.
+R A doomed piece should take something with it.
+R When both sides have captures, compare whole sequences.
+
+== tac-perpetual | Drawing tactics: perpetual check and stalemate | 3 | 8
+why: Half a point from a lost game is worth as much as half a point thrown away in a won one.
+themes: equality, defensiveMove
+tags: was_losing, was_winning
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Yasser Seirawan, Winning Chess Tactics
+B 6k1/5p1p/8/2Q5/8/1q6/r4PPP/6K1 w - - 0 1
+T When you are losing, look for a repeating check first. The queen is the best piece for it, because it can check from two squares over and over.
+Q Black threatens mate. Save the game.
+S Qg5+ Kf8 Qd8+ Kg7 Qg5+
+H Black's king has no pawn on the g-file. Check him there.
+W From g5 and d8 the queen gives check for ever, and the king never finds shelter. The same position comes back three times and the game is a draw. The other check, Qc8+, lets him out after ...Kg7.
+B 7k/8/8/8/8/6q1/8/7K w - - 0 1
+M White has only a king and it is White's move. Is the king in check, and what is the result? | Not in check and no legal move, so a draw by stalemate | Checkmate | Black wins on time
+W The queen on g3 takes g1, g2 and h2 without giving check. This is the most common way a won game turns into a draw.
+B 6k1/5p1p/p7/4Q3/8/1q6/r4PPP/6K1 w - - 0 1
+P hold 8 | A rook down, and Black threatens mate. Don't stop checking.
+W Same two squares again and again. That is a perpetual.
+R Losing? Look for repeating checks and stalemate tricks before resigning.
+R Winning? Before each quiet move, make sure they still have a legal move.
+
+== tac-vision | Seeing tactics: signals on the board | 1 | 9
+why: You solve puzzles because someone tells you that there is something to find. In a game nobody does. These signals tell you.
+themes: hangingPiece, fork, pin
+tags: missed_material, missed_free_piece, hung_piece
+books: Yasser Seirawan and Jeremy Silman, Winning Chess Tactics; John Nunn, Learn Chess Tactics
+B none
+T Tactics don't fall from the sky. In nearly every combination one of five signals was there a move earlier. A piece without protection. A king with few squares or few defenders. Two pieces on one line. Two pieces a knight's jump apart. A piece that has to protect two things. Look for the signals first and for moves later.
+B r2qkb1r/ppp2ppp/2n2n2/3pp3/6b1/2PP1N2/PP2PPPP/RNBQKB1R w KQkq - 0 1
+A d1a4 g4d1r
+T Let's do it on a normal opening position. Loose pieces of Black: the bishop on g4, it has no protection. Lines: king on e8 and knight on c6 stand on the diagonal a4 to e8. So one signal says "loose bishop" and another "king on an open diagonal". A move that uses both puts questions, even if it does not win anything yet.
+M Which queen move touches both signals? | Qa4, with a pin on c6 and a view along the fourth rank to g4 | Qb3 | Qc2
+W The queen on a4 looks at c6, and along the rank to g4. Black has to think of both at once.
+B r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/5N2/PPPP1PPP/RNBQ1RK1 w kq - 0 1
+M Which signal do you see in Black's position? | The knight on e4 is unprotected and the king stands on the e-file | A weak back rank | A doubled pawn
+W Re1 or d4 follow naturally. Nothing wins at once, but you know which direction to look.
+B 2r3k1/5ppp/8/4n3/8/4Q2P/5PP1/6K1 w - - 0 1
+Q Loose piece. Take what is free.
+S Qxe5
+H Is anything protecting the knight?
+W Many games below 1200 are decided by free pieces, not by combinations. Always look at that first. But also check your own back rank before you take. ...Rc1+ is a check, and only the window on h2 saves you here. With the pawn still on h2 this capture would lose to mate.
+T Make it a habit: after each move of the opponent run through the five signals. In the beginning it takes a minute, after a few weeks five seconds. Loose pieces in Practice trains exactly this look.
+B 2r3k1/5ppp/8/4n3/8/4Q2P/5PP1/6K1 w - - 0 1
+P win 8 | Take the loose knight, then look at the five signals on each move.
+W Loose pieces, back rank, lines: they were there on every move.
+R Loose piece, weak king, one line, fork distance, two jobs.
+R First the signals, then the moves.
+R After every capture look at your own back rank.
+
+== tac-combine | Combining motifs | 3 | 9
+why: Real combinations are two simple motifs in a row. The first prepares the second.
+themes: deflection, fork, attraction, skewer
+tags: missed_fork, missed_material
+books: Yakov Neishtadt, Improve Your Chess Tactics; Emmanuel Neiman, Tune Your Chess Tactics Antenna
+B none
+T A fork on its own is easy to see. A combination begins with the thought: there would be a fork if the king stood one square further. Then you look for a way to bring him there. This is thinking backwards: from the picture you want to the move you need.
+B 3q2k1/5ppp/8/4N3/8/8/3Q1PPP/6K1 w - - 0 1
+Q White would like to have the king on f8 or the queen on d8 pulled away. But first look at the simplest line.
+S Qxd8#
+H Is the queen on d8 protected?
+W No protection and the back rank: capture and mate in one. Before you search for combinations, look for free pieces.
+B 6k1/5p2/6p1/4N1q1/8/7Q/5PPP/6K1 w - - 0 1
+A e5f7 f7g5 f7h8
+T Now two motifs. Look at the knight on e5. From f7 it would attack the queen on g5 and the square h8. If the black king stood on h8, that would be a fork with check. He stands on g8. So how do you bring him to h8? Petrosian won a game of the 1966 world championship match with this idea.
+Q Play it.
+S Qh8+ Kxh8 Nxf7+
+O Nxf7: The king takes the knight and you have nothing for it.
+H Which square do you need the king on? Send something there.
+W The queen pulls the king to the corner, that is attraction. The knight takes on f7 with check and wins the queen on g5, that is the fork. At the end you are a knight and a pawn up and nothing is left to fear.
+M How do you find such combinations in your games? | Look for the picture you want, then for a forcing move that creates it | Try all moves in order | Wait until the engine shows them
+W Most people think forwards: I take, he takes, I take. Strong tacticians see the end first.
+B 6k1/5p2/6p1/4N1q1/8/7Q/5PPP/6K1 w - - 0 1
+P win 8 | Win the queen, then win the game.
+W Attraction and a fork, and after that patience.
+R Think backwards from the picture you want.
+R First motif prepares, second motif wins.
+R Free pieces come before combinations.
+
+== tac-defensive | Defensive tactics | 3 | 8
+why: Tactics are also there to save you. Many lost positions contain one move that turns everything round.
+themes: defensiveMove, intermezzo, xRayAttack
+tags: ignored_threat, was_losing
+books: Jacob Aagaard, Practical Chess Defence; Yakov Neishtadt, Improve Your Chess Tactics
+B none
+T If your opponent has a threat, you do not have to defend it with a pawn or a king move. Look at four active answers first. A check that brings the piece in danger to safety. A capture of the attacker or of something equally big. A counter-threat that is bigger. A move that makes the threat harmless because it would now lose something.
+B 4r1k1/pp3ppp/8/8/8/2N5/PP2rPPP/R4RK1 w - - 0 1
+Q Black's rook has reached your second rank and looks strong. What does it have to do with protection?
+S Nxe2
+O Rfe1: That works too, but you miss the free rook.
+H Which of your pieces looks at e2?
+W A deep piece in your camp looks dangerous and may just hang. Check that first. After ...Rxe2 you are the exchange up.
+B 6k1/5ppp/8/8/1b6/2N5/3R1PPP/4r1K1 w - - 0 1
+M White is in check on e1 from the rook. What are his moves? | None: it is mate, because the king has no square and nobody can block or take | Rd1 | Kh1
+W The king has no window. The rook on d2 cannot block between e1 and g1, as only f1 is there, and nothing of his reaches f1. The last chance was one move earlier: h3.
+T The lesson is that defensive tactics often have to come a move early. Ask on every move: what would he play now if it were his turn? If the answer is unpleasant, you still have a move to change it.
+M The opponent threatens a piece. You could protect it or make a bigger threat. When is the bigger threat right? | When you have checked that he cannot solve both with one move | Always | Never, protection is safer
+W A counter-threat fails when he can move his attacked piece with check or with a new threat. Look at his checks.
+B 4r1k1/pp3ppp/8/8/8/2N5/PP2rPPP/R4RK1 w - - 0 1
+P win 8 | Take what is free and bring your extra rook into play.
+W He had one active rook. You kept your back rank covered.
+R Before you protect: check, capture, counter-threat, trap.
+R Ask what he would play if it were his turn.
+
+== tac-prep | Building tactics: how positions become ripe | 4 | 8
+why: Tactics come from better positions. If your pieces stand well, the combinations appear on their own.
+themes: middlegame, crushing
+tags: positional, missed_material
+books: Rudolf Spielmann, The Art of Sacrifice in Chess; Emmanuel Neiman, Tune Your Chess Tactics Antenna
+B start
+L e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Nxe4 Re1 d5
+A e1e8 c4d5 b1c3
+T Black has won a pawn, but his king stands on the e-file across from a rook. Look at the signals: knight on e4 on the same line as the king, pawn on d5 protected by the queen only, king not castled.
+Q White has a combination that gets everything back. The first move is a capture that Black has to answer.
+S Bxd5 Qxd5 Nc3
+O Rxe4+: Too soon. Black takes the rook with the pawn.
+O Nxd4: That does not threaten enough, Black castles or takes on c4.
+H Pull the queen to d5 and attack her with development.
+W The knight attacks the queen on d5 and also e4. It cannot be taken well: ...dxc3 loses the queen to Qxd5, and the e4 knight is pinned. White gets his material back with a lead in development.
+T Where did this come from? Not from genius but from White's last three moves. He opened the e-file, castled and put a rook on it. Every one of these moves would have been good without a combination too. That is how you create chances.
+M What raises the number of tactics in your favour the most? | Better developed and coordinated pieces | More pawn moves | Playing faster
+W You don't have to look for complicated positions. You need good squares. Then the tactics work for you and not for him.
+L Qa5 Nxe4 Be6
+T White has his piece back. Now Neg5 or Bd2 with pressure. Black is fine if he knows the line. With no preparation he often gets into trouble within three moves.
+B r1bqkb1r/ppp2ppp/2n5/3p4/2Bpn3/5N2/PPP2PPP/RNBQR1K1 w kq - 0 1
+P hold 8 | Win your pawn back with tactics and keep the pressure.
+W Development made the combination possible.
+R Good pieces first, tactics second.
+R A king on an open file is a reason to look for a combination on every move.

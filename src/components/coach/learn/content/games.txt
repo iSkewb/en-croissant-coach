@@ -1,0 +1,649 @@
+// Track: Model games. Play through them and find the key moves.
+== game-legal | Legal's mate, Paris about 1750 | 1 | 6
+why: The oldest trap that still wins games online every day.
+themes: pin, sacrifice
+tags: missed_mate
+books: Irving Chernev, Winning Chess Traps
+B start | w
+L e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6
+T Black has pinned the knight and played a slow move. White has two pieces ready and a target on f7.
+Q Ignore the pin.
+S Nxe5 Bxd1 Bxf7+ Ke7 Nd5#
+H What happens if Black takes the queen?
+W Three minor pieces give mate. If Black takes the knight with the d-pawn, White recaptures on g4 with the queen and is a pawn up.
+R A pin against the queen is not a real pin if there is mate behind it.
+
+== game-immortal | The Immortal Game: Anderssen v Kieseritzky, London 1851 | 3 | 12
+why: White gives up a bishop, both rooks and the queen to mate with three minor pieces.
+themes: sacrifice, exposedKing
+tags: missed_mate
+books: Garry Kasparov, My Great Predecessors Part I; Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start | w
+L e4 e5 f4 exf4 Bc4 Qh4+ Kf1 b5 Bxb5 Nf6 Nf3 Qh6 d3 Nh5 Nh4 Qg5 Nf5 c6
+T A King's Gambit. Black's queen has moved three times and his queenside is asleep. Count the developed pieces.
+L g4 Nf6 Rg1 cxb5 h4 Qg6 h5 Qg5 Qf3 Ng8 Bxf4 Qf6 Nc3 Bc5
+T White has given a bishop. In return every black piece except the queen and one bishop stands on its starting square.
+L Nd5 Qxb2 Bd6 Bxg1 e5 Qxa1+ Ke2 Na6
+T Both rooks are gone. The e5 pawn cuts Black's queen off from the defence of g7. That was the point.
+Q Finish it.
+S Nxg7+ Kd8 Qf6+ Nxf6 Be7#
+H Check, then offer the last big piece.
+W The queen pulls the g8 knight away from e7. Development beat about twenty points of material.
+R Pieces that do not play do not count.
+
+== game-evergreen | The Evergreen Game: Anderssen v Dufresne, Berlin 1852 | 4 | 12
+why: An Evans Gambit where every line opens toward the king in the centre.
+themes: sacrifice, discoveredAttack
+tags: missed_mate
+books: Garry Kasparov, My Great Predecessors Part I; Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start | w
+L e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O d3 Qb3 Qf6 e5 Qg6
+T White gave pawns for open lines and a lead in development. Black's king has not castled.
+L Re1 Nge7 Ba3 b5 Qxb5 Rb8 Qa4 Bb6 Nbd2 Bb7 Ne4 Qf5 Bxd3 Qh5 Nf6+ gxf6 exf6 Rg8
+L Rad1 Qxf3
+T Black threatens mate on g2 and thinks he has time. White has none to lose, so every move must be a check.
+Q Begin.
+S Rxe7+ Nxe7 Qxd7+ Kxd7 Bf5+ Ke8 Bd7+ Kf8 Bxe7#
+H Remove the knight that shields the king, then offer the queen for a double check.
+W Bf5 is a double check from the bishop and the rook on d1. The king has only two squares and both lose.
+R If they threaten mate, look for a chain of checks.
+
+== game-bardeleben | Steinitz v von Bardeleben, Hastings 1895 | 4 | 11
+why: A rook that cannot be taken, ten moves in a row.
+themes: exposedKing, sacrifice
+tags: missed_material
+books: Garry Kasparov, My Great Predecessors Part I
+B start | w
+L e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 d5 exd5 Nxd5 O-O Be6 Bg5 Be7
+T White keeps the black king in the middle. The next moves trade pieces so that the e-file is what remains.
+L Bxd5 Bxd5 Nxd5 Qxd5 Bxe7 Nxe7 Re1 f6 Qe2 Qd7 Rac1 c6
+Q White gives a pawn to clear a square for the knight.
+S d5 cxd5 Nd4
+H The knight wants e6.
+W The pawn on d4 stood on the square the knight needed. It is given away with gain of time.
+L Kf7 Ne6 Rhc8 Qg4 g6 Ng5+ Ke8
+Q The most famous rook move of the century.
+S Rxe7+
+H If the king takes, what does the queen do? If the queen takes, what happens on c8?
+W If ...Qxe7, Rxc8+ wins a rook. If ...Kxe7, Re1+ and the king is caught. Black played ...Kf8 and White's rook stayed on the seventh rank untouched until the end.
+R A king in the centre with open files is worth more than a pawn.
+
+== game-rubinstein | Rotlewi v Rubinstein, Lodz 1907 | 4 | 11
+why: Black uses the extra tempo in a symmetrical position to build one of the most beautiful attacks ever.
+themes: sacrifice, deflection
+tags: missed_mate
+books: Hans Kmoch, Rubinstein's Chess Masterpieces; Garry Kasparov, My Great Predecessors Part I
+B start | b
+L d4 d5 Nf3 e6 e3 c5 c4 Nc6 Nc3 Nf6 dxc5 Bxc5 a3 a6 b4 Bd6 Bb2 O-O Qd2 Qe7 Bd3 dxc4 Bxc4 b5 Bd3 Rd8 Qe2 Bb7 O-O
+T White lost time with the queen and the bishop. Black is a full move ahead in a mirror image.
+L Ne5 Nxe5 Bxe5 f4 Bc7 e4 Rac8 e5 Bb6+ Kh1 Ng4 Be4 Qh4 g3
+T Every black piece points at the king. The white bishop on e4 holds the long diagonal together. It is the key defender.
+Q Black sacrifices to drag the defenders away.
+S Rxc3 gxh4 Rd2 Qxd2 Bxe4+ Qg2 Rh3
+H Leave the queen where it is. Remove the knight that protects e4.
+W White is far ahead in material and lost. Rh3 mates on h2. Each sacrifice removed one guard of e4 or h2.
+R Find the defender that holds everything, then overload it.
+
+== game-byrne-fischer | D. Byrne v Fischer, New York 1956 | 4 | 12
+why: The Game of the Century, played by a thirteen-year-old. A windmill in action.
+themes: discoveredAttack, sacrifice
+tags: missed_material
+books: Garry Kasparov, My Great Predecessors Part IV; Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start | b
+L Nf3 Nf6 c4 g6 Nc3 Bg7 d4 O-O Bf4 d5 Qb3 dxc4 Qxc4 c6 e4 Nbd7 Rd1 Nb6 Qc5 Bg4 Bg5
+T White's king is still on e1 and his bishop has moved twice. Black finds a shot on the edge of the board.
+Q Black to move.
+S Na4
+H Offer the knight. What happens on e4 if it is taken?
+W If Nxa4, then ...Nxe4 attacks the queen and the bishop on g5, and the e-file opens. White declined.
+L Qa3 Nxc3 bxc3 Nxe4 Bxe7 Qb6 Bc4 Nxc3 Bc5 Rfe8+ Kf1
+Q Black's queen is attacked. Fischer left it there.
+S Be6
+H A counter-attack on the bishop on c4 opens a road to the king.
+W If White takes the queen, a knight and bishop take turns giving discovered checks and collect a rook, a bishop and pawns.
+L Bxb6 Bxc4+ Kg1 Ne2+ Kf1 Nxd4+ Kg1 Ne2+ Kf1 Nc3+ Kg1 axb6
+T That is a windmill. Black has a rook, two bishops and a pawn for the queen, and White's rook on h1 has never moved. Black won by mate on move 41.
+R Castle. White lost because his king stayed one move too long.
+R Before you save an attacked queen, see what a counter-threat gives.
+
+== game-capa-tart | Capablanca v Tartakower, New York 1924 | 4 | 10
+why: The model of king activity in a rook ending. White gives two pawns so that his king can walk in.
+themes: rookEndgame
+tags: was_winning, positional
+books: Jose Raul Capablanca, Chess Fundamentals; Alexander Alekhine, New York 1924
+B 5k2/p1p4R/1pr5/3p1pP1/P2P1P2/2P2K2/8/8 w - - 0 35
+T White is about to lose the c3 pawn. The rook on h7 keeps the black king on the back rank. What matters most now?
+Q Find the most active move.
+S Kg3 Rxc3+ Kh4
+H The king wants to go to g6.
+W Pawns are given up for time. The king reaches g6, the pawn becomes dangerous and Black's rook has nothing to attack that matters.
+M What is the lesson for your own rook endings? | An active king and rook are worth pawns | Protect every pawn | Avoid rook endings
+W The black king never leaves the back rank. The white king does the attacking.
+R In rook endings king activity comes before pawns.
+
+== game-botv-capa | Botvinnik v Capablanca, AVRO 1938 | 5 | 11
+why: A centre built on e4 and e5 against a queenside pawn. One of the great strategic games with a combination at the end.
+themes: advancedPawn, deflection, promotion
+tags: missed_material, positional
+books: Mikhail Botvinnik, One Hundred Selected Games; Garry Kasparov, My Great Predecessors Part II
+B start | w
+L d4 Nf6 c4 e6 Nc3 Bb4 e3 d5 a3 Bxc3+ bxc3 c5 cxd5 exd5 Bd3 O-O Ne2 b6 O-O Ba6 Bxa6 Nxa6
+T White gave Black a queenside majority. His own plan is f3 and e4 with a rolling centre. The winner is whoever gets there first.
+L Bb2 Qd7 a4 Rfe8 Qd3 c4 Qc2 Nb8 Rae1 Nc6 Ng3 Na5 f3 Nb3 e4 Qxa4 e5 Nd7 Qf2 g6 f4 f5 exf6 Nxf6 f5 Rxe1 Rxe1 Re8 Re6 Rxe6 fxe6 Kg7 Qf4 Qe8 Qe5 Qe7
+T Black won the a-pawn. White has a passed pawn on e6 and all his pieces near the king. The blockader is the queen, the worst piece for that job.
+Q Deflect the blockader.
+S Ba3 Qxa3 Nh5+ gxh5 Qg5+ Kf8 Qxf6+
+H Offer the bishop to pull the queen away from e7.
+W Two sacrifices and the e-pawn cannot be stopped. White's king escapes the checks by walking up the board.
+R A queen is a bad blockader. Attack it with something cheap.
+R A centre that moves beats an extra pawn far away.
+
+== game-kasp-topalov | Kasparov v Topalov, Wijk aan Zee 1999 | 5 | 13
+why: The king is hunted from g8 to e1's side of the board. Calculation at the highest level.
+themes: sacrifice, exposedKing
+tags: missed_mate
+books: Garry Kasparov, Garry Kasparov on Garry Kasparov Part III; John Nunn, Graham Burgess and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start | w
+L e4 d6 d4 Nf6 Nc3 g6 Be3 Bg7 Qd2 c6 f3 b5 Nge2 Nbd7 Bh6 Bxh6 Qxh6 Bb7 a3 e5 O-O-O Qe7 Kb1 a6 Nc1 O-O-O Nb3 exd4 Rxd4 c5 Rd1 Nb6 g3 Kb8 Na5 Ba8 Bh3 d5 Qf4+ Ka7 Rhe1 d4 Nd5 Nbxd5 exd5 Qd6
+T Black offers a queen trade and seems safe. His king stands on a7 with a few open squares around it.
+Q Start the combination.
+S Rxd4
+H Which pawn keeps the lines to the king closed?
+W If Black takes, Re7+ follows and the king is dragged across the board. Calm was the right answer: ...Kb6 would have kept Black in the game.
+L cxd4 Re7+ Kb6 Qxd4+ Kxa5 b4+ Ka4 Qc3 Qxd5 Ra7 Bb7 Rxb7 Qc4 Qxf6 Kxa3 Qxa6+ Kxb4 c3+ Kxc3 Qa1+ Kd2 Qb2+ Kd1
+Q The king has reached the first rank. Keep it there.
+S Bf1
+H A quiet bishop move hits the queen that protects everything.
+W If ...Qxf1, then Qc2+ and Re7+ mate. White soon wins the queen or a rook. Kasparov saw most of this from the first sacrifice.
+R Long king hunts work when every check takes squares away.
+
+== game-reti-tartakower | Reti against Tartakower, Vienna 1910 | 2 | 8
+why: Eleven moves that show what a double check can do, and why an open d-file against a king in the middle is so dangerous.
+themes: doubleCheck, mateIn2
+tags: missed_mate, allowed_king_attack
+books: Richard Reti, Masters of the Chess Board; Irving Chernev, The 1000 Best Short Games of Chess
+B start
+T This was a quick game between two of the wittiest players of their time. Black plays the Caro-Kann, a solid opening, and then stops being solid. Follow how much happens because of one open file.
+L e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nf6 Qd3
+A d3d8
+T White's queen on d3 is a strange square, and it looks harmless. But it stands on the same file as the black queen, and the d-pawns are about to disappear.
+L e5 dxe5 Qa5+ Bd2 Qxe5
+T Black wins the pawn back with a queen move, and another one, and the knight on e4 is pinned to the white king. All of it is logical. Count the developed pieces though: White has a queen, a knight and a bishop out. Black has a queen and a knight, and his king is still on e8.
+Q White's e4 knight is pinned and attacked twice. What does White play?
+S O-O-O
+O f3: That protects the knight and lets Black finish developing. White has more.
+H Which move brings a rook to the open file and takes the king off the e-file?
+W One move, two jobs. The king leaves the pin and the rook appears behind the queen on d1. The knight on e4 can be taken, and taking it is a disaster.
+L Nxe4
+T Black takes the knight. The knight on f6 was the piece that watched d7 and d5. Look at the d-file now: queen on d3, rook on d1, black king next to the d8 square.
+Q White mates in three moves. The first one is the hardest to see.
+S Qd8+ Kxd8 Bg5+ Kc7 Bd8#
+H Which square next to the king is only guarded by the king?
+W The queen pulls the king onto the d-file. Then the bishop moves away with a double check, from the rook and from the bishop. Against a double check the king must move. After ...Kc7 the bishop on d8 is protected by the rook. After ...Ke8 the mate is Rd8.
+T Reti's idea has three building blocks, and you can use them again. An open file with a rook on it. A piece in front of the rook that can leave with check. And a sacrifice that pulls the king onto the file. Every time you see rook and bishop on the same open file as a king, look for this.
+M Why could Black not simply take one of the two checking pieces? | A double check attacks from two sides, so taking one leaves the other | The bishop was protected | It was not Black's turn
+W The king has to move. That is the whole power of the double check, and it even works when both pieces are hanging.
+R Castling long can be an attacking move: the rook lands on the open d-file at once.
+R After a double check only king moves count.
+
+== game-paulsen-morphy | Paulsen against Morphy, New York 1857 | 3 | 11
+why: Morphy gives a queen for a bishop in the middle of the board and it is not a trick. It is development counted correctly.
+themes: attackingF2F7, sacrifice, clearance
+tags: allowed_king_attack, missed_material
+books: Philip Sergeant, Morphy's Games of Chess; Max Euwe, The Development of Chess Style
+B start
+L e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bc5 O-O O-O Nxe5
+T Paul Morphy was twenty years old and had come to the first American congress. Louis Paulsen was his strongest rival. The opening is a Four Knights. White has just grabbed on e5, planning to answer ...Nxe5 with d4 and a fork.
+L Re8 Nxc6 dxc6 Bc4 b5 Be2 Nxe4 Nxe4 Rxe4
+T Morphy does not hurry to win the pawn back. First the rook comes to the e-file. Then he takes on e4 and his rook stands in the middle with nothing to disturb it. Compare: Black has a rook and a bishop in play, and the bishop on c8 is free to go out. White has one bishop on e2.
+L Bf3 Re6 c3
+A c3d4 d8d3r
+T White wants d4, with a pawn centre and tempo on the c5 bishop. It is the natural move. It has one flaw: it gives up the d3 square for a moment.
+Q Stop d4 for good.
+S Qd3
+O Bd6: It is not bad. But White gets his d4 after all and can breathe.
+H Block the pawn that lets White's pieces out.
+W The queen sits on d3 and the d2 pawn cannot move. Behind that pawn stand the bishop on c1 and the rook on a1, locked in. One piece holds back four.
+L b4 Bb6 a4 bxa4 Qxa4 Bd7 Ra2
+T White tries to get out along the a-file and Black calmly brings the last pieces. The bishop on d7 clears the way for the other rook.
+L Rae8
+A e8e1 f3b7
+T Every black piece plays. White now offers a queen trade with Qa6. He sees that the queen on d3 is the piece that hurts him, so trading it makes sense. He forgets that the e-file is open and that his own back rank is thin.
+L Qa6
+Q Morphy thought for twelve minutes, which was long for him. Find what he played.
+S Qxf3
+O Qxa6: This gives a normal game. The move in the game wins by force.
+H Which white piece keeps the kingside together?
+W The bishop on f3 was the only defender of g2 and the light squares. Without it the pawn cover opens up, and White's queen, rook and bishop are all on the other wing.
+L gxf3 Rg6+ Kh1 Bh3
+T The queen is gone, and count again what stands near the white king. A rook on g6, a bishop on h3, another rook ready to come to e2 and the bishop on b6 aiming at f2. White has only the rook on f1 to defend. The threat is ...Bg2+ and then ...Bxf3 discovered, with mate.
+L Rd1 Bg2+ Kg1 Bxf3+ Kf1 Bg2+
+T Morphy had a faster win here with ...Rg2, as people found later. He repeats once and chooses a simple line instead. This is worth copying. When you are winning, the clear way is better than the shortest way.
+L Kg1 Bh3+ Kh1 Bxf2 Qf1 Bxf1 Rxf1 Re2
+T White has given back the queen, and now he is just lost. Two rooks against a king without cover, and the white rook on a2 and bishop on c1 still watching.
+L Ra1 Rh6 d4 Be3
+M The white rook and bishop on the queenside never played. What caused that? | The queen on d3, which stopped the d-pawn | The loss of the e-pawn | The trade on c6
+W From move twelve until the end White played without his queenside pieces. If you find a square like that for your queen, one that no pawn can attack, it is worth more than a pawn.
+R A piece that blocks a centre pawn can lock in everything behind it.
+R Count attackers near the king, not points on the board.
+R When you are winning, choose the line you can see to the end.
+
+== game-lasker-thomas | Edward Lasker against Thomas, London 1912 | 2 | 8
+why: A king walks from g8 to g1 and gets mated by a quiet king move. It teaches the pattern of the h7 sacrifice with two knights.
+themes: attraction, doubleCheck, kingsideAttack
+tags: missed_mate, missed_material
+books: Edward Lasker, Chess for Fun and Chess for Blood; Irving Chernev, The 1000 Best Short Games of Chess
+B start
+L d4 e6 Nf3 f5 Nc3 Nf6 Bg5 Be7 Bxf6 Bxf6 e4 fxe4 Nxe4
+T This is an offhand game that Edward Lasker, who was not the world champion but a friend and namesake of his, played in his first days in London. Black has a Dutch set-up. White gave up a bishop for a knight and got a strong knight in the centre and quick development for it.
+L b6 Ne5 O-O Bd3
+A d3h7 e5g6 d1h5
+T Look at the white pieces: both knights in the middle, the bishop on the long line to h7, and the queen ready for h5. Black has castled into it. His bishop on f6 looks like a good defender, but the knight on e4 can take it with check.
+L Bb7 Qh5 Qe7
+T Black covers h7 with the queen along the seventh rank, so he thinks. White now has a forced win of eight moves. You do not need to see all of it. Look for the first check and what it forces.
+Q Start the combination.
+S Qxh7+ Kxh7 Nxf6+
+H Pull the king to h7, so that a move of the knight becomes something bigger.
+W A double check, from the knight and from the bishop on d3. The king cannot stay on the back rank side: after ...Kh8 comes Ng6 mate. So he must come out.
+L Kh6 Neg4+ Kg5
+T The king is on the fifth rank and White has not yet used a pawn, a rook or his own king. From here on every move takes away the squares behind him, so he can only go forward.
+Q Push him on.
+S h4+ Kf4 g3+ Kf3
+H Use the pawns. They are cheap and they give check.
+W Pawns are the best hunters. They protect each other and the knight, and the king has no choice at any point.
+Q Now two more checks and then the finish.
+S Be2+ Kg2 Rh2+ Kg1 Kd2#
+O O-O-O#: That is mate as well, and many people like it better.
+H The black king stands next to your first rank. What opens the line of the a1 rook?
+W A quiet king move gives mate, because it opens the rook's line along the first rank. Castling would also have been mate.
+M What told White that a queen sacrifice could work? | Two knights, a bishop and a queen near the king, and one defender on f6 that falls with check | Black had only moved pawns | White was ahead in material
+W Four attackers against one and a half defenders. Whenever you have such numbers, spend your time on checks first.
+R Pull the king out, then close the door behind him.
+R In a king hunt use pawns whenever they give check.
+R Before you castle, look at which enemy pieces already aim there.
+
+== game-saemisch-nimzowitsch | Saemisch against Nimzowitsch, Copenhagen 1923 | 4 | 11
+why: White has most of his pieces on the board and no good move. The most famous zugzwang of the middlegame shows how strong it is to take squares away.
+themes: zugzwang, quietMove, interference
+tags: positional
+books: Aron Nimzowitsch, My System; Raymond Keene, Aron Nimzowitsch: A Reappraisal
+B start | b
+L d4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 Nc3 O-O O-O d5 Ne5 c6
+T You look from Black's side. Nimzowitsch plays the Queen's Indian and puts a wall on light squares. White's knight on e5 looks impressive, but it stands alone.
+L cxd5 cxd5 Bf4 a6 Rc1 b5 Qb3 Nc6 Nxc6 Bxc6
+T White traded his good knight and Black got a bishop on c6 in return, with space on the queenside. The next black moves have a clear purpose: ...Qd7, then ...b4, then ...Bb5. White does not have a plan of the same size. He makes small moves around his king.
+L h3 Qd7 Kh2 Nh5 Bd2 f5
+A f5e4 h5f4
+T Black takes the e4 square away from White as well. Now White cannot open the centre without giving something up. The kingside pawns move for the attack, and they also take squares away.
+L Qd1 b4 Nb1 Bb5 Rg1
+T White's pieces step back one after another. Look at the board. The knight on b1 has no move that is useful. The rook on g1 stands behind its own bishop. White's only free piece is the queen, and she attacks h5.
+L Bd6 e4
+T White believes he has a trick. With e4 he opens the line of the queen to h5.
+Q Black gives a piece and does not even attack anything at once. Which move?
+S fxe4 Qxh5 Rxf2
+H Let him take. What opens for you?
+W For the knight Black gets two pawns, the open f-file, the seventh rank and all the light squares. The white pieces have no squares at all. That is worth much more than a knight.
+L Qg5 Raf8 Kh1 R8f5 Qe3 Bd3
+A f2e2 f5f3
+T Black now threatens ...Re2 to win the queen in the middle of the board. White protects against it.
+L Rce1
+Q Find the quiet move that ends the game.
+S h6
+O Bxb1: This wins back the piece, but it lets White breathe and he fights on.
+H Do nothing. Then ask what White can move.
+W White resigned. Every move loses something. A bishop move from d2 or a queen move loses the queen or a rook, Kh2 allows ...R5f3, the knight on b1 cannot go anywhere without being taken, and g4 runs into ...R5f3 followed by ...Rh3 mate. Black threatens nothing except to wait.
+T Some people say that the black threats like ...R5f3 are real, so it is not a pure zugzwang. That discussion does not matter to you. The lesson is about how it was built: the wall on d5 and b5, then the space, then the pieces take away the last squares. A plan can be simply to leave the other side without a plan.
+M How did Black pay for the bind? | He gave a knight for two pawns and full control | He gave a rook | He paid nothing
+W Space and squares are worth material when the opponent's pieces cannot use the material.
+R Restrict first, attack afterwards.
+R When your opponent has no good moves, a waiting move is the strongest move.
+
+== game-fischer-spassky | Fischer against Spassky, Reykjavik 1972, game 6 | 4 | 13
+why: Even Spassky applauded this game. It shows how to turn hanging pawns into weaknesses and then into an attack.
+themes: queensideAttack, kingsideAttack, sacrifice
+tags: positional
+books: Garry Kasparov, My Great Predecessors Part IV; Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start
+L c4 e6 Nf3 d5 d4 Nf6 Nc3 Be7 Bg5 O-O e3 h6 Bh4 b6
+T Fischer had opened with 1.e4 nearly all his life. In the most important match he started with 1.c4 and went into the Queen's Gambit, an opening he had hardly ever played as White. Black plays the Tartakower system, which was Spassky's own favourite. People said he had never lost with it.
+L cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6
+T White trades two pairs of minor pieces. That is a plan and not laziness. Black will soon have pawns on c5 and d5 side by side. With many pieces on the board such pawns are strong because they support an attack. With few pieces they are targets.
+L Qa4 c5 Qa3
+A a3c5 a3e7
+T The queen pins the c5 pawn to the queen on e7. Black must spend time on protecting it.
+L Rc8 Bb5 a6 dxc5 bxc5 O-O Ra7 Be2
+T Bb5 provoked ...a6, and now the bishop goes back. It lost a move, but b6 is a hole for ever and the a-pawn has become another thing to guard. Now look at the black pawns on c5 and d5. No other pawn can protect them. These are hanging pawns.
+L Nd7 Nd4 Qf8 Nxe6 fxe6
+M Why did White give the fine knight on d4 for the bishop on e6? | It makes e6 weak and opens light squares for the bishop | To avoid a fork | To open the f-file for Black
+W White's bishop now has no opponent on light squares. And the black centre has to be held by the e6 pawn, which itself can become weak.
+Q Hit the pawn chain at the right moment.
+S e4
+O Rfd1: Solid, but Black gets ...c4 or ...Nf6 and his centre stands.
+H Black's pieces are passive. Force him to decide with the d5 pawn.
+W Whatever Black does, something gives way. If he takes, his pawns are split. If he goes to d4, the square c4 belongs to the bishop for the rest of the game.
+L d4 f4 Qe7 e5
+A e2c4 c4e6 f4f5
+T The black passed pawn on d4 looks strong and is really a dead end, because it is blocked by simple means. White in the meantime has a pawn majority on the kingside with an open road for the bishop to c4. The attack plays itself: Bc4, f5, and heavy pieces to the f-file.
+L Rb8 Bc4 Kh8 Qh3 Nf8 b3 a5
+Q Everything is ready. Break through.
+S f5 exf5 Rxf5
+H Open the file for your rook.
+W The f-file is open, the bishop on c4 has a free line, and the e-pawn has become a passed pawn. Black has no counterplay at all.
+L Nh7 Rcf1 Qd8 Qg3 Re7 h4 Rbb7 e6
+T The h-pawn takes g5 away from the knight. The e-pawn cuts the black position into two halves. From now on Black can only move his queen between d8 and e8, and Fischer takes his time to get everything ideal. He plays a4 and puts the rooks where he wants them.
+L Rbc7 Qe5 Qe8 a4 Qd8 R1f2 Qe8 R2f3 Qd8 Bd3 Qe8 Qe4
+A e4h7 f5f8
+T The threat is Rf8+ and Qh7 mate. So the knight must move, and that gives White his sacrifice.
+L Nf6
+Q Finish the game.
+S Rxf6 gxf6 Rxf6
+H Remove the only defender of the king.
+W The knight was the only thing in front of the king. After the exchange sacrifice White threatens Rf8+ as well as Bc4 and Qf4 with an attack nobody can stop.
+L Kg8 Bc4 Kh8 Qf4
+T Black resigned. The threat is Rf8+, and there is no defence. The audience applauded, and Spassky joined them from the stage.
+M What was the strategic thread of the whole game? | Trade pieces, pressure the hanging pawns, force them to a dead end, then use the free kingside majority | Attack the king from the start | Win a pawn and trade queens
+W First the target, then the blockade, and only then the attack. In the middle of the game the attack came as a result of positional work, not in place of it.
+R Hanging pawns are strong with many pieces and weak with few.
+R Do not start the attack before the opponent has run out of counterplay.
+
+== game-spassky-bronstein | Spassky against Bronstein, Leningrad 1960 | 4 | 10
+why: White ignores an attack on his own rook because his attack is faster. Learn how to compare two threats.
+themes: attackingF2F7, sacrifice, kingsideAttack
+tags: missed_material, allowed_king_attack
+books: Garry Kasparov, My Great Predecessors Part III; Vladimir Vukovic, The Art of Attack in Chess
+B start
+L e4 e5 f4 exf4 Nf3 d5 exd5 Bd6 Nc3 Ne7 d4 O-O Bd3
+T A King's Gambit between two of the most creative players in the world. White gave his f-pawn on the second move and in return he has a pawn centre and the f-file. A part of the final position of this game was used in the film From Russia with Love.
+L Nd7 O-O h6
+T Black should not have the time for this pawn move. He wants to keep a knight or bishop out of g5. But a pawn on h6 also weakens g6 and the light squares around his king.
+L Ne4 Nxd5 c4 Ne3 Bxe3 fxe3 c5 Be7 Bc2
+A c2h7 d1d3
+T White lets the pawn on e3 live and aims the bishop at h7. Compare the plans. Black has a far passed pawn that needs help. White has five pieces that all look at the king.
+L Re8 Qd3
+T Threat: Nf6+ and then Qh7 with mate. Black finds a clever answer. He pushes his pawn and attacks the rook on f1, so it seems that White has to react.
+L e2
+T Most players would move the rook, and the engine agrees: Rf2 is the best move and White is better. Spassky does something else. He leaves the rook and plays Nd6, with the threat Nxf7. Taking the rook costs Black a move and his strong pawn, and in that time White's attack grows.
+L Nd6 Nf8
+T Here Black had his chance. ...Bxd6 first, and White would have to prove everything. In the game he protects h7, and now the attack cannot be stopped any more. A bluff? Not quite. It was a move that gave the opponent a very hard problem.
+Q Continue.
+S Nxf7 exf1=Q+ Rxf1
+H What does the king lose when the f7 pawn goes?
+W Black is a rook and a pawn up at this moment and has a lost game. The white rook has arrived on the open f-file with tempo. Black's rooks and his bishop on c8 are asleep.
+L Bf5 Qxf5 Qd7 Qf4 Bf6 N3e5 Qe7
+T White has got the material back with interest and all pieces are in the attack. The last black defender is the bishop on f6.
+L Bb3 Bxe5 Nxe5+ Kh7
+Q How does White finish?
+S Qe4+
+H Use the light squares that were opened by ...h6.
+W Black resigned. After ...Kh8 there is Rxf8+ and Ng6+ with mate. After ...g6 comes Rf7+ and the queen falls.
+M When is it right to ignore a threat against a rook? | When your next moves create bigger threats and you have counted them to the end | When you are behind in material | When your opponent has little time
+W It is a calculation and not a character trait. Spassky knew what he had after each black answer. If you cannot count it, move the rook.
+R Before you react to a threat, ask what you win if you ignore it.
+R A pawn move in front of your king costs a tempo and a square.
+
+== game-short-timman | Short against Timman, Tilburg 1991 | 4 | 11
+why: The king walks up the board with queens on, and it is the correct plan. The game shows what full control of a file means.
+themes: kingsideAttack, quietMove
+tags: positional
+books: Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start
+L e4 Nf6 e5 Nd5 d4 d6 Nf3 g6 Bc4 Nb6 Bb3 Bg7 Qe2
+T Black chooses Alekhine's Defence and lets White build a centre. The pawn on e5 will become the most important thing in this game. It takes d6 and f6 away from Black.
+L Nc6 O-O O-O h3 a5 a4 dxe5 dxe5 Nd4 Nxd4 Qxd4 Re1
+T Black has traded a pair of knights and his queen is active. White calmly protects the e5 pawn. That pawn shuts in the bishop on g7 for the whole game. Remember that bishop.
+L e6 Nd2 Nd5 Nf3 Qc5 Qe4 Qb4
+T White's knight goes to f3 and the queen to e4, where it stands on both wings. Black wants to trade queens, White steps aside with tempo.
+L Bc4 Nb6 b3 Nxc4 bxc4
+M White now has doubled c-pawns. Is this bad for him? | No, he gets the d-file and stops ...Nd5 or ...b5 | Yes, the c-pawns decide the game | Yes, he has lost the bishop pair for nothing
+W The c4 pawn controls d5 and Black's queen cannot attack it easily. The rook will use the open d-file. Pawn weaknesses only matter if someone can get at them.
+L Re8 Rd1 Qc5 Qh4 b6 Be3 Qc6 Bh6
+T White trades bishops, or better, he offers it. Black does not want to open his king and puts the bishop into the corner. It is out of the game from there.
+L Bh8
+Q Use the open file.
+S Rd8
+O Rd3: Doubling the rooks is good. But the move in the game does it one rank further, inside Black's position.
+H Is d8 really protected?
+W The rook cannot be taken: after ...Rxd8, Qxd8+ it is mate next move. So the rook sits on Black's back rank and ties up both black rooks.
+L Bb7 Rad1 Bg7 R8d7 Rf8 Bxg7 Kxg7 R1d4 Rae8 Qf6+ Kg8 h4 h5
+T Count what Black can do. His rooks guard f7. The bishop guards c6 and g2. The queen on c6 is held by the rook on d7 and the need to keep mate on g2 in the air. He has almost no useful moves. White has no quick way to break in either, because the knight is tied to g2 squares. Who can still improve?
+Q White has one piece that is not taking part.
+S Kh2
+H All of Black's pieces are frozen. Which white piece can walk without being stopped?
+W The king! It goes to h6 and gives mate together with the queen on g7. In a normal middlegame that is crazy. Here Black has no open file and no piece that can check him.
+L Rc8 Kg3 Rce8 Kf4 Bc8 Kg5
+T Black resigned. If the bishop takes d7, White plays Kh6 and Qg7 is mate. Do not learn from this that kings should walk. Learn the question behind it: which of my pieces is doing nothing, and is there a safe way for it to take part?
+M Why was the king safe on f4 and g5? | White owned the only open file and Black's pieces were tied to their posts | Black had no queen | Black was in time trouble
+W Open files give checks. White had the only one.
+R When the opponent is frozen, bring the last piece, whichever it is.
+R Give the pawn on e5 support: it shuts in the g7 bishop.
+
+== game-alekhine-nimzowitsch | Alekhine against Nimzowitsch, San Remo 1930 | 4 | 11
+why: Black gets squeezed until he has no moves. It is the birth of the battery called Alekhine's gun, and a manual for playing with more space.
+themes: zugzwang, pin, queensideAttack
+tags: positional
+books: Alexander Alekhine, My Best Games of Chess 1924-1937; Garry Kasparov, My Great Predecessors Part I
+B start
+L e4 e6 d4 d5 Nc3 Bb4 e5 c5 Bd2 Ne7 Nb5
+T A Winawer French, named after others but made popular by Nimzowitsch himself. White's last move offers to trade the dark-squared bishops. Without that bishop, d6 becomes a hole.
+L Bxd2+ Qxd2 O-O c3 b6 f4 Ba6 Nf3 Qd7 a4 Nbc6 b4
+A b4b5 a4a5
+T White has a chain from d4 to e5 and gets space on the queenside too. Space has a practical meaning: his pieces can change sides quickly, and Black's stand in each other's way.
+L cxb4 cxb4 Bb7
+Q There is a hole in Black's camp. Use it.
+S Nd6
+H No black pawn can attack that square.
+W The knight on d6 is protected by the pawn on e5. Black has to use moves to get rid of it.
+L f5 a5 Nc8 Nxb7 Qxb7 a6
+T White takes the bishop for his fine knight, and it is a concrete decision. The pawn goes to a6 with tempo on the queen. From there it takes b7 away from every black piece for the rest of the game.
+L Qf7 Bb5
+A b5c6
+T The bishop goes to the best square there is. Look at the knight on c6. It is attacked, it cannot be protected by a pawn, and there is nothing Black can do except protect it with pieces.
+L N8e7 O-O h6 Rfc1 Rfc8 Rc2 Qe8
+T Queen, rook and knight all have the same job: keep c6. When one point is held by many pieces, the attacker has a method: bring one more each time.
+L Rac1 Rab8 Qe3 Rc7 Rc3 Qd7 R1c2 Kf8
+Q Place the third heavy piece on the file.
+S Qc1
+H Which piece belongs at the back?
+W Rook, rook, queen. This is Alekhine's gun. The strongest piece stands behind, because in the exchanges the cheaper pieces go first.
+L Rbc8
+T Now the threat is b5, driving away the last thing that holds. White needs one more square for the bishop. He sacrifices nothing at all, he just goes back.
+L Ba4 b5 Bxb5 Ke8 Ba4 Kd8
+T Black gave a pawn to bring the king to d8 so that c7 is protected again. Everything is protected exactly as often as it is attacked. And this is where the bill comes.
+Q One quiet move wins.
+S h4
+O b5: Tempting and also strong, but the move in the game shows the idea better.
+H What can Black move, if you just wait?
+W Zugzwang. All black pieces are needed where they stand. After a few pawn moves on the kingside Black has to move a piece, then b5 wins the knight. Nimzowitsch, who had written the book about blockade and restriction, resigned.
+M What would have been Black's best remedy against the squeeze? | Trades or a pawn break early on, before White has doubled on the file | Waiting with the king | Attacking on the kingside with the queen alone
+W With less space you need trades. Black kept all his heavy pieces, and they stood in each other's way.
+R On a file the queen stands behind the rooks.
+R With more space, avoid trades and pile up on one target.
+R A position where everything is just protected is ripe for zugzwang.
+
+== game-lasker-bauer | Lasker against Bauer, Amsterdam 1889 | 3 | 10
+why: The original double bishop sacrifice. Once you have seen it, you will recognise the set-up when it appears in your own games.
+themes: sacrifice, kingsideAttack, rookLift
+tags: missed_material, allowed_king_attack
+books: Vladimir Vukovic, The Art of Attack in Chess; Georges Renaud and Victor Kahn, The Art of Checkmate
+B start
+L f4 d5 e3 Nf6 b3 e6 Bb2 Be7 Bd3
+T Emanuel Lasker was twenty and playing one of his first tournaments. He opens with Bird's Opening and points both bishops at the king that has not even castled yet.
+L b6 Nc3 Bb7 Nf3 Nbd7 O-O O-O Ne2 c5 Ng3 Qc7
+A b2g7 d3h7 g3h5
+T White has carried his knights to the kingside. The two bishops stand next to each other and look at g7 and h7. This is the set-up you should recognise. If you ever have two bishops like this and the queen can reach h5, stop and calculate.
+L Ne5 Nxe5 Bxe5 Qc6 Qe2 a6
+T Black threatens mate on g2 with the queen and wants ...b5 or ...c4. White stopped it with Qe2, which also prepares the way to h5.
+Q There is one defender that must go first.
+S Nh5 Nxh5
+O Bxf6: This also trades the defender, but Black takes back with the bishop and the king is covered.
+H The f6 knight guards h7 and h5.
+W The knight on f6 is the main guard. By offering this trade White wants the knight to leave f6. After ...Nxh5 it is not on f6 any more, and White does not take back at once.
+Q Now the first bishop.
+S Bxh7+ Kxh7 Qxh5+ Kg8
+H Pull the king out and bring the queen with check.
+W White has got one piece back with check. The queen is on h5 and Black's king has lost one pawn. One bishop is not enough. If White now plays slowly, Black gets ...f6 or ...f5.
+Q And the second one.
+S Bxg7 Kxg7 Qg4+
+O Rf3: Too slow. Black plays ...f6 and defends along the seventh rank.
+H Take the last pawn from his cover.
+W The king has no pawns left. Qg4+ drives him to the h-file. If he takes the f-file way out, the queen mates on g5 or with the help of the rook.
+L Kh7
+Q White needs one more piece to give mate.
+S Rf3
+H A rook can reach the h-file in two moves.
+W The rook lift finishes it. The threat is Rh3+. Black has to give up his queen to stop it.
+L e5 Rh3+ Qh6 Rxh6+ Kxh6 Qd7
+A d7e7 d7b7
+T And this is the detail that made the sacrifice correct. Black has two rooks and a bishop for the queen, which would be fine for him. But the queen forks the two bishops on b7 and e7 and wins one of them. Lasker had to see this before he took on h7. In similar positions, always look at what you win at the end.
+L Bf6 Qxb7 Kg7 Rf1 Rab8 Qd7 Rfd8 Qg4+ Kf8 fxe5 Bg7 e6
+T With queen and pawns against two rooks, and an open king, the rest is simple.
+L Rb7 Qg6 f6 Rxf6+ Bxf6 Qxf6+ Ke8 Qh8+ Ke7 Qg7+
+M Which three things does the double bishop sacrifice need? | Both bishops on open lines, a queen that reaches the h-file with check, and a rook that can lift to the third rank | A knight on g5, a pawn on e5 and an open h-file | A queen on h7 and a rook on h1
+W Bishops, queen with check, rook lift. If one is missing the king usually runs away through the f-file.
+R Two bishops side by side aimed at the king: calculate Bxh7+ and Bxg7.
+R Remove the f6 knight first.
+R Check the last move of the combination before you start with the first.
+
+== game-zukertort-blackburne | Zukertort against Blackburne, London 1883 | 3 | 10
+why: White answers a threat to his pieces with a queen sacrifice nobody expected. Before that, it is a model game with a centre majority.
+themes: attraction, sacrifice, kingsideAttack
+tags: missed_material, positional
+books: Garry Kasparov, My Great Predecessors Part I; Graham Burgess, John Nunn and John Emms, The Mammoth Book of the World's Greatest Chess Games
+B start
+L c4 e6 e3 Nf6 Nf3 b6 Be2 Bb7 O-O d5 d4 Bd6 Nc3 O-O b3 Nbd7 Bb2
+T Johannes Zukertort won the London tournament of 1883 ahead of Steinitz by three points, and this was its most famous game. It starts very quietly. Both sides have two bishops on the long diagonals.
+L Qe7 Nb5
+A b5d6
+T White uses a small inaccuracy. The knight goes to b5 and takes the strong bishop on d6. That gives him the bishop pair with an open board to come.
+L Ne4 Nxd6 cxd6 Nd2 Ndf6 f3
+T The most important principle against an outpost knight is this: chase it with a pawn before it settles.
+L Nxd2 Qxd2 dxc4 Bxc4 d5 Bd3 Rfc8
+T Black takes the only open file with his rooks. White does not dispute it. He sees something else: he can push f3 and e4 and get a mass of pawns in the middle. Black will get to c2 with a rook one day. The question is what White will be doing then.
+Q Which rook, and where? White wants to play e4.
+S Rae1
+O Rfc1: This fights for the c-file, trades rooks and gives up the attack. The game would be equal.
+H The rooks belong behind the pawns you want to push.
+W Rae1 supports e4 and leaves the other rook on f1, where it helps the f-pawn. White gives Black the c-file on purpose.
+L Rc7 e4 Rac8 e5 Ne8 f4 g6
+T With the pawn on e5 White takes the f6 square from the knight. Then f4 and f5 open lines against the king. Black stops it with ...g6 and later ...f5.
+L Re3 f5 exf6 Nxf6 f5
+T White opens the position before Black can build a wall. His bishops wake up, first of all the one on b2.
+L Ne4 Bxe4 dxe4 fxg6
+A f1f8 b2h8
+T White lets the rook come to c2. He gives the bishop on b2 or the queen, it seems. Blackburne thought that he was winning a piece here.
+L Rc2 gxh7+ Kh8
+Q Black attacks the queen and the bishop. The long diagonal is closed by White's own pawn. Open it.
+S d5+
+H Which pawn is in the way of the b2 bishop?
+W A discovered check. The pawn also blocks the bishop on b7, so Black's own attack on the light diagonal is closed.
+L e5
+Q Now the most famous move of the nineteenth century.
+S Qb4
+O Qxc2: Black takes back and White's attack has lost its best piece.
+H Offer the queen to pull away the black queen from f8 and e5.
+W If ...Qxb4, then Bxe5+ Kxh7 Rh3+ Kg6 Rg3+ and White mates. The black queen guards e5 and f8, and the queen move pulls at her. If she does not take, Qxe4 comes.
+L R8c5
+Q And one more offer.
+S Rf8+ Kxh7 Qxe4+
+H The same idea: the black queen may not leave e7.
+W On ...Qxf8 the queen no longer guards e5, and Bxe5+ decides at once. So the king takes the pawn, and White's queen comes with check to a strong square.
+L Kg7 Bxe5+ Kxf8 Bg7+ Kg8 Qxe7
+T Black resigned. Steinitz, who was normally hard to please, called it one of the finest combinations ever.
+M White let Black have the open c-file. Why was that correct? | Because the pawns in the centre opened lines straight at the king, and that was faster | Because open files do not matter | Because his rooks were bad
+W An open file is a road. What counts is where it leads. Black's led to a2 and White's to g8.
+R Chase an outpost knight before it settles.
+R Rooks behind the pawns that will advance.
+R Look for the one piece that holds the defence together, then offer it something it must not take.
+
+== game-polugaevsky-nezhmetdinov | Polugaevsky against Nezhmetdinov, Sochi 1958 | 5 | 10
+why: Rashid Nezhmetdinov gives his queen to pull the king into the middle of the board. The quiet moves afterwards are the lesson.
+themes: attraction, quietMove, sacrifice
+tags: missed_material, missed_mate
+books: Rashid Nezhmetdinov, Super Nezh by Alex Pishkin; Mikhail Tal, The Life and Games of Mikhail Tal
+B start | b
+L d4 Nf6 c4 d6 Nc3 e5 e4 exd4 Qxd4 Nc6 Qd2 g6
+T You sit behind the black pieces. White has taken a lot of space and Black gets quick development. White's queen has already moved twice.
+L b3 Bg7 Bb2 O-O Bd3
+T Tal said about Nezhmetdinov that nobody saw combinations like him. He never became a grandmaster, and he beat Tal three times. Watch how fast all black pieces go to the kingside.
+L Ng4 Nge2 Qh4 Ng3 Nge5
+A c6d4 e5d3 f8f2
+T Two knights in the centre and the queen near the king. The white king has not castled yet, and his next move takes him right into the attack.
+L O-O
+Q Open lines for the last pieces.
+S f5
+H Your rook and light-squared bishop want to play too.
+W The f-file opens for the rook and the diagonal for the bishop on c8. In an attack the pawn move that opens lines is usually more valuable than one more piece move.
+L f3 Bh6 Qd1 f4 Nge2 g5
+T Black drives the pieces back and pushes his pawns at the king. He can do this because White has no counterplay in the centre.
+L Nd5 g4 g3 fxg3 hxg3 Qh3 f4
+A f8f4 h6f4
+T White closes the lines and attacks the knight on e5. He expects a retreat. Instead Black goes on bringing pieces.
+L Be6 Bc2 Rf7 Kf2 Qh2+ Ke3
+T The king has started to walk. He goes to e3 because the pieces around him protect him. Now White threatens to win the queen with Rh1. So Black seems to have to hurry back with the queen.
+L Bxd5 cxd5 Nb4 Rh1
+Q The queen is attacked. What does Black play?
+S Rxf4 Rxh2 Rf3+
+O Qg2: The queen lives, but the attack stops and White has the better position.
+H Forget about the queen. Where can the king go if f4 falls?
+W After ...Rf3+ the white king must go to d4. He stands in the middle of the board with Black's two knights, bishop and rook around him. White has a queen and a rook more or less for nothing, and they are all on the edge.
+L Kd4
+T Now comes the move that made the game famous. Black does not give another check. He plays ...Bg7 and lines the bishop up behind his knight, so that the knight will leave e5 with a discovered check. White has a free move, a queen for a bishop, and still finds it hard to stop everything. Computers have since shown that White could have held out much longer, and that ...c5+ at once was even stronger.
+L Bg7 a4
+Q White made room on a4 for his king. Go after him.
+S c5+
+H Which pawn check takes d5 and d4 away?
+W The pawn opens more lines whatever White does. The king has to go forward into Black's camp.
+L dxc6 bxc6 Bd3 Nexd3+
+T White tries to make an escape route. It is not enough. Each black move takes away one more square.
+L Kc4 d5+ exd5 cxd5+ Kb5 Rb8+ Ka5 Nc6+
+T White resigned. On Ka6 comes ...Rb6 mate, or ...Nc5 mate.
+M What made the quiet move ...Bg7 possible, a whole queen down? | The white king had no safe square and White's big pieces were too far away to help | White was in time trouble | It was a bluff
+W In a king hunt you compare two numbers: how many moves the king needs to safety, and how many you need to close the door. If yours is smaller, you have the time for a quiet move.
+R In an attack ask first which move brings in one more piece.
+R In a king hunt the quiet move that closes the net is often better than one more check.
+
+== game-tal-smyslov | Tal against Smyslov, Candidates 1959 | 4 | 10
+why: Tal beats a former world champion in 26 moves by asking questions that cost time to answer.
+themes: kingsideAttack, sacrifice, fork
+tags: missed_material, allowed_king_attack
+books: Mikhail Tal, The Life and Games of Mikhail Tal; Mikhail Tal and Iakov Damsky, Attack with Mikhail Tal
+B start
+L e4 c6 d3 d5 Nd2 e5 Ngf3 Nd7 d4
+T Tal chooses a quiet d3 against the Caro-Kann, and on his fourth move plays d4 after all. He lost a move by that. He judged that an open position with quick piece play was worth it against a player who loved quiet ones.
+L dxe4 Nxe4 exd4 Qxd4 Ngf6 Bg5 Be7 O-O-O
+T Count the development: White has his king safe and both rooks nearly ready. Black has not castled and his queenside is asleep. This is what the lost tempo bought.
+L O-O Nd6
+A d6c8 d6f7
+T The knight goes to d6, protected by the queen and the rook. It ties up the bishop on c8 and the b7 pawn. Black attacks it with the queen.
+L Qa5 Bc4 b5 Bd2
+T Both sides attack with tempo. The black queen now has to decide, and White's bishops go to the diagonals that lead to the king.
+L Qa6 Nf5 Bd8 Qh4
+A h4g5 f5h6 f5g7
+T Black's queen is on a6 and the bishop went back to d8. In front of the king there is one knight. White has queen, knight, two bishops and a rook there within two moves.
+L bxc4
+Q Black took the bishop. This is the critical position. Find Tal's move.
+S Qg5
+O Bh6: An attack on g7, but Black takes on f5 or answers ...Ne4 with tempo.
+H Which square next to the king is guarded only by its own pawn?
+W Tal does not take the piece back. The queen threatens mate on g7, with the knight on f5. Black has to answer that threat with a move he does not want to play.
+L Nh5
+Q The knight stops mate and hangs in the air. How does White go on?
+S Nh6+ Kh8 Qxh5
+O Qxh5: Then ...Bxf5 or ...Nf6 gives Black some air. The check comes first.
+H Improve the knight with check, then take.
+W The knight on h6 cannot be taken well: ...gxh6 opens the diagonal for the bishop on d2 to c3. White has his piece back and all his attackers near the king.
+L Qxa2 Bc3 Nf6
+T Black has got to a2 and threatens to give check on a1. It looks as if his attack were just as fast. Now find the point of the whole game.
+Q The queen on h5 is attacked. What would Tal do?
+S Qxf7
+O Qg5: It keeps the attack going, but Black gets time for ...Qa1+ and ...Qa2 and defends.
+H The h6 knight protects f7, and the back rank is weak.
+W If ...Rxf7 at once, then Rxd8+ and after ...Ng8 or ...Rf8 White mates on f7 or f8. Black uses his check first.
+L Qa1+ Kd2 Rxf7 Nxf7+ Kg8 Rxa1 Kxf7
+T The smoke has cleared. White has a rook for a bishop and black weaknesses everywhere. Tal finishes it quickly.
+L Ne5+ Ke6 Nxc6 Ne4+ Ke3 Bb6+ Bd4
+T Black resigned. White is the exchange up with a safe king and more active pieces. Smyslov took a bishop on move fourteen and had to defend against threats with every move after that.
+M What did Tal have in return for the bishop on c4? | Threats that came every move, so Black never had time to use the extra piece | A better pawn structure | A safe endgame
+W Initiative means that the other side only answers. As long as that is true, material counts for less.
+R Improve a piece with check before you take something back.
+R As long as your opponent has only one good answer each time, you hold the initiative.

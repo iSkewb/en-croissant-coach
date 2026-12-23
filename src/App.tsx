@@ -2,6 +2,7 @@ import {
   ActionIcon,
   Autocomplete,
   createTheme,
+  DEFAULT_THEME,
   Input,
   localStorageColorSchemeManager,
   MantineProvider,
@@ -38,6 +39,8 @@ import {
   telemetryEnabledAtom,
 } from "./state/atoms";
 
+import "@fontsource-variable/jost";
+import "@/styles/club.css";
 import "@/styles/chessgroundBaseOverride.css";
 import "@/styles/chessgroundColorsOverride.css";
 
@@ -52,6 +55,7 @@ import "mantine-datatable/styles.css";
 
 import "@/styles/global.css";
 
+import { clubTheme } from "./styles/club";
 import { commands } from "./bindings";
 import { handleDeepLink, openCommandLineFile } from "./utils/launch";
 
@@ -263,22 +267,11 @@ export default function App() {
   }, [setDatabaseConversionState]);
 
   const theme = createTheme({
-    defaultRadius: "sm",
-    primaryColor,
-    colors: {
-      dark: [
-        "#C1C2C5",
-        "#A6A7AB",
-        "#909296",
-        "#5c5f66",
-        "#373A40",
-        "#2C2E33",
-        "#25262b",
-        "#1A1B1E",
-        "#141517",
-        "#101113",
-      ],
-    },
+    ...clubTheme,
+    primaryColor:
+      primaryColor in clubTheme.colors || primaryColor in DEFAULT_THEME.colors
+        ? primaryColor
+        : "brass",
     components: {
       ActionIcon: ActionIcon.extend({
         defaultProps: {

@@ -1,0 +1,224 @@
+// Openings after 1.d4 and flank openings.
+== london | London System | w | 1.d4 systems | D02 | 1
+main: d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4
+idea: One set-up against almost everything. The bishop comes out before e3 closes the door, and the pawn triangle c3-d4-e3 is very solid.
+plan: Ne5 with f4 and a kingside attack, or e4 in the centre.
+them: ...c5 and ...Qb6 against b2 and d4, ...Bd6 to trade your best bishop, or ...Nh5 to chase it.
+var: Early ...Qb6 | d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Nf6 Nd2 | Meet ...Qb6 with Qb3 and never fear the queen trade. After ...c4 Qc2 the reply ...Bf5 fails to Qxf5, because White wins too many pawns while Black's queen goes to a1.
+var: Against the King's Indian | d4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 Nbd7 O-O Qe8 c4 e5 Bh2 | h3 saves the bishop. Then gain space with c4 and b4.
+var: Against ...Bf5 | d4 d5 Bf4 Nf6 e3 Bf5 c4 e6 Qb3 b6 Nc3 | Mirror positions reward c4 and Qb3.
+var: Against the Dutch | d4 f5 Bf4 Nf6 e3 e6 Nf3 d5 Bd3 Bd6 O-O O-O c4 c6 | Put a knight on e5 and trade the right bishops.
+trap: d4 d5 Bf4 c5 e3 Qb6 Nc3 Qxb2 Nb5 | The pawn on b2 is bait. White threatens Nc7+ and Rb1, and Black's queen has few squares. White is much better.
+books: Kiril Georgiev, The London System in 12 Practical Lessons; Sverre Johnsen and Vlatko Kovacevic, Win with the London System
+
+== jobava | Jobava London | w | 1.d4 systems | D00 | 2
+main: d4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 Be7 h4 O-O Nf3 c6 Nc3 Nc7 Ne5
+idea: The knight goes to c3 before the bishop is attacked. White threatens Nb5 and can castle long.
+plan: Nb5 against c7, f3 and g4, or e4 in one step. h4 is a common attacking move.
+them: ...a6 stops Nb5, ...c5 hits the centre at once.
+var: ...c5 | d4 d5 Nc3 Nf6 Bf4 c5 e3 cxd4 exd4 a6 Nf3 Nc6 Ne5 | The structure of an exchange Caro-Kann with an active knight.
+var: ...a6 | d4 d5 Nc3 Nf6 Bf4 a6 e3 e6 Nf3 c5 Be2 Nc6 O-O | Calm development. Ne5 comes later.
+var: ...g6 | d4 d5 Nc3 Nf6 Bf4 g6 e3 Bg7 h4 O-O h5 | The h-pawn runs at the hook.
+trap: d4 d5 Nc3 Nf6 Bf4 c5 e3 Nc6 Nb5 e5 Bxe5 Nxe5 dxe5 Ne4 | Know this counter-sacrifice before you rush with Nb5.
+books: Simon Williams, The Jobava London System
+
+== colle-torre | Colle, Torre, Trompowsky and Veresov | w | 1.d4 systems | D05 | 2
+main: d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 Qc7
+idea: Systems without c4. The Colle prepares e4. The Torre and Trompowsky put a bishop on g5 first.
+plan: Colle: the e4 break, then the bishop on d3 looks at h7.
+them: ...c5 and ...e5 in time give Black equality.
+var: Colle-Zukertort | d4 d5 Nf3 Nf6 e3 e6 Bd3 c5 b3 Nc6 O-O Bd6 Bb2 O-O Nbd2 Qe7 Ne5 | Two bishops point at the king, and the knight on e5 has support from both sides.
+var: Torre Attack | d4 Nf6 Nf3 e6 Bg5 c5 e3 Be7 c3 b6 Bd3 Bb7 Nbd2 | Solid pressure on f6.
+var: Trompowsky | d4 Nf6 Bg5 Ne4 Bf4 c5 f3 Qa5+ c3 Nf6 d5 | Off the beaten track from move two.
+var: Veresov | d4 d5 Nc3 Nf6 Bg5 Nbd7 f3 c5 e4 | An attempt to play e4 at once.
+books: David Rudel, Zuke 'Em; Richard Palliser, Starting Out: The Trompowsky Attack
+
+== qgd | Queen's Gambit Declined | b | 1.d4 d5 | D30 | 2
+main: d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6
+idea: Black holds d5 with a pawn and develops behind it. The most classical answer to 1.d4.
+plan: Free the bishop on c8 with ...b6 or ...dxc4 and ...c5. Trade pieces to ease the space problem.
+them: The minority attack, or a centre with f3 and e4.
+var: Exchange Variation | d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 O-O Qc2 Nbd7 Nge2 Re8 | The Carlsbad structure. See the pawn book.
+var: Lasker Defence | d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 | Trades two pairs of pieces at once.
+var: Bf4 line | d4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 | Modern main line.
+trap: d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8 | The Elephant Trap. White thinks he wins a pawn and loses a piece.
+books: Matthew Sadler, Queen's Gambit Declined; James Rizzitano, Understanding Your Chess
+
+== queens-gambit | Queen's Gambit for White | w | 1.d4 d5 | D06 | 2
+main: d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nge2 c6 O-O Nf8 f3
+idea: White offers a wing pawn to win the centre. It is not a real gambit, because the pawn comes back.
+plan: f3 and e4, or the minority attack with b4-b5.
+them: Hold d5 or take on c4 and strike with ...c5.
+var: Against the Slav | d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O | White has the centre, Black a free bishop.
+var: Against 2...dxc4 | d4 d5 c4 dxc4 e3 Nf6 Bxc4 e6 Nf3 c5 O-O a6 dxc5 Bxc5 Qxd8+ Kxd8 | Simple and a little better for White.
+trap: d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5 Qf3 | Black cannot hold the c4 pawn. The queen hits a8.
+books: Lars Schandorff, Playing the Queen's Gambit; Boris Avrukh, Grandmaster Repertoire 1.d4
+
+== qga | Queen's Gambit Accepted | b | 1.d4 d5 | D20 | 2
+main: d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Bb3 Nc6 Nc3 b5 Qe2 Bb7 Rd1 Qc7
+idea: Black gives up the centre for quick development and attacks it with ...c5.
+plan: ...a6, ...b5, ...Bb7, and play against an isolated pawn if White allows it.
+them: e4 or d5 before Black is ready.
+var: 3.e4 | d4 d5 c4 dxc4 e4 e5 Nf3 exd4 Bxc4 Nc6 O-O Be6 Bxe6 fxe6 Qb3 Qd7 | White takes the centre, Black strikes at once.
+var: Queenless | d4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 dxc5 Qxd1 Rxd1 Bxc5 | An even endgame where the better player wins.
+books: Max Flear, Queen's Gambit Accepted; Iossif Dorfman and others, The Queen's Gambit Accepted
+
+== slav | Slav Defence | b | 1.d4 d5 | D10 | 3
+main: d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2 Bg6 e4 O-O
+idea: Hold d5 with the c-pawn so the bishop on c8 stays free.
+plan: ...dxc4 at the right time, bishop to f5, then ...e5 or ...c5.
+them: White takes the centre with e4.
+var: Exchange | d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6 Bd3 Bxd3 Qxd3 Bd6 | Symmetrical and careful.
+var: Chebanenko ...a6 | d4 d5 c4 c6 Nf3 Nf6 Nc3 a6 e3 b5 b3 Bg4 Be2 e6 | Flexible and solid.
+var: Quiet 4.e3 | d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 | White takes the bishop, Black has no weaknesses.
+trap: d4 d5 c4 c6 Nc3 Nf6 e3 Bf5 cxd5 cxd5 Qb3 | The bishop left b7. Answer with ...Qb6 or ...Bc8, never ignore it.
+books: Matthew Sadler, The Slav; Victor Bologan, The Chebanenko Slav
+
+== semi-slav | Semi-Slav Defence | b | 1.d4 d5 | D43 | 4
+main: d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Bd3 dxc4 Bxc4 b5 Bd3 Bb7 O-O a6 e4 c5
+idea: A compact triangle that turns into the sharpest play in the 1.d4 world.
+plan: ...dxc4, ...b5, ...Bb7 and the break ...c5.
+them: White plays e4 and attacks the king.
+var: Botvinnik System | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 dxc4 e4 b5 e5 h6 Bh4 g5 Nxg5 hxg5 Bxg5 Nbd7 | Theory to move thirty. Know it or avoid it.
+var: Moscow | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 Bg5 h6 Bxf6 Qxf6 e3 Nd7 Bd3 dxc4 Bxc4 g6 | Bishop pair against space.
+var: Anti-Meran 6.Qc2 | d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O dxc4 Bxc4 | A flexible fight around e4 and ...e5.
+books: David Vigorito, Play the Semi-Slav; Bryan Paulsen and others, The Semi-Slav
+
+== tarrasch-chigorin | Tarrasch, Chigorin, Albin and Marshall defences | b | 1.d4 d5 | D32 | 3
+main: d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O Bg5 cxd4 Nxd4 h6
+idea: Active alternatives. In the Tarrasch Black accepts an isolated pawn for free piece play.
+plan: ...Re8, ...Bg4 and pressure on e2.
+them: Blockade d4 and attack d5.
+var: Chigorin | d4 d5 c4 Nc6 Nc3 dxc4 Nf3 Nf6 e4 Bg4 Be3 e6 Bxc4 Bb4 | Pieces against the centre.
+var: Albin Counter-Gambit | d4 d5 c4 e5 dxe5 d4 Nf3 Nc6 g3 Nge7 Bg2 Ng6 O-O | A wedge on d4 for a pawn. White is better with calm play.
+trap: d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2 fxg1=N+ | Lasker's trap in the Albin. An underpromotion on move seven.
+books: Jacob Aagaard and Nikolaos Ntirlis, The Tarrasch Defence; Valery Bronznik, The Chigorin Defence
+
+== nimzo-indian | Nimzo-Indian Defence | b | 1.d4 Nf6 | E20 | 3
+main: d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7
+idea: Black pins the knight, fights for e4 and is ready to give the bishop for damaged pawns.
+plan: Blockade with ...c5, ...d6 and ...e5, or open play with ...d5 and ...c5.
+them: The bishop pair and a strong centre with e4.
+var: Classical 4.Qc2 | d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6 | White avoids doubled pawns and loses time.
+var: Samisch | d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 | Black attacks c4, White attacks the king.
+var: Hubner | d4 Nf6 c4 e6 Nc3 Bb4 e3 c5 Bd3 Nc6 Nf3 Bxc3+ bxc3 d6 e4 e5 d5 Ne7 | The model blockade.
+books: Michael Roiz, The Nimzo-Indian Defence; Edward Dearing, Play the Nimzo-Indian
+
+== queens-indian | Queen's Indian and Bogo-Indian | b | 1.d4 Nf6 | E12 | 3
+main: d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7
+idea: Control e4 with pieces from b7 or a6. The partner of the Nimzo when White avoids Nc3.
+plan: ...d5 or ...c5, and a knight on e4.
+them: A fianchetto and space in the centre.
+var: Petrosian 4.a3 | d4 Nf6 c4 e6 Nf3 b6 a3 Bb7 Nc3 d5 cxd5 Nxd5 Qc2 Nxc3 bxc3 Be7 e4 | White stops ...Bb4 and wants e4.
+var: Bogo-Indian | d4 Nf6 c4 e6 Nf3 Bb4+ Bd2 Qe7 g3 Nc6 Bg2 Bxd2+ Nbxd2 d6 O-O | Trade a bishop and place the pawns on dark squares.
+books: John Emms, Play the Queen's Indian; Edmar Mednis, The Bogo-Indian Defence
+
+== kings-indian | King's Indian Defence | b | 1.d4 Nf6 | E60 | 3
+main: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4
+idea: Black gives White the centre and later storms the king. The most aggressive answer to 1.d4.
+plan: ...f5-f4, ...g5, ...Rf7-g7, ...h5 and ...g4.
+them: c5, Nb5 and the c-file. White is usually faster on paper. The king is what counts.
+var: Samisch | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6 | Black strikes with ...c5 as a gambit or a Benoni.
+var: Fianchetto | d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 | Solid for White. Black plays against d4 and e4.
+var: Four Pawns | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 | A huge centre that must be hit quickly.
+books: Joe Gallagher, Play the King's Indian; Victor Bologan, Bologan's King's Indian
+
+== grunfeld | Grunfeld Defence | b | 1.d4 Nf6 | D80 | 4
+main: d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5
+idea: Let White build a pawn centre, then attack d4 with everything.
+plan: ...c5, ...Nc6, ...Bg4 and pressure on d4. The queenside majority wins endings.
+them: Use the centre for a kingside attack or a passed d-pawn.
+var: Russian System | d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 a6 Be2 b5 Qb3 | Black gains time on the queen.
+var: Bf4 line | d4 Nf6 c4 g6 Nc3 d5 Bf4 Bg7 e3 c5 dxc5 Qa5 Rc1 dxc4 Bxc4 O-O | Quick queenside play.
+var: Neo-Grunfeld | d4 Nf6 c4 g6 g3 Bg7 Bg2 d5 cxd5 Nxd5 Nf3 Nb6 Nc3 Nc6 e3 O-O O-O | White fianchettoes and presses the queenside.
+books: Boris Avrukh, The Grunfeld Defence; Peter Svidler, The Grunfeld According to Svidler
+
+== benoni-benko | Modern Benoni and Benko Gambit | b | 1.d4 Nf6 | A56 | 3
+main: d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 a6 a4 Nbd7
+idea: Black accepts a cramped but dynamic position with a queenside majority.
+plan: ...a6, ...b5, ...Re8, and a knight to e5.
+them: e4-e5 and a knight on c4.
+var: Benko Gambit | d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 Bxa6 Nc3 d6 e4 Bxf1 Kxf1 g6 g3 Bg7 Kg2 O-O | Pressure on the a- and b-files for a pawn.
+var: Benko Declined | d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 b6 d6 Nc3 | White returns the pawn to keep files closed.
+var: Czech Benoni | d4 Nf6 c4 c5 d5 e5 Nc3 d6 e4 Be7 Nf3 O-O h3 | Closed and slow.
+books: John Watson, The Gambit Guide to the Modern Benoni; Jan Pinski, The Benko Gambit
+
+== dutch | Dutch Defence | b | 1.d4 other | A80 | 3
+main: d4 f5 g3 Nf6 Bg2 e6 Nf3 d5 O-O Bd6 c4 c6 b3 Qe7 Ne5 O-O Bb2 Bd7
+idea: Black fights for e4 from move one and gets an unbalanced game.
+plan: Stonewall: hold e4, bring the bad bishop to e8 and h5, attack the king.
+them: Trade the dark-squared bishops and use the hole on e5.
+var: Leningrad | d4 f5 g3 Nf6 Bg2 g6 Nf3 Bg7 O-O O-O c4 d6 Nc3 Qe8 | A King's Indian with ...f5 already played.
+var: Classical | d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3 Qe8 | ...e5 is the freeing move.
+var: Staunton Gambit | d4 f5 e4 fxe4 Nc3 Nf6 Bg5 Nc6 d5 Ne5 Qd4 Nf7 Bxf6 exf6 Nxe4 | A quick test from White.
+trap: d4 f5 Bg5 h6 Bh4 g5 e4 Rh7 Qh5+ Rf7 Nf3 | Black wins time against the bishop and weakens his own king badly.
+books: Simon Williams, The Killer Dutch; Vladimir Malaniuk and Petr Marusenko, The Leningrad Dutch
+
+== budapest-englund | Budapest, Englund and Blackmar-Diemer Gambits | b | 1.d4 other | A51 | 2
+main: d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 e3 Ngxe5 Nxe5 Nxe5 Be2 O-O
+idea: Gambits against the queen's pawn. The Budapest is respectable. The Englund (1.d4 e5) is bad with correct play.
+plan: Win back e5 and use quick development.
+them: Return the pawn and keep a small space advantage.
+var: Englund Gambit | d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Nc3 Bb4 Rb1 Qa3 Rb3 Qa5 e4 | White should know this line and be happy.
+var: Blackmar-Diemer | d4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O | White gives a pawn for time. Black is fine if he develops.
+trap: d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3 Qc1# | The Englund trap. Play Nc3 instead of Bc3.
+trap: d4 Nf6 c4 e5 dxe5 Ng4 Nf3 Nc6 Bf4 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4 Nd3# | The Budapest smothered mate. Do not take on b4.
+books: Timothy Taylor, The Budapest Gambit; Viktor Moskalenko, The Fabulous Budapest Gambit
+
+== catalan | Catalan Opening | w | 1.d4 Nf6 | E00 | 4
+main: d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bg5
+idea: A Queen's Gambit with the bishop on g2. The pressure on the long diagonal lasts into the endgame.
+plan: Regain c4, stop ...c5 and press b7.
+them: ...dxc4 with ...a6 and ...b5, or solid ...c6 and ...b6.
+var: Closed | d4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O c6 Qc2 Nbd7 Nbd2 b6 e4 | White prepares e4.
+var: Open with ...c5 | d4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 c5 O-O Nc6 Qa4 Bd7 Qxc4 | Black frees himself early.
+books: Boris Avrukh, Grandmaster Repertoire 1.d4: The Catalan; Victor Bologan, The Powerful Catalan
+
+== english | English Opening | w | Flank | A10 | 3
+main: c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3 O-O Be3 Be6
+idea: Control d5 from the side. A Sicilian with an extra move, and a flexible road to many 1.d4 openings.
+plan: Pressure on the long diagonal, Rc1, and b4.
+them: Take space with ...e5 and ...d5, or copy with ...c5.
+var: Symmetrical | c4 c5 Nf3 Nf6 Nc3 Nc6 g3 g6 Bg2 Bg7 O-O O-O d4 cxd4 Nxd4 | The first to break the symmetry sets the tone.
+var: Botvinnik set-up | c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 Nge7 d3 O-O O-O | A clamp on d5 with pawns on c4 and e4.
+var: Mikenas Attack | c4 Nf6 Nc3 e6 e4 d5 e5 d4 exf6 dxc3 bxc3 Qxf6 d4 | Sharp and direct.
+books: Mihail Marin, The English Opening; Tony Kosten, The Dynamic English
+
+== reti-kia | Reti Opening and King's Indian Attack | w | Flank | A04 | 2
+main: Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 d3 O-O Nbd2 c5 e4 Nc6 Re1 b5 e5 Nd7 Nf1
+idea: A set-up you can play against almost anything: Nf3, g3, Bg2, O-O, d3, Nbd2, e4.
+plan: e5 closes the centre. Then h4, Nf1-h2-g4 and Bf4 against the king.
+them: Fast queenside pawns: ...b5, ...a5, ...b4.
+var: Reti proper | Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6 e3 | Pressure from both long diagonals.
+var: 2...d4 | Nf3 d5 c4 d4 g3 c5 Bg2 Nc6 d3 e5 O-O | A Benoni with colours reversed and an extra move.
+books: Neil McDonald, Starting Out: The Reti; John Emms, Starting Out: King's Indian Attack
+
+== flank-rare | Bird, Larsen, Sokolsky and Grob | w | Flank | A00 | 2
+main: b3 e5 Bb2 Nc6 e3 Nf6 Bb5 Bd6 Na3 Na5 Be2 a6 c4
+idea: Rare first moves that lead to original games. Larsen's 1.b3 is sound. 1.g4 weakens the king without a reason.
+plan: Larsen: pressure on e5 from b2.
+them: Take the centre with pawns and develop.
+var: Bird's Opening | f4 d5 Nf3 g6 e3 Bg7 Be2 Nf6 O-O O-O d3 c5 | A Dutch with an extra move.
+var: Sokolsky (Orangutan) | b4 e5 Bb2 Bxb4 Bxe5 Nf6 c4 O-O Nf3 Nc6 Bb2 d5 | White trades a wing pawn for a centre pawn.
+var: Grob | g4 d5 Bg2 Bxg4 c4 c6 cxd5 cxd5 Qb3 Nf6 Qxb7 Nbd7 | Black returns the pawn and gets a healthy lead.
+trap: f4 e5 fxe5 d6 exd6 Bxd6 g3 Qg5 Nf3 Qxg3+ hxg3 Bxg3# | From's Gambit. After ...Bxd6 play Nf3 first.
+books: Byron Jacobs and Jonathan Tait, Nimzo-Larsen Attack; Timothy Taylor, Bird's Opening
+
+== kid-white | Against the King's Indian: Classical, Samisch and Four Pawns | w | 1.d4 Nf6 | E70 | 3
+main: d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Nh5 Re1
+idea: White takes the whole centre. After ...e5 and d5 the board is split: White plays on the queenside, Black on the kingside.
+plan: b4 and c5, open the c-file and come in on c7.
+them: ...f5, ...f4, ...g5 and an attack on your king. Never fall more than one move behind.
+var: Samisch | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 Nc6 Nge2 a6 Qd2 Rb8 | f3 makes e4 solid and prepares long castling.
+var: Four Pawns | d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 | Ambitious. Black attacks the big centre at once.
+var: Fianchetto | d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 | The quiet way: the bishop on g2 guards the king.
+books: Viktor Bologan, Bologan's King's Indian; John Watson and Eric Schiller, Survive and Beat Annoying Chess Openings
+
+== benko | Benko Gambit in depth | b | 1.d4 Nf6 | A57 | 3
+main: d4 Nf6 c4 c5 d5 b5 cxb5 a6 bxa6 g6 Nc3 Bxa6 e4 Bxf1 Kxf1 d6 Nf3 Bg7 g3 O-O Kg2
+idea: A pawn for two open files. The compensation lasts into the ending, which is rare for a gambit.
+plan: Rooks to a8 and b8, the knight via d7 to b6 or e5, the bishop on the long diagonal.
+them: White has to hold b2 and wants to break with e5.
+var: Declined | d4 Nf6 c4 c5 d5 b5 Nf3 g6 cxb5 a6 b6 d6 Nc3 Nbd7 | White gives the pawn back and avoids open files.
+var: 5.f3 | d4 Nf6 c4 c5 d5 b5 cxb5 a6 f3 e6 e4 exd5 e5 Qe7 Qe2 Ng8 Nc3 Bb7 | White builds a centre at once, and things get wild.
+books: John Fedorowicz, The Complete Benko Gambit; Jan Pinski, The Benko Gambit

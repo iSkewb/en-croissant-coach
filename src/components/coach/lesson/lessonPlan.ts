@@ -8,6 +8,7 @@ export type LessonLength = 20 | 35 | 60;
 export type StepId =
     | "online"
     | "openings"
+    | "learn"
     | "warmup"
     | "review"
     | "endgame"
@@ -44,6 +45,7 @@ export type PlanInput = {
         focusPuzzles: number;
         maiaGames: number;
         openingReviews?: number;
+        lessonsDone?: number;
         marks: string[];
         insightToday: boolean;
     };
@@ -58,6 +60,8 @@ export type PlanInput = {
     totalMistakes: number;
     /** The endgame drill the coach would pick next (null = none available). */
     endgame?: { title: string } | null;
+    /** The chapter to study next from the library (null = nothing left). */
+    learn?: { title: string; minutes: number; kind: string } | null;
     /** Opening repertoire: positions due / never practised, and whether any lines exist. */
     openings?: { due: number; fresh: number; hasLines: boolean } | null;
 };
@@ -213,7 +217,11 @@ export function planLesson(input: PlanInput): LessonPlan {
               ? dayIndex % 2 === 1
               : dayIndex <= 0);
     const skipWarmup = endgameToday && settings.length === 35;
-    const skipFocus = endgameToday && settings.length === 20;
+    // A chapter from the library: every lesson at 60 min; otherwise on the days without an
+    // endgame, in place of the focus puzzles (chapters end with exercises of their own).
+    const learnToday = !!input.learn && (settings.length === 60 || !endgameToday);
+    const skipFocus =
+        (endgameToday && settings.length === 20) || (learnToday && settings.length !== 60);
 
     if (sizes.warmup > 0 && input.puzzleDbAvailable && !skipWarmup) {
         add(
@@ -240,6 +248,21 @@ export function planLesson(input: PlanInput): LessonPlan {
                 progress: Math.min(today.drillsReviewed, reviewTarget),
             },
             today.drillsReviewed >= reviewTarget,
+        );
+    }
+
+    if (learnToday && input.learn) {
+        const done = (today.lessonsDone ?? 0) >= 1 || marks.has("learn");
+        add(
+            {
+                id: "learn",
+                title: input.learn.kind === "check" ? "Check a chapter" : "Study a chapter",
+                detail: input.learn.title,
+                minutes: input.learn.kind === "check" ? 5 : input.learn.minutes,
+                target: 1,
+                progress: done ? 1 : 0,
+            },
+            done,
         );
     }
 
