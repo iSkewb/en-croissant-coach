@@ -100,10 +100,114 @@ export type TodayCounts = {
     focusPuzzles: number;
     maiaGames: number;
     openingReviews: number;
+    lessonsDone?: number;
     gamesAnalyzed: number;
     marks: string[];
     insightToday: boolean;
     latestInsightDate: string | null;
+};
+
+export type LessonProgress = {
+    lessonId: string;
+    /** 0 started, 1 learned, 2 solid, 3 strong, 4 mastered. */
+    stage: number;
+    /** Local date of the next check. */
+    due: string | null;
+    best: number;
+    last: number;
+    runs: number;
+    /** Step to continue from when the lesson was left half-way. */
+    step: number;
+    updatedAt?: string | null;
+};
+
+export type GameScore = { game: string; score: number; total: number };
+export type GameBest = {
+    game: string;
+    best: number;
+    rounds: number;
+    last: number;
+    /** Percent right over the last 30 days. */
+    accuracy: number;
+    lastDate: string | null;
+};
+
+export type GameSummary = {
+    id: string;
+    color: "white" | "black";
+    white: string;
+    black: string;
+    whiteElo: number | null;
+    blackElo: number | null;
+    result: string;
+    date: string | null;
+    timeControl: string | null;
+    opening: string | null;
+    eco: string | null;
+    url: string | null;
+    plies: number;
+    mistakes: number;
+    blunders: number;
+    /** Your accuracy, once reviewed. */
+    accuracy: number | null;
+};
+
+export type ReviewGrade =
+    | "brilliant"
+    | "great"
+    | "best"
+    | "excellent"
+    | "good"
+    | "forced"
+    | "inaccuracy"
+    | "miss"
+    | "mistake"
+    | "blunder";
+
+export type ReviewMove = {
+    ply: number;
+    color: "white" | "black";
+    uci: string;
+    san: string;
+    fenBefore: string;
+    /** After the move, White's point of view. */
+    cp: number;
+    mate: number | null;
+    /** The mover's winning chances, in percent. */
+    winBefore: number;
+    winAfter: number;
+    grade: ReviewGrade;
+    phase: string;
+    bestUci: string;
+    bestSan: string;
+    bestLine: string[];
+    bestLineUci: string[];
+    replyLine: string[];
+    replyLineUci: string[];
+    idea: string[];
+    why: string[];
+};
+
+export type GameReview = {
+    gameId: string;
+    startFen: string | null;
+    depth: number;
+    whiteAccuracy: number;
+    blackAccuracy: number;
+    moves: ReviewMove[];
+};
+
+export const REVIEW_PROGRESS_ID = "training_review";
+
+export type AskTurn = { question: string; answer: string };
+export type AskRequest = {
+    enginePath: string;
+    fen: string;
+    side: "white" | "black";
+    playedUci: string | null;
+    movesBefore: string[];
+    question: string;
+    history: AskTurn[];
 };
 
 export type RepLine = {
@@ -339,6 +443,17 @@ export const training = {
         invoke<EndgameStat[]>("training_endgame_stats", { tzOffsetMinutes }),
     lookbackMistake: (tzOffsetMinutes: number) =>
         invoke<Mistake | null>("training_lookback_mistake", { tzOffsetMinutes }),
+    games: (query = "", limit = 50, offset = 0) =>
+        invoke<GameSummary[]>("training_games", { query, limit, offset }),
+    review: (gameId: string, enginePath: string, depth: number, refresh = false) =>
+        invoke<GameReview | null>("training_review", { gameId, enginePath, depth, refresh }),
+    cancelReview: () => invoke<void>("cancel_analysis", { id: REVIEW_PROGRESS_ID }),
+    ask: (request: AskRequest) => invoke<string>("training_ask", { request }),
+    lessons: () => invoke<LessonProgress[]>("training_lessons"),
+    saveLesson: (progress: LessonProgress, finished: boolean) =>
+        invoke<void>("training_save_lesson", { progress, finished }),
+    recordScore: (score: GameScore) => invoke<void>("training_record_score", { score }),
+    gameBests: () => invoke<GameBest[]>("training_game_bests"),
     mistake: (id: number) => invoke<Mistake | null>("training_mistake", { id }),
     drillQueue: (limit = 20, newLimit = 10) =>
         invoke<DrillCard[]>("training_drill_queue", { limit, newLimit }),

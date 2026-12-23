@@ -1,0 +1,309 @@
+// Track: Middlegame planning.
+== plan-how | How to make a middlegame plan | 2 | 12
+why: A plan is a short list: a target, a break, and the pieces that need to move. You can make one in a minute.
+themes: middlegame
+tags: positional
+books: Jeremy Silman, How to Reassess Your Chess; Aron Nimzowitsch, My System; Johan Hellsten, Mastering Chess Strategy
+B r1bq1rk1/ppp1bppp/2np1n2/4p3/2B1P3/2PP1N2/PP3PPP/RNBQR1K1 w - - 0 8
+T Step one: read the pawns. They tell you where you have space and which break is possible. Step two: find a target, such as a weak pawn, a weak square or a king with few defenders. Step three: list your pieces and ask which one is worst placed for that target.
+T Try it here. White has a pawn on c3 and one on e4. The break is d4. The target is the centre and later the kingside. The worst pieces are the b1 knight and the c1 bishop.
+Q Begin with the worst piece.
+S Nbd2
+H It heads for f1 and g3.
+W Nbd2, Nf1, Ng3 brings the knight toward f5 and keeps the d4 break in reserve. h3 and a4 are useful moves as well.
+M How long should a plan be? | Two to four moves, then look again | Until the endgame | One move
+W Good plans are short. The opponent moves too, and each exchange changes the position.
+R Pawns, target, worst piece.
+R Plan in short steps and update after every exchange.
+
+== plan-imbalances | Imbalances: what is different? | 3 | 11
+why: You win by using a difference in your favour. First you have to see it.
+themes: middlegame
+tags: positional
+books: Jeremy Silman, How to Reassess Your Chess
+B r2q1rk1/pp2bppp/2n1b3/3p4/8/1NPB1N2/PP3PPP/R2Q1RK1 w - - 0 13
+A d5r b3d4b
+T List the differences: minor pieces, pawn structure, space, material, open files, development, king safety. Here Black has an isolated pawn on d5 and the bishop pair. White has a knight that can use d4.
+T Then choose the one that lasts. A lead in development disappears, so it must be used now. A better structure stays, so you can take your time.
+Q Use the lasting advantage.
+S Nbd4
+H Occupy the square in front of the isolated pawn.
+W The knight blocks the pawn and attacks the bishop on e6. If Black trades on d4, White recaptures and keeps control.
+M You lead in development by three moves. When do you act? | Now, by opening the position | After trading queens | When everything is protected
+W Time advantages are temporary.
+R Static advantages: be patient. Dynamic advantages: act now.
+
+== plan-weaksquares | Weak squares and colour complexes | 4 | 10
+why: When a side loses the bishop that guards a colour, the squares of that colour start to hurt.
+themes: middlegame, kingsideAttack
+tags: positional
+books: Aron Nimzowitsch, My System; Jeremy Silman, How to Reassess Your Chess
+B r1bq1rk1/pp3p1p/2p2np1/3p4/3P4/2NBPN2/PP3PPP/R2Q1RK1 w - - 0 12
+A f6r h6r e5
+T Black has pushed ...g6 and no longer has a dark-squared bishop. The squares f6, h6 and g7 are weak, and so is e5. White's pieces can settle there and never be chased.
+Q Use a dark square.
+S Ne5
+H Look for the central one.
+W The knight cannot be driven away easily, because ...f6 would weaken the king even more. The queen can follow through f3 to h6 or f4.
+M You play ...g6 and ...Bg7. Which piece should you hesitate to trade? | The bishop on g7 | The knight on b8 | The rook on f8
+W It guards all the squares your pawns no longer cover.
+R After ...g6 or g3, keep the fianchetto bishop.
+R One weak square is a square. Several of the same colour are a plan.
+
+== plan-twoweak | The principle of two weaknesses | 4 | 9
+why: A good defender holds one weak point. Nobody holds two on opposite wings.
+themes: endgame, middlegame
+tags: was_winning, positional
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Mikhail Shereshevsky, Endgame Strategy
+B 3r2k1/5pp1/p6p/1p1R4/8/1P3PP1/P4K1P/8 w - - 0 1
+A d5b5r g3g4 h2h4
+T Your opponent protects one weakness. You cannot break through there alone. So you open a second front on the other wing and switch between them. The defender's pieces have to travel further than yours.
+M Your opponent's pieces are tied to a weak pawn on a6. What do you do next? | Create a second target on the kingside | Attack a6 a third time | Trade the last rooks
+W Then switch between the targets. The attack usually succeeds because the defenders arrive one move late.
+R One weakness ties them down. The second one wins.
+R Do not hurry when they have no counterplay.
+
+== plan-trades | Which pieces to trade | 3 | 10
+why: Every exchange is a decision about the rest of the game.
+themes: middlegame, endgame
+tags: positional, was_winning
+books: Mark Dvoretsky, Secrets of Positional Play; Steve Giddins, The Greatest Ever Chess Endgames
+B r1bq1rk1/pp1nbppp/2p1pn2/3p2B1/2PP4/2NBPN2/PP3PPP/R2QK2R w KQ - 0 8
+T Trade when it helps your structure, removes a good enemy piece, or brings you to an ending you know is won. Do not trade just to simplify. Ask "who is happier with the pieces that stay?"
+M You have an attack. Which trades suit you? | Only those that remove a defender | All of them | Queens
+W Each attacker you lose makes the attack slower.
+M You are a pawn up in a middlegame. Which trade is best? | Queens and rooks, if the ending is safe | Pawns | Your best bishop for their worst knight
+W Trade pieces and keep pawns. But compare the ending before you enter it: some rook endings a pawn up are drawn.
+B r2q1rk1/pp2bppp/2n1bn2/3p4/3P4/2NB1N2/PP3PPP/R1BQ1RK1 w - - 0 10
+M In a symmetrical position like this, what gives an advantage? | Putting pieces on better squares first | Waiting | Trading everything
+W White moves first. Re1, Bg5 and Ne5 use that tempo. If all pieces are traded, the tempo is worth nothing.
+R Ask who likes the remaining pieces more.
+R Ahead: trade pieces. Attacking: keep them. Cramped: trade.
+
+== plan-initiative | The initiative | 4 | 9
+why: The side that makes threats decides what the game is about.
+themes: middlegame, sacrifice
+tags: positional
+books: Mihai Suba, Dynamic Chess Strategy; David Bronstein, The Sorcerer's Apprentice
+B start | w
+L e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3
+T White lets the e4 pawn hang and develops with speed. If Black takes, White castles and opens the centre. The initiative means that they answer your moves and you do not answer theirs.
+M You have the initiative. Which move do you prefer? | One that develops with a threat | One that wins a side pawn | One that protects everything
+W Threats keep the opponent busy. A quiet move gives the initiative back, unless it creates a bigger threat.
+R Develop with threats.
+R If you must defend, look for a defence that also threatens something.
+
+== plan-convert | Winning won games | 3 | 11
+why: Your games show mistakes while winning. Converting is a skill with its own rules.
+themes: crushing, endgame
+tags: was_winning
+books: Mikhail Shereshevsky, Endgame Strategy; Jose Raul Capablanca, Chess Fundamentals; Jacob Aagaard, Grandmaster Preparation: Endgame Play
+B 3r2k1/pp3ppp/2n5/8/8/2N2N2/PP3PPP/3R2K1 w - - 0 1
+T White is a piece up. The rules are simple. First, stop their counterplay. Second, trade pieces. Third, do not hurry. Material does not run away.
+Q Trade when it is offered.
+S Rxd8+ Nxd8
+H Fewer pieces make the extra one bigger.
+W With one minor piece each and an extra knight, White can bring the king and win pawns.
+M You are winning, and there are two ways: a quick combination you are not fully sure about, and a slow safe one. Which one? | The slow safe one | The combination, it ends the game | A draw offer
+W The easiest win is the one with no way back for them. Take the sharp line only if you have calculated it to the end.
+T Watch for the four classic accidents: the back rank, stalemate, a passed pawn you forgot, and playing too fast because it is "over".
+R Stop counterplay, trade pieces, do not hurry.
+R Before every move in a won position: what is their only trick?
+
+== plan-attackcentre | Centre types and what to do in each | 3 | 11
+why: Open, closed, tense or mobile. The centre tells you which kind of game you are playing.
+themes: middlegame
+tags: positional
+books: Alexander Kotov, Think Like a Grandmaster; Ludek Pachman, Modern Chess Strategy
+B r2q1rk1/pppb1ppp/2n2n2/2b5/2B5/2N2N2/PPPB1PPP/R2Q1RK1 w - - 0 1
+T Open centre: no pawns in the middle. Pieces decide, so develop fast and use the files. Wing pawn attacks are risky, because the centre is the short way to your own king.
+B start | w
+L d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 d5
+T Closed centre: the pawns are locked. Attack on the wings with pawns. There is time for long manoeuvres.
+B start | w
+L d4 d5 c4 e6 Nc3 Nf6 Nf3 c5
+T Tension: the pawns can capture and nobody has done it yet. Keep the tension while it helps you. The side that releases it usually helps the other side develop.
+M The centre is locked and you have castled on the same side as your opponent. May you push your kingside pawns? | Yes, if the centre cannot be opened quickly | Never | Only the h-pawn
+W The locked centre is your protection. Check their breaks first.
+R Open: pieces and speed. Closed: wings and manoeuvres. Tension: hold it as long as it helps.
+
+== plan-london | London System middlegame plans | 2 | 12
+why: You play it, so know what to do after the opening moves run out.
+themes: kingsideAttack, middlegame
+tags: positional
+books: Kiril Georgiev, The London System in 12 Practical Lessons; Cyrus Lakdawala, Play the London System
+B start | w
+L d4 d5 Bf4 Nf6 e3 e6 Nd2 c5 c3 Nc6 Ngf3 Bd6 Bg3 O-O Bd3 b6
+A f3e5 f2f4 d1f3
+T This is the main structure. White's break is e4, and the main piece plan is Ne5 supported by f4. The bishop on d3 points at h7 and the queen joins through f3 or h5.
+Q Play the thematic move.
+S Ne5
+H The square e5 is supported by the bishop on g3 and the d4 pawn.
+W Next come f4 and Qf3 or Qh5. If Black trades on e5, dxe5 chases the knight from f6 and the attack grows.
+T If Black attacks b2 with ...c5 and ...Qb6, answer with Qb3 and be happy with a trade of queens. Your structure is solid and the a-file opens for the rook.
+B start | w
+L d4 d5 Bf4 c5 e3 Nc6 c3 Qb6
+Q Black hits b2 and d4. Respond.
+S Qb3
+H Offer the queens.
+W After ...Qxb3 axb3 White has an open a-file. If Black plays ...c4, the queen drops to c2 and White prepares e4.
+M Black has castled and played ...Bd6 to trade your bishop. What are the usual choices? | Bg3, to recapture toward the centre with the h-pawn, or Bxd6 and Ne5 | Bh6 | Always move it to h2
+W After Bg3 Bxg3 hxg3 the h-file opens for the rook, which helps a kingside attack.
+R Ne5 with f4 is plan A. The e4 break is plan B.
+R ...Qb6 is met by Qb3.
+
+== plan-scandi | Scandinavian middlegame plans | 2 | 10
+why: Know why the pieces go where they go, and the moves become easy to remember.
+themes: middlegame
+tags: positional
+books: Christian Bauer, Play the Scandinavian; John Emms, The Scandinavian
+B start | w
+L e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6
+A f8b4 b8d7
+T Black's set-up is easy to understand. The bishop came out before ...e6. The pawns on c6 and e6 control d5. The queen on a5 can retreat to c7 or d8 through the hole on c7.
+T Plans for Black: ...Bb4 or ...Be7, ...Nbd7, castle, then ...c5 to challenge d4 when the pieces are ready. Trades suit Black, because his position has no weaknesses and slightly less space.
+M White threatens Nd5, discovering an attack on the queen from the bishop on d2. What stops it? | Pawns on c6 and e6, and the retreat ...Qc7 or ...Qd8 | A king move | ...h6
+W The jump to d5 is the main tactical idea against ...Qa5. That is why ...c6 comes early.
+M What is White's typical plan? | Space, Ne5 and a kingside pawn push with g4 and h4 against the bishop | A minority attack | Trading all pieces
+W Know the g4 plan. Give your bishop a square on g6 or h7 and play ...Nbd7 to challenge Ne5.
+R Bishop out, then ...e6. Pawns on c6 and e6 hold d5.
+R Trade a pair of knights and aim for ...c5.
+
+== plan-read | Reading a position in two minutes | 3 | 10
+why: Most bad plans come from skipping the look at the board. This is a checklist that takes two minutes and gets quicker every week.
+themes: middlegame
+tags: positional, rushed
+books: Jeremy Silman, How to Reassess Your Chess; Yasser Seirawan and Jeremy Silman, Winning Chess Strategies
+B start
+L e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 a4 Ba7 Re1 O-O h3 h6 Nbd2 Re8 Nf1 Be6
+T A quiet Italian position. The opening is over, nothing hangs, and you are to move. This is the moment at which many players say: I have no idea what to do. Go through six questions and an idea appears.
+T One: threats. Is anything attacked or can a check hurt me? Here Black offers a trade on c4. Two: kings. Both are castled and safe. Three: the centre. White can play d4 at some point, Black wants ...d5. Four: pawns. No weaknesses on either side. Five: pieces. White's worst are the bishop on c1 and the rook on a1. Six: what does the other side want?
+M What is the most important pawn break in this position for both sides? | The d-pawn: d3-d4 for White, ...d6-d5 for Black | The h-pawn | The b-pawn
+W Whoever gets the d-pawn through in good order has the freer game. Everything else can wait for it.
+T Now the plan. White wants d4. For that e4 must be protected, which the rook on e1 does. The knight goes to g3 or e3, where it helps e4 and looks at f5. The bishop trade on e6 can be allowed or avoided. A plan is not more than that: one goal, and two or three moves that bring you closer.
+Q One sensible move that fits. The light-squared bishop is attacked. Trade it or hold the tension?
+S Bxe6
+O Bb3: It holds the tension. That is possible too, but Black gets ...d5 for free.
+H Black wants ...d5. What does the trade do to his structure?
+W After ...Rxe6 the rook stands a little awkwardly, and after ...fxe6 Black gets doubled pawns and an open f-file. Bb3 is playable too, but Black answers ...d5 with a good game.
+T Write down the six questions on a card and put it next to your screen for ten games. After ten games you do not need the card any more.
+R Threats, kings, centre, pawns, pieces, his wish: in this order.
+R A plan is one goal and two or three moves towards it.
+R If you find no plan, improve your worst piece.
+
+== plan-space | Playing with more space, and with less | 3 | 10
+why: Space is an advantage that disappears when it is not used. And with less space you can hold much more than you think.
+themes: middlegame, advantage
+tags: positional
+books: Mihail Suba, Dynamic Chess Strategy; Jeremy Silman, How to Reassess Your Chess
+B start
+L d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7
+A c4c5 b2b4 f7f5
+T White has pawns on c4, d5 and e4. Behind them his pieces can change sides. Black has three ranks to live in. Space is measured by how easily your pieces reach the place where something happens.
+M You have more space. Your opponent offers to trade a pair of knights. | Avoid it if it costs nothing: his pieces are in each other's way | Take it, trades always favour the bigger side | It does not matter
+W Imagine four people in a small room and three in a big one. Each trade gives the small room more air.
+T With more space you have time. Prepare the break on the side where your pawn chain points. Here it points to the queenside: c4-c5. Black's chain points to the kingside: ...f5. So both know what to do, and the question is only who gets there first.
+B r1bq1rk1/pppnn1bp/3p4/3Pp1p1/2P1Pp2/2N2P2/PP2BBPP/R2QNRK1 w - - 0 13
+A g5g4 c4c5 e1d3
+T Seven moves later the race is on. Black has closed the kingside with ...f4 and plays ...g5, ...h5, ...g4. White plays b4, c5 and Nd3. White breaks through on the queenside first. But there he wins a pawn, and Black on the other side plays for mate. That is why the King's Indian is so popular although Black has less space.
+M Black is cramped here. What makes his position playable? | He attacks on the side where the king lives | He has more pawns | His pieces are more active
+W With less space you need something specific in return. The worst case is less space and no break.
+T If you are the cramped side: trade pieces, one pair at least. Keep the breaks in mind and prepare one. Do not make pawn moves that create new holes. And do not panic, because an attacker who overextends leaves open squares behind his pawns.
+R More space: avoid trades, prepare the break on the side your chain points to.
+R Less space: trade a pair, and always have a break ready.
+
+== plan-open-file | From an open file to the seventh rank | 3 | 9
+why: Many advantages at club level are thrown away because rooks stay at home. Here is the complete way from the first rank to the seventh.
+themes: rookEndgame, middlegame
+tags: positional, was_winning
+books: Aron Nimzowitsch, My System; Michael Stean, Simple Chess
+B r2r2k1/pp2bppp/2n1pn2/8/8/1NP2N2/PP2BPPP/R2R2K1 w - - 0 1
+A d1d8 a1d1
+T An open file is a road for rooks. Taking control has steps. First put a rook on it. If the enemy rook is there as well, double, or trade so that your second rook is the one that stays. Then look for the entry squares on the seventh and eighth rank. Then remove the pieces that guard them.
+M Both sides have a rook on the open file. When should you trade? | When your other rook takes back or arrives first, so that the file is yours | As soon as you can | Never
+W The trade itself is neutral. Ask who stands on the file after it.
+B 6k1/pp3ppp/2n1p3/8/8/1NP5/PP3PPP/3R2K1 w - - 0 1
+Q The file is yours. Where is the entry point?
+S Rd7
+H The seventh rank is full of pawns.
+W The rook on the seventh rank attacks pawns from the side. They cannot protect each other there. It also locks the king on the back rank. Many rook endings are won with just this.
+T Compare what the black pieces do now. The knight protects b7 or gets attacked. The king cannot come to the centre. One white rook keeps three black units busy.
+B 2r3k1/pp3ppp/4p3/8/3P4/4P3/PP3PPP/2R3K1 w - - 0 1
+T Sometimes the file cannot be used because all entry squares are guarded by pawns or pieces. Then the file is just a place for trades. Before you fight for a file, look at its end. If there is nothing there, use your time on the other wing.
+M You can take an open file, but all entry squares are covered. What is it worth? | Little for now, it only becomes useful when an entry square is free | A winning advantage | A pawn
+W Many players pile up rooks on a file with no entry and lose the time they need elsewhere.
+Q There is one more useful thing here. The rook on c8 is protected by nothing.
+S Rxc8#
+H Has Black's king a window?
+W The back rank again. Before you start any plan with rooks, look at both back ranks.
+R Rook to the file, control, entry square, seventh rank.
+R Before you fight for a file, check whether it leads anywhere.
+
+== plan-minority-steps | The minority attack, step by step | 4 | 9
+why: It is the best known plan in chess. You can learn it like a recipe and use it in Queen's Gambit positions and against the Caro-Kann.
+themes: queensideAttack, middlegame
+tags: positional
+books: Ludek Pachman, Modern Chess Strategy; Mauricio Flores Rios, Chess Structures: A Grandmaster Guide
+B start
+L d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 Nbd7 Qc2 O-O Nf3 Re8 O-O Nf8
+A b2b4 b4b5 a1b1
+T White has two pawns on the queenside, a and b. Black has three. White attacks with the two against the three. This sounds wrong, and it is correct: White does not want a passed pawn. He wants a weakness on c6.
+Q First step. Prepare b4.
+S Rab1
+O b4: Black just takes it with the bishop on e7.
+O e4: Another plan, and a good one with the knight on e2. With the knight on f3 the centre opens too early.
+H Protect the square to which the pawn goes.
+W The rook supports b4 and b5 and will later stand on the open b-file.
+L a5 a3 Ng6 b4 axb4 axb4
+T Second step: b4. Black trades on b4 so that his rook gets the a-file. Third step: b5, and then White takes on c6. Black has to take back with the b-pawn, and c6 is backward on a half-open file. Or he takes on b5 and has a weak pawn on d5.
+M After b5 and bxc6 bxc6, which squares does White use? | c5 for a knight, and the c-file against c6 | e4 and g5 | h7 and g6
+W The knight goes to a4 and c5. The rooks go to c1 and b7. This is the reason for the whole plan.
+T What does Black do against it? He has the same number of moves for a kingside attack: a knight to e4, ...f5, a rook to e6 and h6. He can also stop b5 with a knight on d6, which looks at b5 and c4 and is the ideal square. If you play Black, remember the route f6, e8, d6.
+M Which black piece set-up is best against the minority attack? | A knight on d6 | A bishop on d7 and queen on b8 | A knight on h5
+W From d6 the knight controls b5, c4 and e4. It is a defender and an attacker in one.
+R Two pawns against three: the aim is a weak pawn, not a passed pawn.
+R Rab1, b4, b5, bxc6, then the knight to c5 and the rooks on the c-file.
+R As Black: a knight on d6 and play against the king.
+
+== plan-opening-to-middle | From the opening to the middlegame | 2 | 9
+why: After move ten the book ends and many players stop thinking about plans. The opening already tells you what to do next.
+themes: opening, middlegame
+tags: positional
+books: Reuben Fine, The Ideas Behind the Chess Openings; Paul van der Sterren, Fundamental Chess Openings
+B start
+L e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6
+A d4e5 c5d4 b6d4
+T Here is a trick that works in every opening. Take away all the pieces in your mind and look at the pawns only. The pawns tell you where each side has space, which breaks there are, and where the pieces belong. In the French Advance White has a chain on d4 and e5. Black attacks the base on d4 with everything he has.
+M Where does White have more space? | On the kingside, because the e5 pawn takes f6 | On the queenside | Nowhere
+W So White will attack on the kingside and Black counters on the queenside and against d4.
+B start
+L d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5
+A e5g6 f2f4 d1f3 d3h7
+T Your own London: pawns on c3, d4 and e3 are a pyramid. It holds e5. So the knight goes there. If Black takes it, you take back with the d-pawn and win space on the kingside. If he does not, you support it with f4 and bring the queen to f3. You get the plan from the pawns and do not need to memorise it.
+B start | b
+L e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5
+A c6d5 e7e6 b8d7
+T Your Scandinavian from Black's side: pawns on c6 and e6 hold d5. White has more space but nothing to attack. So Black finishes his development without holes: ...e6, ...Nbd7, ...Bb4 or ...Bd6, castles. Then comes the break ...c5 to trade White's proud d-pawn. The same pawns as in the Caro-Kann, and the same plans.
+M You know nothing about an opening you have to play against. What helps the most? | Look at the pawns, find the breaks, and put pieces where they support them | Move every pawn once | Copy your opponent's moves
+W With this you will find a reasonable plan even in openings that you see for the first time.
+R Take the pieces off in your mind and look at the pawns.
+R After the last book move, name one break for you and one for him.
+
+== plan-manoeuvre | Manoeuvring when nothing happens | 4 | 9
+why: Quiet positions are where many games are decided without anyone noticing. Good players use the time and others wait.
+themes: middlegame, quietMove
+tags: positional
+books: Aron Nimzowitsch, My System; Anatoly Karpov, My Best Games
+B start
+L c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 e6 O-O Nge7 d3 O-O Bd2 d5 a3 b6 Rb1 Bb7 b4
+T Nobody attacks anything and nothing can be forced. In such positions do three things. Improve your worst piece. Take away the best square from your opponent's best piece. And do not make a pawn move that you cannot take back.
+T Karpov was the greatest master of it. He asked before each move what the other side would like to do, and then he made a move that prevented it and also improved something. Such moves look like nothing. After ten of them the opponent has nothing useful left.
+M Nothing is attacked. You have a rook on a8 that does nothing and a well-placed knight. Which one do you move? | The rook | The knight | A pawn in front of the king
+W The knight can only get worse. The rook can only get better.
+T Alternation is the second method. If your opponent has two weak points and you have more space, attack one, and when his pieces have come to help, turn to the other. Your pieces have a shorter way. At some point his arrive a move late. You need no combination for that.
+M When is patience wrong? | When the opponent is behind in development or his king is in the middle | When the position is closed | When you have more space
+W Time-limited advantages must be used now. Lasting advantages like a better structure can wait.
+T An exercise for your own games: after each game look for a phase of five moves in which nothing happened. Ask what you improved. If the answer is nothing, this phase is where you lost ground.
+R Worst piece first. Then take away his best square. Then wait.
+R Lasting advantage: take your time. Temporary advantage: act now.
+R Pawns cannot go back.

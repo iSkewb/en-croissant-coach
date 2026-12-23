@@ -1,0 +1,232 @@
+// Track: Calculation and thinking.
+== calc-candidates | Candidate moves | 2 | 10
+why: Players lose time calculating the wrong move deeply. List two or three candidates first, then calculate.
+themes: middlegame, advantage
+tags: missed_material, positional
+books: Alexander Kotov, Think Like a Grandmaster; Jacob Aagaard, Excelling at Chess Calculation; Jonathan Tisdall, Improve Your Chess Now
+B r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R b KQkq - 0 5
+T A thinking routine that works at every level. First: what changed? Second: list the forcing moves. Third: add one or two natural plans. Only then calculate, starting with the most forcing candidate.
+M Black's natural candidates are ...d6, ...O-O, ...a6 and ...d5. Why look at ...d5 first? | It is the most forcing one, so it is easiest to judge | It wins a pawn | It is always the best move
+W Forcing moves have few replies. You find out quickly whether they work, and then the quiet moves are easier to compare.
+B 2r3k1/5ppp/8/8/3q4/8/2Q2PPP/2R3K1 w - - 0 1
+Q List checks and captures, then choose.
+S Qxc8+
+H Count attackers and defenders of c8.
+W Two attackers, no defenders. The routine takes seconds and it never misses a move like this.
+T When two moves look equal, do not calculate both to the end. Compare the critical reply to each one. The move whose worst case is better is the one you play.
+R What changed, forcing moves, natural plans. Then calculate.
+R Compare worst cases, not best cases.
+
+== calc-tree | Calculating a line cleanly | 3 | 11
+why: Most calculation errors happen on the second move, when you assume the opponent's reply.
+themes: long, crushing
+tags: missed_material, lost_material
+books: Alexander Kotov, Think Like a Grandmaster; Jacob Aagaard, Grandmaster Preparation: Calculation
+B r2q1rk1/ppp2ppp/2n5/3p4/1b1P2b1/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 9
+T Bxh7+ is possible here. Before you play a sacrifice, say the whole line to yourself: Bxh7+ Kxh7, Ng5+ and then what? Black can take the knight, because the bishop on g4 and the queen both see g5. If one reply ruins the idea, stop there and look elsewhere.
+Q Black attacks the knight on f3 and the knight on c3. Find a solid improving move.
+S h3
+H Ask the bishop on g4 a question.
+W h3 forces a decision. You do not have to attack just because an attack looks possible.
+M When do you stop calculating a line? | When the position is quiet and I can judge it | After three moves exactly | When I find a good move for my opponent once
+W Stop at a quiet position: no checks, no captures, no big threats for either side. Then judge it.
+B 4rrk1/ppp2ppp/8/8/8/8/PPPR1PPP/3R2K1 w - - 0 1
+T Two rules keep a calculation honest. Always look for your opponent's best reply, not the one you hope for. And at the end of the line, look once more at the final position for loose pieces and checks.
+R Calculate to a quiet position, then judge.
+R Give your opponent the best reply every time.
+
+== calc-visual | Seeing further ahead | 3 | 8
+why: The board in your head gets blurry after three moves. You can train that.
+themes: mateIn3, long
+tags: missed_mate
+books: Jonathan Tisdall, Improve Your Chess Now; Jacob Aagaard, Excelling at Chess Calculation
+B r5k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1
+T Use stepping stones. Play the first two moves in your head, then stop and name where every piece stands. From that clear picture, calculate the next two.
+Q Do not touch the board until you see the end. White to move.
+S Rxa8#
+H Simple, but say the final position out loud.
+W Practise on easy positions so the habit is there in hard ones.
+M You see a five-move line, but the picture is blurry. What do you do? | Go back to the last clear position and start again from there | Trust the feeling and play it | Pick another move
+W A blurry picture hides a loose piece. Going back costs little.
+R Rebuild the board every two moves.
+R Practise with Look ahead, where the moves are written and not shown.
+
+== calc-time | Using your clock | 2 | 7
+why: Blunders cluster in two places: moves played in two seconds, and moves played with two seconds left.
+themes: short
+tags: time_pressure, rushed
+books: Jonathan Rowson, The Seven Deadly Chess Sins; Dan Heisman, The Improving Chess Thinker
+B r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7
+T Spend time where it matters. Opening moves you know take seconds. Slow down when the pawn structure is about to change, when pieces come into contact, or when you feel sure you are winning.
+M In a 10-minute game, which move deserves the most time? | The first one where you leave your own knowledge and pieces are in contact | Every move equally | The last ten moves
+W Equal time per move is a waste. Three or four moments decide the game.
+T With an increment, get into the habit of using it. With no increment, aim to have a third of your time left when the endgame starts.
+M You have found a winning move. What now? | Take five seconds to look for a better one and for their reply | Play it at once | Offer a draw
+W The easy moment is when attention drops. The five-second check catches most of what your games show as blunders while winning.
+R Never play a non-forced move in under three seconds outside the opening.
+R Slow down when the structure changes and when you think you are winning.
+
+== calc-evaluate | How to judge a position | 3 | 10
+why: Calculation ends with a judgement. A simple checklist makes that judgement reliable.
+themes: middlegame, equality
+tags: positional
+books: Jeremy Silman, How to Reassess Your Chess; Mark Dvoretsky and Artur Yusupov, Positional Play
+B r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 8
+T Go through five points in order: king safety, material, piece activity, pawn structure, space. The first ones on the list matter more. A pawn is worth little if your king is under attack.
+T Here both kings are safe, material is equal and development is level. The pawns in the centre can be exchanged in several ways, so the game will turn on the structure. Decide which one you want before you trade.
+M White is a pawn up, but his king is stuck in the centre with files opening. Who is better? | Often Black, king safety comes first | White, a pawn is a pawn | Nobody can say
+W The list is in order of urgency. Many opening gambits are built on this.
+T Then turn the answer into a plan. If your pieces are better placed, open the position. If theirs are, trade the active ones. If you have more space, avoid trades. If you have less, look for them.
+R King safety, material, activity, structure, space. In that order.
+R More space: keep pieces. Less space: trade them.
+
+== calc-analyse | How to learn from your own games | 2 | 8
+why: Players who improve study their own losses. There is a method that takes ten minutes.
+themes: mix
+tags: positional, was_winning
+books: Mark Dvoretsky, Secrets of Chess Training; Botvinnik, One Hundred Selected Games
+B r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3
+T First go through the game without the engine. Write one sentence at each moment where you were unsure. Then open the review and compare. The gap between what you thought and what was true is the lesson.
+T Look for the first real mistake, not the last. The blunder on move 40 often comes from a bad plan on move 18, and the plan is what will repeat in your next game.
+M What is the most useful thing to write down after a lost game? | One habit to change in the next game | The engine's best line on every move | The opponent's rating
+W One habit per game is something you can act on. Coach keeps the positions for you and brings them back.
+R Your own words first, engine second.
+R One habit per game.
+
+== calc-forcing-tree | How far to calculate | 3 | 9
+why: Nobody calculates ten moves everywhere. Strong players know where to look deep and where to stop.
+themes: middlegame, long
+tags: missed_material, rushed
+books: Alexander Kotov, Think Like a Grandmaster; Jacob Aagaard, Grandmaster Preparation: Calculation
+B none
+T A game has about forty moves. If you tried to calculate all of them you would lose on time at move fifteen. So the first skill is not calculation. It is to know when to calculate. There are four alarms: a check is possible, a capture is possible, pieces stand unprotected, or a pawn break opens lines next to a king. If none of the four rings, improve your worst piece and save your time.
+T The second skill is to know where to stop. A line ends when it is quiet, which means that neither side has a check, a capture or a direct threat. Many players stop one move too early, just after they have won something. The position at that point is full of loose pieces and the other side is to move. Look for his best check and his best capture before you count.
+B r1bqkb1r/pppp1ppp/2n5/4p3/2B1n3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 0 1
+A c4f7 c3e4
+T Black just took on e4. Two alarms ring: there are captures on e4 and f7. The line Bxf7+ gives check and wins the pawn back, so many people play it by hand. Go one step further: after ...Kxf7 and Nxe4 Black plays ...d5. He has the bishops, a big centre and tempo on the knight. The king on f7 is less exposed than it looks.
+Q Now think calmly. What is the simple move?
+S Nxe4 d5 Bd3
+H The knight on e4 can just be taken. What is Black's best answer?
+W You take, Black forks bishop and knight with ...d5, and you get your piece back in a normal game. Bd3 keeps the bishop on a good line. You had to see the fork before you took, and also that it costs nothing.
+T What did you calculate? Three plies, two alternatives. That is what most real decisions look like. Ten-move combinations are for the few positions in which every move is a check.
+M A line has just won you a knight. What is the next thing to look at? | The best check or capture of your opponent in the final position | The next game | Your pawn structure
+W The typical mistake is not a wrong move in the line, but a stop one move too early.
+B r1b1k2r/ppp2ppp/2n5/3qp3/1b1P4/2N2N2/PPPB1PPP/R2QKB1R w KQkq - 0 1
+Q Apply it. Black's queen stands in the centre. Two captures are possible on the board. What wins something?
+S Nxd5 Bxd2+ Qxd2
+O dxe5: Black moves the queen and it was only a pawn trade.
+H Is the knight on c3 really pinned?
+W It is not pinned: the bishop on d2 is in between. After Nxd5 Black has one check, so you have to look at it. You take back with the queen and are a queen up.
+R Calculate when there is a check, a capture, a loose piece or a break. Otherwise improve a piece.
+R A line ends when nobody has a check, a capture or a threat.
+
+== calc-move-order | Same moves, different order | 3 | 9
+why: Often you have the right idea and it fails because of one reply. Turn the order round and it works.
+themes: intermezzo, capturingDefender
+tags: missed_material, rushed
+books: John Nunn, Secrets of Practical Chess; Artur Yusupov, Boost Your Chess
+B 3r2k1/5ppp/8/8/8/8/3q1PPP/3RR1K1 w - - 0 1
+A d1d2 e1e8
+T Two forcing moves are possible: the check on e8 and the capture on d2. The back rank is weak for Black, because his king has no window. Both moves look winning. Only one of them is.
+Q Choose the right order.
+S Rxd2 Rxd2 Re8#
+O Re8+: ...Rxe8 and only then Rxd2. Now you have a rook and he has a rook, and the win is gone.
+H What does the d8 rook do for Black, and which move pulls it away for good?
+W If you check first, the rook takes on e8 and stays at home. If you take the queen first, the rook must leave the back rank to take back, and then the check is mate. If he does not take back, you are a queen up.
+T It was the same two moves in both lines. Whenever an idea nearly works, play it backwards in your head before you give it up.
+B r1bq1rk1/ppp2ppp/2n5/3n4/1b1P4/2NB1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+A d3h7 d5c3
+T Now an example for a check that should wait. White has Bxh7+ and Black has pieces on d5 and b4. After Bxh7+ Kxh7 Ng5+ Kg8 Qh5 there is a well-known attack. But here Black answers ...Bf5 and covers h7, because his bishop on c8 has an open road. When a sacrifice does not work today, ask which quiet move would make it work tomorrow.
+M What is the use of an intermediate move? | It changes something on the board while the opponent still has to answer it | It confuses the opponent | It gains time on the clock
+W Zwischenzug is the German name. The capture you were about to make is still there after it, and the position is better for you.
+B 4k3/8/8/3q4/8/2N5/3R4/3QK3 b - - 0 1
+M Black's queen is attacked by the knight. Before she just runs away, what must Black look at? | Checks she can give while leaving | The colour of the square | Pawn moves
+W Always look at the checks of an attacked piece first. A desperate piece may also take something on its way.
+R Try your ideas in every order before you reject them.
+R Checks first, because they change the position without costing time.
+R An attacked piece may give a check or take something before it goes.
+
+== calc-stepping-stones | Stepping stones: seeing the board later | 3 | 8
+why: Lines go wrong because you see pieces where they no longer are. This is a habit you can train without a board.
+themes: long, middlegame
+tags: moved_piece_en_prise, missed_material
+books: Jonathan Tisdall, Improve Your Chess Now; Jacob Aagaard, Excelling at Chess Calculation
+B r1bq1rk1/pp3ppp/2n1pn2/2pp4/1bPP4/2NBPN2/PP3PPP/R1BQ1RK1 w - - 0 1
+T Tisdall calls it a stepping stone. You play two or three moves in your head, then you stop and build the position again: king, king, queen, queen, rooks, minor pieces, pawns that moved. You say it aloud if you are alone. Then you go on from the stone, not from the real board. If the line fails you go back to the stone and not to the beginning.
+T Try it here. White plays cxd5 exd5 dxc5 Bxc5. Do not touch anything. Where are the pieces now? Black has an isolated pawn on d5, his bishop is on c5, his c8 bishop has an open diagonal. White has no c- and d-pawn any more. Now answer the question.
+M In that position (cxd5 exd5, dxc5 Bxc5), which square in front of the d-pawn does White want for a knight? | d4 | e5 | c4
+W The square in front of an isolated pawn. The black bishop on c5 looks at it, so it takes some work.
+L cxd5 exd5 dxc5 Bxc5
+T Compare the board with the picture you had. What did you miss? Most people keep a ghost: a piece on a square it has left. The typical ghosts are the captured pawn that still protects something, and the piece that moved but still guards its old square.
+B r2q1rk1/ppp2ppp/2n1bn2/2bpp3/4P3/2PP1N2/PP1NBPPP/R1BQ1RK1 w - - 0 1
+M White plays exd5 Nxd5 Nxe5. Then Black plays Nxe5. Which of White's pieces can take back on e5? | None of them, because the f3 knight was the one that took | The knight on f3 | The bishop on c1
+W That is the ghost. The knight on f3 jumped to e5 and has been taken there. It cannot recapture.
+T A training plan for four days a week: take one position from a chapter or from your games. Read a line of four plies. Close your eyes and name the squares of all pieces that moved. Then one more pair of moves. Look ahead in Practice does the same thing with a score. Five minutes a day will change your calculation in two months more than an hour of blitz.
+R After two or three moves stop and rebuild the board from kings to pawns.
+R Look for ghosts: a piece that has left no longer protects.
+
+== calc-elimination | Finding moves by elimination | 4 | 9
+why: In defence there is often only one move. You do not have to find it, you only have to exclude the others.
+themes: defensiveMove, equality
+tags: ignored_threat, allowed_mate
+books: Jacob Aagaard, Grandmaster Preparation: Calculation; Artur Yusupov, Chess Evolution
+B none
+T There are positions in which you know what you want, and others in which you only know what you must not allow. In the second kind, do not search for the best move. Write down all legal answers to the threat and cross out the ones that lose. If one is left you play it, even if you cannot see to the end of it. Sherlock Holmes worked like that.
+B r1b2rk1/ppp2ppp/3b4/3P4/8/2N3q1/PPPQ2P1/R1B1KB1R w KQ - 0 1
+M White is in check from g3. What are the candidates? | Kd1, or a block on f2 by the queen | Only Kd1 | Taking the queen
+W Never more than a handful. First list them all, then judge them. If you judge the first one right away, you will forget the second.
+Q Which of them leaves White in good shape?
+S Qf2
+O Kd1: Black gets ...Bg4+ with a strong attack.
+H Offer to trade the attacker.
+W White is ahead in material here. The block with the queen offers a trade, and when queens go the attack is over.
+B 5rk1/5ppp/8/8/8/6P1/q4P1P/3Q1RK1 b - - 0 1
+T The other half of the method: eliminate by threat. If you have two or three sensible moves of about equal value, ask for each one what the opponent's most unpleasant answer is. Often one of the moves has no unpleasant answer. Play that one, and do it quickly.
+M You have three good moves and cannot choose. What is a sensible method? | Take the one that leaves the opponent the fewest good replies | Think until your time is over | Play the most surprising one
+W Such decisions rarely lose games. The time you spend on them does.
+R In check or under threat: list all answers first, then cross out.
+R If only one move does not lose at once, play it without further thinking.
+
+== calc-quiet | Quiet moves at the end of a line | 4 | 9
+why: The combinations that people miss do not contain a hard check. They contain one quiet move that makes a threat nobody can stop.
+themes: quietMove, zugzwang
+tags: missed_mate, missed_material
+books: Mark Dvoretsky, Attack and Defence; John Nunn, Understanding Chess Move by Move
+B none
+T You look at checks, captures and threats in this order, because that is what works most often. The price is that you overlook moves with no visible violence. After you have finished a forcing line and it is not quite enough, ask one more question: if I could make one free move in the final position, what would win? Then check if you really can make it.
+B 7k/5K2/8/6PP/8/8/8/8 w - - 0 1
+M One of these quiet moves throws the win away. Which one? | g6, because Black has no legal move left and it is stalemate | h6 | Kf8
+W Your king takes g8 and g7, and the pawn on g6 would take h7. With few pieces on the board, look at the enemy king's free squares before every quiet move.
+B r4rk1/ppp2ppp/8/8/8/1P6/PBPQ1PPP/R5K1 w - - 0 1
+Q White has queen and bishop on the dark squares. One quiet move threatens mate and more.
+S Qc3
+O Qg5: That threatens mate as well. Black answers ...f6 or ...g6 and everything is protected.
+O Bxg7: Kxg7 and nothing happens, the queen alone is not enough.
+H Line them up.
+W Queen and bishop stand on the same diagonal. The threat is Qxg7 mate, and c7 hangs too. Black can only stop one.
+R When a forcing line is almost enough, look for a quiet move at its end.
+R Ask: if I had a free move here, what would win?
+R In positions with few pieces, check for stalemate before a quiet move.
+
+== calc-compare | Comparing two good moves | 4 | 8
+why: The choice between two decent moves costs more time than anything else in your games. A method makes it quick.
+themes: middlegame, advantage
+tags: rushed, time_pressure
+books: Jonathan Rowson, The Seven Deadly Chess Sins; John Nunn, Secrets of Practical Chess
+B r2q1rk1/pp2bppp/2n1bn2/3p4/3N4/2N1B1P1/PP2PPBP/R2Q1RK1 w - - 0 1
+A d4e6 d4c6
+T White can take on e6 or on c6. Both change the pawn structure. With such a choice do not calculate twenty moves. Imagine both positions after the trade and say one sentence about each. Nxc6 bxc6 removes the isolated pawn as a weakness and gives Black a c-file pawn to attack. Nxe6 fxe6 gives you the bishop pair and Black a stronger centre.
+M What is the disadvantage of Nxc6 for White, in general terms? | The isolated d5 pawn gets a neighbour on c6 that protects it | The knight on d4 was his worst piece | It loses a pawn
+W Do not repair your opponent's weaknesses. That sentence decides many comparisons. In return White gets c5 as an outpost. Both are playable.
+T Three questions help. First: which of the two moves can I still play next move? Play the one that disappears. Second: which one leaves my opponent an unpleasant answer? Do not play that one. Third: which position would I like to play against myself? If there is still no answer, play the move that brings a piece into the game.
+B r1bqkb1r/pp3ppp/2n1pn2/2pp4/3P1B2/2P1PN2/PP3PPP/RN1QKB1R w KQkq - 0 1
+M White can develop with Bd3 or with Nbd2. Which question decides? | Which one keeps more options: the knight nearly always goes to d2, the bishop has a choice | Which move is more aggressive | Which move is further from Black's pieces
+W Play first what you will play anyway. That way you get to see what your opponent does before you decide the rest.
+B 2r3k1/5ppp/8/8/8/8/1Q3PPP/2R3K1 w - - 0 1
+Q Last test. There are many good moves. Choose the simplest one that wins.
+S Rxc8#
+H Do not compare when there is a mate on the board.
+W The comparison is only for quiet positions. Checks and captures come first, always.
+R Play first the move that will not be there next time.
+R Do not repair your opponent's weaknesses.
+R With two equal moves, decide in one minute.

@@ -1,0 +1,201 @@
+// Track: Piece play. How to make each piece strong.
+== piece-knight | Knights: outposts and routes | 2 | 11
+why: A knight in the middle that cannot be chased is worth a rook in some positions. A knight on the edge is worth a pawn.
+themes: knightEndgame, middlegame
+tags: positional
+books: Jeremy Silman, How to Reassess Your Chess; Aron Nimzowitsch, My System
+B r2q1rk1/pp3ppp/2np4/2p1p3/4P3/2NP4/PPP2PPP/R2Q1RK1 w - - 0 1
+A c3d5 d5r
+T An outpost is a square in enemy territory that their pawns can no longer attack. Black's c-pawn has gone to c5 and the e-pawn to e5. Nothing can chase a piece from d5.
+Q Use it.
+S Nd5
+H Look for the square no black pawn can attack.
+W From d5 the knight covers c7, e7, f6 and b6. Black will try to trade it, so think about which pieces can.
+T Knights are slow, so plan routes. Ask "where would this knight be perfect?" and then work backwards. Two quiet moves that lead to a great square are worth more than one active-looking move that leads nowhere.
+B r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQ1RK1 w - - 0 8
+A d2f1 f1g3 g3f5r
+M In closed Italian and Spanish positions the b1 knight often goes d2-f1-g3. Which square is it aiming for? | f5 | h1 | b5
+W From f5 a knight attacks g7 and d6. Rook to e1 comes first, to free f1.
+B 6k1/pp3ppp/8/3n4/8/8/PP3PPP/3B2K1 w - - 0 1
+M When is a knight better than a bishop? | In closed positions, or when it has a square that cannot be challenged | Always in endgames | When pawns stand on both wings and the board is open
+W Pawns on both wings favour the bishop, because it sees both sides at once.
+R Find the perfect square first, then the route.
+R Outposts belong to pieces that cannot be chased by pawns.
+
+== piece-badbishop | Good and bad bishops | 3 | 10
+why: Your pawns decide how good your bishop is. Put them on the other colour.
+themes: bishopEndgame, middlegame
+tags: positional
+books: Jose Raul Capablanca, Chess Fundamentals; Jeremy Silman, How to Reassess Your Chess
+B r1bq1rk1/pp1nbppp/2n1p3/2ppP3/3P4/2PB1N2/PP1N1PPP/R1BQ1RK1 w - - 0 9
+A c8e6r c8d7r
+T A bishop is bad when its own centre pawns stand on its colour. Black's bishop on c8 looks at e6 and d5, both occupied by its own pawns. White's bishop on d3 looks at an open diagonal toward the king.
+T Three cures for a bad bishop: get it outside the pawn chain, trade it, or change the structure with a pawn break. In the French, Black plays ...b6 and ...Ba6, or prepares ...f6 and ...e5.
+M You play the London System. Why does the bishop go to f4 before e3? | So it is not locked in behind its own pawns | To attack c7 | Because of castling
+W The same reasoning explains the Slav and the Caro-Kann, where Black brings the c8 bishop out before playing ...e6.
+B 4k3/pp1b1ppp/4p3/3pP3/3P4/3B4/PP3PPP/4K3 w - - 0 1
+M Which side would like to trade bishops here? | Black, his bishop is the bad one | White | Neither
+W Trade your bad pieces for their good ones. White should keep bishops on and use his king.
+R Put your pawns on the opposite colour of your bishop.
+R Trade the bad bishop, keep the good one.
+
+== piece-bishoppair | The bishop pair | 4 | 9
+why: Two bishops cover every square. The advantage grows as the board opens.
+themes: bishopEndgame
+tags: positional
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; John Watson, Secrets of Modern Chess Strategy
+B r1bqk2r/pppp1ppp/2n2n2/4p3/1bP5/2N3P1/PP1PPPBP/R1BQK1NR w KQkq - 4 5
+T When a knight takes on c3 or f3 you often get two bishops and a slightly worse structure. The bishops need open lines, so play for exchanges of pawns, not of pieces.
+T Steinitz's method against a knight: take its squares away with pawns, one by one, until it has nothing to stand on.
+M You have the bishop pair. What do you do with the position? | Open it, without rushing | Close it | Trade one bishop quickly
+W Open lines help bishops. But the side with knights is usually ahead in development, so secure your king first.
+M You have two knights against two bishops. What do you do? | Keep the position closed and look for outposts | Open files | Trade pawns
+W Find a square that cannot be attacked by a pawn and sit a knight on it. That blunts the bishops.
+R Two bishops: open the game and take squares from the knights.
+R Against them: closed centre, outposts, trade one of them.
+
+== piece-rook | Rooks: open files and the seventh rank | 2 | 10
+why: Rooks start the game asleep. The player who wakes them up first usually gets the initiative.
+themes: rookEndgame, middlegame
+tags: positional, missed_material
+books: Aron Nimzowitsch, My System; Artur Yusupov, Build Up Your Chess 1
+B r4rk1/ppp2ppp/8/8/8/8/PPP2PPP/R4RK1 w - - 0 1
+Q One file is completely open twice over. Take one.
+S Rfe1
+H Rooks belong on files without pawns.
+W Both the d-file and the e-file are open. Take one with tempo if you can, and prepare to double.
+T An open file is only useful if you can enter through it. The entry squares are on the seventh and eighth ranks. A rook on the seventh attacks pawns from the side and ties the king to the back rank.
+B 6k1/pp3pp1/7p/8/8/8/PP3PPP/2R3K1 w - - 0 1
+Q Use the open file.
+S Rc7
+H Black's king has an escape square on h7, so there is no back-rank mate. What is the next best entry square?
+W The rook attacks b7 and holds the king on the back rank. Black cannot protect everything.
+B 3r2k1/pp3ppp/8/8/8/8/PP3PPP/3R1RK1 w - - 0 1
+M Black's rook controls the d-file. What is the usual way to contest it? | Oppose it with a protected rook, or double behind yours | Ignore it | Move pawns on the other side
+W If trades leave you with the file, trade. If they leave the opponent with it, wait.
+R Open file, entry square, seventh rank.
+R Double rooks when one is not enough.
+
+== piece-queen | The queen: when and where | 3 | 8
+why: The queen is strongest from a distance and with a helper. Alone and early it is a target.
+themes: queenEndgame, queensideAttack
+tags: hung_piece, positional
+books: Jeremy Silman, The Amateur's Mind; Vladimir Vukovic, The Art of Attack in Chess
+B start | w
+L e4 d5 exd5 Qxd5 Nc3 Qa5
+A a5e1b
+T In the Scandinavian the queen comes out on move two and loses one move to Nc3. On a5 it is hard to attack again, and it pins the c3 knight later on. An early queen is fine only if it has a safe square.
+M The b2 pawn is unprotected and your queen can take it. What do you check? | Whether my queen can get out again and how far behind in development I fall | Nothing, a pawn is a pawn | Whether it is my turn to castle
+W The poisoned pawn on b2 has trapped many queens. Count the moves: one to take, one or two to return, while they develop.
+B 6k1/5ppp/8/8/8/8/1Q3PPP/6K1 w - - 0 1
+T In attack the queen needs a partner. Queen and knight cover each other's gaps, queen and bishop make a battery, queen and rook control lines. If your queen is alone near their king, bring somebody.
+R Bring the queen out when it cannot be chased with gain of time.
+R One helper turns a queen check into a queen attack.
+
+== piece-king | The king as a fighting piece | 2 | 8
+why: In the endgame the king is worth about four points. Leaving it at home is playing a piece down.
+themes: pawnEndgame, endgame
+tags: positional, was_winning
+books: Jose Raul Capablanca, Chess Fundamentals; Jeremy Silman, Silman's Complete Endgame Course
+B 6k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1
+T When queens are off and few pieces are left, the danger of mate is small. The king should walk to the centre at once.
+Q Take the first step.
+S Kf1
+H Toward the middle.
+W Kf1, Ke2, Kd3. A centralised king reaches both wings.
+M When is it too early to bring the king out? | While queens and several pieces can still attack it | After move thirty | Whenever pawns are on the board
+W Look at their checks. If a queen and a rook can chase you, wait.
+R Queens off? King to the centre.
+
+== piece-exchange | The exchange sacrifice | 5 | 10
+why: Giving a rook for a minor piece is a strategic weapon. Petrosian made a career of it.
+themes: sacrifice, middlegame
+tags: positional
+books: Tigran Petrosian, Python Strategy; Mihai Suba, Dynamic Chess Strategy; John Watson, Secrets of Modern Chess Strategy
+B start | w
+L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5
+A c8c3r
+T In the Sicilian Dragon Black often gives the rook on c8 for the knight on c3. The white king's pawns are ruined, the e4 pawn loses its guard, and the bishop on g7 becomes a monster.
+T A rook is worth more than a minor piece only when it has open files. If the files are closed and your minor piece has a perfect square, the numbers turn around.
+M Which of these is the best reason to give the exchange? | A permanent square for my piece, plus damage around their king | To simplify the position | To gain time on the clock
+W Lasting positional gains are worth more than a short attack. Usually you want a pawn as well.
+R Give the exchange for squares, structure or king safety that lasts.
+R Before you do, make sure their rooks have no open files.
+
+== piece-worst | Improve your worst piece | 3 | 8
+why: When nothing is happening, this rule gives you a good move almost every time.
+themes: quietMove, middlegame
+tags: positional
+books: Jacob Aagaard, Grandmaster Preparation: Positional Play; Mark Dvoretsky, Secrets of Positional Play
+B r2q1rk1/1b2bppp/p1np1n2/1p2p3/4P3/1BP2N1P/PP1N1PP1/R1BQR1K1 w - - 0 13
+A d2f1 f1g3
+T Ask three questions in a quiet position. Where are the weaknesses? What does my opponent want? Which of my pieces is worst? Then improve that piece.
+Q Which piece is doing the least, and where does it start its journey?
+S Nf1
+H It is blocking the bishop on c1.
+W The knight heads for g3 or e3, looking at f5 and d5, and it opens the diagonal for the bishop. One move improves two pieces.
+M Your worst piece is a rook on a1 behind your own pawns. What are normal ways to improve it? | Open a file with a pawn break, or lift it along a rank | Leave it, it protects a2 | Trade it for a bishop
+W A pawn break or a lift. Rooks do not improve by waiting.
+R No tactics? Improve your worst piece.
+
+== piece-coordination | Pieces that work together | 3 | 9
+why: Three pieces with the same target are worth more than five that each do something else.
+themes: middlegame, crushing
+tags: positional
+books: Michael Stean, Simple Chess; Ludek Pachman, Modern Chess Strategy
+B 6k1/5ppp/8/8/8/2B5/1Q3PPP/6K1 w - - 0 1
+A b2g7 c3g7
+T Some pairs are famous. Queen and bishop on one diagonal attack a point twice. Queen and knight work well together, because the knight does what the queen cannot do. Rook and bishop are strong on an open board. Two rooks want the same file or the seventh rank. Two bishops next to each other cover every square in front of them.
+Q Queen and bishop on the same line. What do they do?
+S Qb8#
+H The back rank is even faster than g7.
+W You were looking at g7 and the back rank was open. A battery that looks at one point also ties up the pieces that should be guarding others.
+T Pairs that do not work well: two knights that protect each other. They are safe but they stop each other from moving, and if one is chased the other hangs. A bishop behind its own pawns. Two rooks with a knight in front of them.
+M Which piece is the queen's best partner in an attack without other pieces? | A knight, because it covers the squares she cannot | A second queen's-line piece like a rook on the same file always | A pawn on a2
+W Queen and bishop overlap: both move on diagonals. Queen and knight complete each other. In open positions the bishop can still be better, but against a castled king the knight is hard to bear.
+B r1b2rk1/ppp2ppp/8/8/3q4/3B4/PPP2PPP/R2Q1RK1 w - - 0 1
+Q Bishop and queen again, this time with a discovered attack.
+S Bxh7+ Kxh7 Qxd4
+H The bishop is in front of the queen. How can it leave with check?
+W The bishop opens the d-file with check. Whatever Black does, his queen falls. Look for this whenever queen faces queen with one of your pieces in between.
+T Before you attack, count how many pieces look at the target. Two is too few, three is usually enough, and four wins almost always. Then count the defenders in the same way. If the numbers are equal, bring one more before you start.
+R Make a list of what each of your pieces looks at. If three look at the same place, attack there.
+R Two knights protecting each other are safe and lame.
+
+== piece-knight-vs-bishop-mg | Knight or bishop: the middlegame choice | 3 | 9
+why: You decide this trade in nearly every game, often on move six. Decide it with the pawns in mind.
+themes: middlegame, equality
+tags: positional
+books: Jeremy Silman, How to Reassess Your Chess; Steve Mayer, Bishop versus Knight: The Verdict
+B start
+L e4 e5 Nf3 Nc6 Bb5 a6
+T The oldest version of the question. White can take on c6 or keep the bishop. If he takes, he gets a better pawn structure and loses the bishop pair. If he keeps it, the bishop walks to a4 and c2. Both are good. It only has to be a decision.
+M You give a bishop for a knight. What do you want in return? | A damaged structure, a strong square, or time | Nothing, they are worth the same | A check
+W Both are worth about three pawns. But two bishops against bishop and knight are worth a bit more, around half a pawn in open positions. Ask for something in return.
+B r1bqk2r/pp2nppp/3p1n2/2pPp3/2P1P3/2PB1N2/P4PPP/R1BQK2R w KQkq - 1 10
+A d3e4r c8g4
+T Look at this blocked centre. White has two bishops, and the one on d3 stands behind a wall of its own pawns. Black's knights can hop to g6 and f4. In a position like that the bishop pair is only a promise. The side with bishops must open lines, and the side with knights must not help him.
+M You have the knights. Your opponent offers a trade of pawns that opens the centre. | Decline, if it costs nothing | Accept, more room for the knights | It makes no difference
+W Each pawn that leaves gives the bishops a new line.
+T A knight needs a base. The best is a square in the opponent's half that no pawn can attack, protected by one of your own pawns. Such a knight on the fifth rank is as good as a bishop, on the sixth it can be as good as a rook. A knight without a base is a tourist: it gets chased from place to place, and each time you lose a move.
+M A knight on e5 can be attacked with ...f6 at any time without harm to Black. Is it an outpost? | No, only a visitor | Yes, it stands in his half | Yes, if it is protected
+W Protection alone is not enough. An outpost cannot be attacked by a pawn, or only at a high price.
+R Two bishops: open the position. Knights: close it and find an outpost.
+R Give up a bishop only for something: structure, square or time.
+
+== piece-rook-lift-files | Making rooks work in the middlegame | 2 | 8
+why: In many club games the rooks never move before the ending. They are ten points of your army.
+themes: middlegame, rookEndgame
+tags: positional
+books: Michael Stean, Simple Chess; Yasser Seirawan and Jeremy Silman, Winning Chess Strategies
+B r1bq1rk1/ppp1bppp/2np1n2/4p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 1
+T Where do rooks go when no file is open yet? Behind the pawn that will move. If you plan d4, a rook belongs on d1 or e1. If you plan f4, it stays on f1. A rook behind its own pawn that will soon be traded is better than a rook on a file that is closed for ever.
+M You plan the break c4 and c5. Where does the a1 rook go? | c1 | h1 | a2
+W The file will be opened by the break. Then the rook is already there.
+T Which rook goes where? Beginners move the nearer one and regret it. Ask which rook has a job already. The f1 rook often protects f2 and helps the f-pawn. Then the a1 rook comes to the centre. If the a-pawn will move, it is the other way round. If you do not know, bring the queen's bishop out first, so that both have the choice.
+B 3r1rk1/pp3ppp/2n1pn2/8/8/2P1BN2/PP3PPP/3RR1K1 w - - 0 1
+M Four rooks and one open file. What is the first question? | Whose rook stays on the file after the trades | Which rook is prettier | How to open another file
+W Here Rxd8 Rxd8 gives Black the file for one move. If you can answer with a second rook to d1 you fight for it again.
+T The third way is the lift: a rook goes to the third rank and then across. It needs a free third rank and a king to attack. A rook on h3 or g3 with the queen on h5 is a common way to win. It works when no enemy minor piece can chase it.
+R Rooks go behind the pawns that will be traded.
+R Before you move a rook, ask which one has no job.

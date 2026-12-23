@@ -8,7 +8,8 @@ use rusqlite::{params, Connection, OptionalExtension};
 use shakmaty::Color;
 
 use super::{
-    features::Detected, ingest::ParsedGame, CountRow, DrillCard, Insight, Mistake,
+    features::Detected, ingest::ParsedGame,
+    review::{GameReview, GameSummary, REVIEW_VERSION}, CountRow, DrillCard, Insight, Mistake,
     MistakeFilter, MonthlyRate, TResult, TrainingStats, Weakness,
 };
 
@@ -190,6 +191,42 @@ CREATE TABLE IF NOT EXISTS study_chapters (
     lichess_chapter_id TEXT,
     created_at         TEXT DEFAULT (datetime('now')),
     UNIQUE (study_id, source)
+);
+
+CREATE TABLE IF NOT EXISTS game_reviews (
+    game_id    TEXT PRIMARY KEY REFERENCES games(id) ON DELETE CASCADE,
+    version    INTEGER NOT NULL,
+    depth      INTEGER NOT NULL,
+    white_acc  REAL NOT NULL,
+    black_acc  REAL NOT NULL,
+    json       TEXT NOT NULL,
+    created_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS lesson_progress (
+    lesson_id  TEXT PRIMARY KEY,
+    stage      INTEGER NOT NULL,
+    due        TEXT,
+    best       INTEGER NOT NULL,
+    last       INTEGER NOT NULL,
+    runs       INTEGER NOT NULL,
+    step       INTEGER NOT NULL,
+    updated_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE TABLE IF NOT EXISTS lesson_log (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT DEFAULT (datetime('now')),
+    lesson_id  TEXT NOT NULL,
+    score      INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS game_scores (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT DEFAULT (datetime('now')),
+    game       TEXT NOT NULL,
+    score      INTEGER NOT NULL,
+    total      INTEGER NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS insights (
@@ -1181,6 +1218,7 @@ impl Store {
             maia_games: self.count_on("maia_games WHERE 1=1", &tz, &date)?,
             opening_reviews: self.count_on("rep_review_log WHERE 1=1", &tz, &date)?,
             games_analyzed,
+            lessons_done: self.count_on("lesson_log WHERE 1=1", &tz, &date)?,
             insight_today: latest_insight_date.as_deref() == Some(date.as_str()),
             latest_insight_date,
             marks,
@@ -1369,6 +1407,159 @@ impl Store {
     pub fn retired_mistake_ids(&self) -> TResult<Vec<i64>> {
         let mut stmt = self.conn.prepare("SELECT mistake_id FROM cards WHERE retired_at IS NOT NULL")?;
         let rows = stmt.query_map([], |r| r.get(0))?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    // ---------- games and reviews ----------
+
+    /// Analysed games, newest first. `query` matches a player name or the opening.
+    pub fn game_list(&self, query: &str, limit: u32, offset: u32) -> TResult<Vec<GameSummary>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT g.id, g.player_color, g.white, g.black, g.white_elo, g.black_elo, g.result, g.date,
+                    g.time_control, g.opening, g.eco, g.url, g.plies,
+                    (SELECT count(*) FROM mistakes m WHERE m.game_id = g.id AND m.severity = 'mistake'),
+                    (SELECT count(*) FROM mistakes m WHERE m.game_id = g.id AND m.severity = 'blunder'),
+                    CASE WHEN g.player_color = 'white' THEN r.white_acc ELSE r.black_acc END
+             FROM games g LEFT JOIN game_reviews r ON r.game_id = g.id AND r.version = ?4
+             WHERE g.moves_uci IS NOT NULL
+               AND (?1 = '' OR instr(lower(coalesce(g.white,'') || ' ' || coalesce(g.black,'') || ' '
+                    || coalesce(g.opening,'')), lower(?1)) > 0)
+             ORDER BY g.date DESC, g.analyzed_at DESC, g.rowid DESC LIMIT ?2 OFFSET ?3",
+        )?;
+        let rows = stmt.query_map(params![query.trim(), limit, offset, REVIEW_VERSION], |r| {
+            Ok(GameSummary {
+                id: r.get(0)?,
+                color: r.get(1)?,
+                white: r.get::<_, Option<String>>(2)?.unwrap_or_default(),
+                black: r.get::<_, Option<String>>(3)?.unwrap_or_default(),
+                white_elo: r.get(4)?,
+                black_elo: r.get(5)?,
+                result: r.get::<_, Option<String>>(6)?.unwrap_or_default(),
+                date: r.get(7)?,
+                time_control: r.get(8)?,
+                opening: r.get(9)?,
+                eco: r.get(10)?,
+                url: r.get(11)?,
+                plies: r.get::<_, Option<u32>>(12)?.unwrap_or(0),
+                mistakes: r.get(13)?,
+                blunders: r.get(14)?,
+                accuracy: r.get::<_, Option<f64>>(15)?.map(|v| v as f32),
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// (your colour, start FEN, UCI moves) of one analysed game.
+    pub fn game_moves(&self, id: &str) -> TResult<Option<(String, Option<String>, Vec<String>)>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT player_color, start_fen, moves_uci FROM games WHERE id = ?1 AND moves_uci IS NOT NULL",
+                [id],
+                |r| {
+                    let moves: String = r.get(2)?;
+                    Ok((r.get(0)?, r.get(1)?, moves.split_whitespace().map(|s| s.to_string()).collect()))
+                },
+            )
+            .optional()?)
+    }
+
+    pub fn get_review(&self, game_id: &str) -> TResult<Option<GameReview>> {
+        let json: Option<String> = self
+            .conn
+            .query_row(
+                "SELECT json FROM game_reviews WHERE game_id = ?1 AND version = ?2",
+                params![game_id, REVIEW_VERSION],
+                |r| r.get(0),
+            )
+            .optional()?;
+        // A review that can't be read any more is simply made again.
+        Ok(json.and_then(|j| serde_json::from_str(&j).ok()))
+    }
+
+    pub fn save_review(&self, r: &GameReview) -> TResult<()> {
+        self.conn.execute(
+            "INSERT OR REPLACE INTO game_reviews (game_id, version, depth, white_acc, black_acc, json)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![
+                r.game_id,
+                REVIEW_VERSION,
+                r.depth,
+                r.white_accuracy as f64,
+                r.black_accuracy as f64,
+                serde_json::to_string(r)?
+            ],
+        )?;
+        Ok(())
+    }
+
+    // ---------- lesson library ----------
+
+    pub fn lessons(&self) -> TResult<Vec<super::LessonProgress>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT lesson_id, stage, due, best, last, runs, step, updated_at FROM lesson_progress
+             ORDER BY updated_at DESC, rowid DESC",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok(super::LessonProgress {
+                lesson_id: r.get(0)?,
+                stage: r.get(1)?,
+                due: r.get(2)?,
+                best: r.get(3)?,
+                last: r.get(4)?,
+                runs: r.get(5)?,
+                step: r.get(6)?,
+                updated_at: r.get(7)?,
+            })
+        })?;
+        Ok(rows.collect::<Result<Vec<_>, _>>()?)
+    }
+
+    /// Store progress. `finished`: the lesson (or its check) was completed just now.
+    pub fn save_lesson(&self, p: &super::LessonProgress, finished: bool) -> TResult<()> {
+        self.conn.execute(
+            "INSERT OR REPLACE INTO lesson_progress (lesson_id, stage, due, best, last, runs, step)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![p.lesson_id, p.stage, p.due, p.best, p.last, p.runs, p.step],
+        )?;
+        if finished {
+            self.conn.execute(
+                "INSERT INTO lesson_log (lesson_id, score) VALUES (?1, ?2)",
+                params![p.lesson_id, p.last],
+            )?;
+        }
+        Ok(())
+    }
+
+    // ---------- training games ----------
+
+    pub fn record_score(&self, s: &super::GameScore) -> TResult<()> {
+        self.conn.execute(
+            "INSERT INTO game_scores (game, score, total) VALUES (?1, ?2, ?3)",
+            params![s.game, s.score, s.total],
+        )?;
+        Ok(())
+    }
+
+    pub fn game_bests(&self) -> TResult<Vec<super::GameBest>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT game, max(score), count(*),
+                    (SELECT score FROM game_scores x WHERE x.game = s.game ORDER BY id DESC LIMIT 1),
+                    coalesce(100 * sum(CASE WHEN created_at >= datetime('now','-30 days') THEN min(score, total) END)
+                        / nullif(sum(CASE WHEN created_at >= datetime('now','-30 days') THEN total END), 0), 0),
+                    max(date(created_at))
+             FROM game_scores s GROUP BY game ORDER BY game",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok(super::GameBest {
+                game: r.get(0)?,
+                best: r.get(1)?,
+                rounds: r.get(2)?,
+                last: r.get(3)?,
+                accuracy: r.get(4)?,
+                last_date: r.get(5)?,
+            })
+        })?;
         Ok(rows.collect::<Result<Vec<_>, _>>()?)
     }
 
@@ -1956,5 +2147,42 @@ mod tests {
             )
             .unwrap();
         assert_eq!(store.focus_tags().unwrap(), vec!["hung_piece".to_string()]);
+    }
+
+    #[test]
+    fn lessons_scores_and_reviews_roundtrip() {
+        let store = Store::open_in_memory().unwrap();
+        let mut p = super::super::LessonProgress { lesson_id: "a".into(), step: 3, ..Default::default() };
+        store.save_lesson(&p, false).unwrap();
+        assert_eq!(store.today_counts(0).unwrap().lessons_done, 0);
+        p.stage = 1;
+        p.best = 80;
+        p.last = 80;
+        p.due = Some("2026-12-25".into());
+        store.save_lesson(&p, true).unwrap();
+        let all = store.lessons().unwrap();
+        assert_eq!((all.len(), all[0].stage, all[0].best), (1, 1, 80));
+        assert_eq!(all[0].due.as_deref(), Some("2026-12-25"));
+        assert_eq!(store.today_counts(0).unwrap().lessons_done, 1);
+
+        for (score, total) in [(4, 10), (9, 10), (5, 10)] {
+            store.record_score(&super::super::GameScore { game: "sprint".into(), score, total }).unwrap();
+        }
+        let b = &store.game_bests().unwrap()[0];
+        assert_eq!((b.best, b.last, b.rounds, b.accuracy), (9, 5, 3, 60));
+
+        let pgn = "[White \"me\"]\n[Black \"Other\"]\n[Opening \"Italian Game\"]\n\n1. e4 e5 *\n";
+        let g = &parse_pgn_str(pgn)[0];
+        let row = GameRow::from_parsed(g, shakmaty::Color::White, "sf", 12);
+        store.insert_game_with_mistakes(&row, &[]).unwrap();
+        assert_eq!(store.game_list("italian", 10, 0).unwrap().len(), 1);
+        assert_eq!(store.game_list("french", 10, 0).unwrap().len(), 0);
+        let (color, fen, moves) = store.game_moves(&row.id).unwrap().unwrap();
+        assert_eq!((color.as_str(), fen, moves.len()), ("white", None, 2));
+        assert!(store.get_review(&row.id).unwrap().is_none());
+        let r = GameReview { game_id: row.id.clone(), white_accuracy: 91.0, black_accuracy: 50.0, ..Default::default() };
+        store.save_review(&r).unwrap();
+        assert_eq!(store.get_review(&row.id).unwrap().unwrap().white_accuracy, 91.0);
+        assert_eq!(store.game_list("", 10, 0).unwrap()[0].accuracy, Some(91.0));
     }
 }

@@ -1,0 +1,494 @@
+// Track: Endgames. Theory you must know, then technique.
+== end-opposition | King and pawn: opposition and key squares | 1 | 12
+why: Every pawn ending comes down to this. Many bigger endings do too.
+themes: pawnEndgame
+tags: was_winning
+books: Jeremy Silman, Silman's Complete Endgame Course; Jesus de la Villa, 100 Endgames You Must Know
+B 8/8/8/4k3/8/4K3/4P3/8 w - - 0 1
+A e5e3
+T The kings face each other with one square between them. That is the opposition. The side that does not have to move holds it, because the other king must step aside.
+T A pawn has key squares. For a pawn that has not passed the middle, they are the three squares two ranks ahead of it. If your king reaches one, the pawn promotes, no matter who moves.
+B 4k3/8/4K3/4P3/8/8/8/8 w - - 0 1
+A e6d6 e6f6
+Q The king is already in front of the pawn on the sixth rank. White to move wins anyway. How?
+S Kd6 Kd8 e6
+H Step to either side and let the pawn follow.
+W With the king on the sixth rank in front of its pawn, White always wins. It does not matter whose move it is.
+B 8/8/8/8/4k3/8/4P3/4K3 b - - 0 1
+M The black king stands in front of the pawn and White's king is behind. What result do you expect? | Draw, White's king cannot reach a key square | White wins | Black wins
+W The king must lead and the pawn follow. A pawn that runs ahead of its king is usually stopped.
+B 4k3/8/8/4K3/4P3/8/8/8 b - - 0 1
+Q You are Black, defending. Choose the right square.
+S Ke7
+H Which move keeps you directly in front of his king?
+W ...Ke7 takes the opposition. After Kd5 Kd7 or Kf5 Kf7 White cannot get through. Moving diagonally loses.
+B 4k3/8/8/3K4/4P3/8/8/8 b - - 0 1
+Q White's king went to d5. Defend again.
+S Kd7
+H Face his king.
+W Always answer in front of the king, not in front of the pawn.
+R King first, pawn second.
+R Defending: stay in front of the pawn and answer the king with the opposition.
+
+== end-square | The square of the pawn and races | 1 | 9
+why: Count once instead of calculating ten moves.
+themes: pawnEndgame
+tags: was_winning, was_losing
+books: Jose Raul Capablanca, Chess Fundamentals; Jeremy Silman, Silman's Complete Endgame Course
+B 8/8/8/P4k2/8/8/8/7K b - - 0 1
+A a5a8 a8d8 d8d5 d5a5
+T Draw a square from the pawn to the promotion rank and the same distance to the side: a5, a8, d8, d5. If the defending king can step into the square on its move, it catches the pawn.
+M Black to move. Can the king catch the pawn from f5? | No, one step only reaches the e-file and the square ends on the d-file | Yes, by going to e6 | Only if White makes a mistake
+W After ...Ke6 the pawn runs: a6 Kd6 a7 Kc7 a8=Q. The square told you this without calculating a single move.
+B 8/8/8/P3k3/8/8/8/7K b - - 0 1
+Q Now the king starts one file closer.
+S Kd6
+H Step into the square.
+W From d6 the king reaches c7 and b7 in time.
+M A pawn on its starting square is on a2. How do you draw the square? | As if it stood on a3, because it can move two squares first | From a2 as usual | It has no square
+W The double step gains one move.
+R Pawn, promotion square, same distance sideways. Inside on your move means caught.
+
+== end-breakthrough | Pawn breakthroughs | 3 | 8
+why: Three pawns against three with no kings near. One sacrifice makes a queen.
+themes: pawnEndgame, sacrifice
+tags: missed_material
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Yasser Seirawan, Winning Chess Endings
+B 6k1/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1
+A b5b6
+T The oldest breakthrough known, about 400 years old. White's pawns are two ranks from the black ones and the black king is far away.
+Q Break through.
+S b6 axb6 c6 bxc6 a6
+H Start with the middle pawn.
+W If ...cxb6, then a6 comes first and the c-pawn runs. The idea is to open a file for one pawn, whatever it costs.
+B 6k1/ppp5/8/PPP5/8/8/8/6K1 b - - 0 1
+M Black to move first in the starting position. How does Black stop the idea? | Move the middle pawn, ...b6 | Move the king | There is no defence
+W ...b6 stops everything. In such endings one tempo decides.
+R Far enemy king, pawns face to face: look for the middle pawn push.
+
+== end-lucena | Rook endings: Lucena and the bridge | 2 | 11
+why: The most important winning position in rook endings, and rook endings are the most common endings.
+themes: rookEndgame
+tags: was_winning
+books: Jesus de la Villa, 100 Endgames You Must Know; Mark Dvoretsky, Dvoretsky's Endgame Manual
+B 1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1
+T Your pawn is on the seventh, your king in front of it, and their king is cut off by one file. You win if you can get the king out without endless checks.
+Q First drive the black king further away.
+S Rd1+
+H Use the open d-file.
+W Black goes to e7 or e8. Now your king has c7 and c8 available.
+B 1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1
+Q Prepare the shield. This is the key move of the whole ending.
+S Rd4
+H The rook goes to the fourth rank.
+W Now Kc7 Rc2+ Kb6 Rb2+ Kc6 Rc2+ Kb5 Rb2+ Rb4, and the rook blocks the last check. That is the bridge.
+M Why the fourth rank and not the third? | The rook blocks the check exactly where the king needs it | The fifth rank is always bad | It attacks more pawns
+W The king comes down to b5 and the rook stands on b4. Any other rank gives Black another check.
+R Pawn on the seventh, king in front: check the king away, rook to the fourth, walk out, block.
+
+== end-philidor | Rook endings: Philidor and defending a pawn down | 2 | 10
+why: This draws countless games. Learn it once.
+themes: rookEndgame, defensiveMove
+tags: was_losing
+books: Jesus de la Villa, 100 Endgames You Must Know; Mark Dvoretsky, Dvoretsky's Endgame Manual
+B 4k3/7R/r7/3KP3/8/8/8/8 b - - 0 1
+A a6h6
+T Black keeps the rook on the sixth rank. White's king cannot step forward. If White never pushes the pawn, nothing happens.
+B 3k4/7R/r3P3/3K4/8/8/8/8 b - - 0 1
+Q The pawn has gone to e6. Now White threatens Kd6. What do you do with the rook?
+S Ra1
+H The king has lost its shelter on e6. Attack it from far away.
+W The pawn no longer covers its king from checks along the files. Black gives checks from behind and White cannot hide. Draw.
+M Your king is not on the promotion square and you missed Philidor. What is the second method? | Checks from the side with the rook far away | Trade rooks | Push the king forward
+W With the king on the short side of the pawn and the rook on the long side, at least three files away, side checks usually hold.
+R Rook on the sixth until the pawn steps there. Then go behind and check.
+
+== end-rookactive | Rook activity | 3 | 10
+why: In rook endings an active rook is often worth a pawn.
+themes: rookEndgame
+tags: positional, was_winning
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Mikhail Shereshevsky, Endgame Strategy
+B 8/p4pk1/6p1/7p/P6P/2r3P1/5P2/R4K2 b - - 0 1
+T Three rules carry you through most rook endings. The rook belongs behind passed pawns. An active rook is better than a protected pawn. The king should be in front of the pawns, not behind the play.
+M You can guard your a-pawn passively from a1, or give it up and attack from behind on the seventh rank. What is usually better? | The active rook | The passive guard | Trade rooks
+W Passive rooks lose slowly. Tarrasch and Capablanca both preferred giving a pawn for activity.
+B 6k1/5ppp/8/8/8/P7/5PPP/R5K1 w - - 0 1
+M Where should White's rook stand when the a-pawn advances? | Behind the pawn on a1, or on the a-file behind it | In front of it on a7 | On the kingside
+W Behind the pawn it gains space with every step. In front, it loses it.
+B 8/R4pk1/6p1/7p/7P/4P1P1/5PK1/1r6 w - - 0 1
+M Four pawns against three, all on one wing. What result do you expect with correct play? | Draw | Win for the side with four | Win for the side with three
+W With all pawns on one wing, the defender usually holds rook endings a pawn down.
+R Active rook first, pawns second.
+R Rooks behind passed pawns, yours or theirs.
+
+== end-minor | Bishops, knights and opposite bishops | 3 | 11
+why: Which minor piece you keep often decides the ending before it starts.
+themes: bishopEndgame, knightEndgame
+tags: positional
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Yasser Seirawan, Winning Chess Endings
+B 6k1/5p1p/6p1/1P6/8/5N2/5PPP/6K1 w - - 0 1
+T Knight endings behave like pawn endings: an extra pawn, an outside passed pawn and an active king usually win. Knights are bad at stopping rook pawns.
+B 5bk1/5p1p/6p1/1P6/8/3B4/5PPP/6K1 w - - 0 1
+A d3f1 f8c5
+T Bishops of opposite colours are different. The defender sets up on the squares the enemy bishop cannot touch. Two extra pawns are sometimes not enough.
+M You are a pawn down in the middlegame. Which ending should you aim for? | Opposite-coloured bishops | A pawn ending | A knight ending
+W With only bishops left it is the most drawish ending there is. With queens or rooks still on the board, opposite bishops help the attacker, because the defender cannot challenge that colour.
+M A bishop and pawns on both wings against a knight. Who is happier? | The bishop | The knight | Equal
+W The bishop acts on both wings at once. The knight needs many moves to cross the board.
+R Pawn down: head for opposite bishops without other pieces.
+R Pawns on both wings: prefer the bishop. Blocked on one wing: prefer the knight.
+
+== end-queen | Queen endings and queen against pawn | 4 | 10
+why: Queen endings scare people. Two rules take most of the fear away.
+themes: queenEndgame
+tags: was_winning
+books: Jesus de la Villa, 100 Endgames You Must Know; Mark Dvoretsky, Dvoretsky's Endgame Manual
+B 3Q4/8/8/8/8/8/3pk3/7K w - - 0 1
+T Against a pawn on the seventh, the queen wins if she can force the king in front of it. Then your own king gets a free move. Repeat until your king arrives.
+M Against which pawns on the seventh does this method usually fail? | Rook and bishop pawns, because of stalemate tricks | Central pawns | Knight pawns
+W With an a-, c-, f- or h-pawn the defender uses stalemate. If your king is close enough you still win.
+T In queen against queen endings, a passed pawn that is far advanced is worth more than an extra pawn. The queen alone can escort it. The defender's hope is perpetual check, so your king needs a hiding place.
+R Queen against pawn: check until the king blocks the pawn, then bring your king one step.
+R Queen endings: the most advanced passed pawn counts most.
+
+== end-technique | Endgame technique: do not hurry | 4 | 9
+why: The best endgame players look slow. That is the technique.
+themes: endgame
+tags: was_winning
+books: Mikhail Shereshevsky, Endgame Strategy; Jose Raul Capablanca, Chess Fundamentals
+B 8/pp3pp1/2p1k2p/8/8/1P2P3/P4PPP/6K1 w - - 0 1
+T Before you change anything, improve everything. King to the centre, pawns on good squares, rook active. When the opponent has no useful moves, every small change hurts him.
+Q Equal material, and Black's king is already in the centre. What comes first?
+S Kf1
+H The king.
+W Kf1 and Ke2 bring the king to the middle before any pawn is touched.
+M You are clearly better and the opponent has no counterplay. What is the best attitude? | Improve quietly and repeat moves to gain time on the clock | Force matters at once | Offer trades of pawns
+W Doing nothing in a useful way is a weapon.
+R King, pawns, rook. Improve all of them before you act.
+R Think in schemes: where do I want every piece? Then find the order.
+
+== end-shoulder | Pawn endings: triangulation and tempo moves | 4 | 10
+why: Many pawn endings are decided by who runs out of moves.
+themes: pawnEndgame, zugzwang
+tags: was_winning
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Karsten Mueller and Frank Lamprecht, Secrets of Pawn Endings
+B 2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1
+T Zugzwang means being forced to move when every move hurts. In pawn endings you often want to pass the move to your opponent.
+T Triangulation does it with the king. You use three moves to return to the same square where the opponent has only two squares available. The position is the same, but it is their move.
+Q This is Fahrni against Alapin, 1912. If it were Black's move here, White would win at once. Lose a move.
+S Kc4 Kd8 Kd4 Kc8 Kd5
+H The white king has three squares to walk around. The black king has only two.
+W Black is in the same position with the move. If ...Kc7, White plays Kc5 and wins the a-pawn. If ...Kd8, White plays Kd6 and the c-pawn queens.
+M Why keep a spare pawn move, such as h3 or h4, for the end? | It passes the move when both kings are in zugzwang | It gains space | It creates a passed pawn
+W Spare tempi win pawn endings. Do not spend them early.
+R Count spare pawn moves before you trade into a pawn ending.
+R If you need to lose a move, look for a triangle.
+
+== end-basic-mates | The basic mates: queen, rook, two bishops | 1 | 12
+why: If you cannot finish with a queen or a rook, no advantage is safe. These take ten minutes to learn and last for life.
+themes: mateIn2, endgame
+tags: was_winning, missed_mate
+books: Jose Raul Capablanca, Chess Fundamentals; Jeremy Silman, Silman's Complete Endgame Course
+B 8/8/8/4k3/8/1Q6/8/4K3 w - - 0 1
+T Mate with king and queen has two parts. First the queen makes a box around the king and shrinks it. Then your own king walks over, because the queen cannot mate alone. The easy way to shrink the box is to put the queen a knight's jump away from the king. When he moves, you copy his move. He runs out of room by himself.
+T There is one danger. When the king reaches the corner, a queen that keeps shrinking the box takes his last square and the game is a draw by stalemate. So when he has only two squares left at the edge, stop. Leave the queen where she is and bring your king.
+B k7/8/1K6/8/8/8/7Q/8 w - - 0 1
+Q The king is trapped on the edge and your own king is close. Finish.
+S Qh8#
+H Any check along the edge will do.
+W The white king guards a7, b7 and b8's neighbours. The queen only has to say check.
+B k7/2Q5/8/8/8/8/8/K7 b - - 0 1
+M Black to move. What is the result? | A draw: Black has no legal move and is not in check | White wins next move | Black must give up a pawn
+W This is the stalemate to remember. The queen on c7 takes b8, a7 and b7 away without giving check. One square further back and White wins.
+B 8/8/8/3k4/8/8/4K3/7R w - - 0 1
+T The rook mate needs both pieces all the time. The rook cuts the king off along a rank or a file. Your king comes to face the enemy king. When the two kings stand opposite each other, the rook checks from the side and the king has to give up a rank. Then you repeat it until he is on the edge.
+B 3k4/8/3K4/8/8/8/8/7R w - - 0 1
+A d6d8
+Q The kings face each other on the edge of the board. Finish.
+S Rh8#
+W Your king takes c7, d7 and e7. The rook takes the whole last rank. This picture is every rook mate there is.
+B 4k3/8/3K4/8/8/8/8/7R w - - 0 1
+T Here the kings are not opposite each other yet, so a check only chases him. The trick is to make a quiet rook move that takes squares away and leaves him with only one step. That step walks into the picture you just saw.
+Q Make the quiet move, then mate.
+S Rf1 Kd8 Rf8#
+O Rh8+: ...Kf7 and he escapes to the middle again.
+H Take the f-file away.
+W With the f-file closed, d8 is his only square, and there the kings face each other. Quiet moves like this are how rook mates are won, not checks.
+T Two bishops also mate a bare king. They stand next to each other and cut off two diagonals at once, and your king helps to push him into a corner. Any corner will do. Bishop and knight can mate as well, but only in a corner of the bishop's colour, and it can take more than thirty exact moves. It hardly ever comes up. Learn it when everything else here is easy. Two knights cannot force mate at all.
+R Queen: a knight's jump away, copy his moves, then bring your king.
+R Rook: face the king, then check from the side.
+R When he has two squares left on the edge, check for stalemate before every move.
+
+== end-outside | Pawn endings: the outside passed pawn | 2 | 10
+why: It is the most common way to win a pawn ending with equal pawns, and it tells you which pieces to trade much earlier.
+themes: pawnEndgame
+tags: was_winning
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Jesus de la Villa, 100 Endgames You Must Know
+B 8/5p2/3k2p1/7p/P2K3P/6P1/5P2/8 w - - 0 1
+A a4a5 d4e5
+T Count the pawns: four against three, and White's extra one stands far away from all the others. A pawn like that is called an outside passed pawn. It will probably never become a queen. Its job is to be a decoy. Black's king has to go and catch it, and while he is away your king eats everything on the other side.
+Q Send the decoy.
+S a5
+H The black king must follow the pawn.
+W Black's king has to walk to the a-file. White's king goes to e5 and f6 and arrives at the kingside many moves earlier.
+L Kc6 a6 Kb6 a7 Kxa7 Ke5
+A e5f6 f6f7
+T The pawn is lost and White is winning easily. The black king stands on a7, five files away from the pawns that matter. White takes on f7 and g6 and queens. Notice how little calculation this needed. You only compare how far each king is from the pawns that stay.
+B 6k1/pp3ppp/8/8/8/8/PP3PPP/6K1 w - - 0 1
+T This also works backwards, long before the ending. If you have three pawns against two on the queenside, that majority will give you an outside passed pawn, because the kings live on the other wing. So with a queenside majority you are happy to trade pieces. If your opponent has it, keep pieces on, or use your own majority in the middle first.
+M You have a queenside majority and both kings are castled short. What do you want? | Trade pieces and head for the ending | Keep all pieces and attack | Trade pawns until nothing is left
+W Every trade brings the decoy closer. Pawns on the other wing must stay, because they are what your king will eat.
+B 8/8/3k4/1p1p1p2/1P1P1P2/3K4/8/8 w - - 0 1
+M All the pawns are blocked and neither king can get in. What is the result? | A draw | White wins | Black wins
+W No passed pawn, no way in for the king, no win. Before you trade into a pawn ending, check that somebody can still make progress.
+R An outside passed pawn is a decoy: give it up and win on the other side.
+R Before trading into a pawn ending, find the pawn that will pull a king away.
+
+== end-zugzwang | Pawn endings: zugzwang and the critical approach | 3 | 10
+why: In pawn endings having to move is often a disaster. One wrong step near the end turns a win into a loss.
+themes: pawnEndgame, zugzwang
+tags: was_winning, was_losing
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Yuri Averbakh, Chess Endings: Essential Knowledge
+B 8/8/8/3pK3/2kP4/8/8/8 w - - 0 1
+A e5d5 c4d4r
+T Both kings attack a pawn and both defend one. Whoever has to move must let go. If White moves now, he loses the pawn and the game. If Black moves, Black loses. This is called the trebuchet, after the old siege weapon, and it is the purest zugzwang in chess.
+M It is White to move here. What happens? | White loses the d4 pawn and the game | It is a draw | White wins on d5
+W Every king move gives up d4. The same position with Black to move is lost for Black.
+B 8/8/8/3p1K2/1k1P4/8/8/8 w - - 0 1
+T So the question is never "how do I get there first" but "how do I get there with him to move". White wants to attack d5. Going to e5 at once looks natural. Then Black answers ...Kc4 and we have the trebuchet with White to move.
+Q Come closer the right way.
+S Ke6 Kc4 Ke5
+O Ke5: ...Kc4 and it is your turn in the trebuchet. You lose.
+H Come from behind the pawn, not from the side.
+W From e6 the king attacks d5 as well, but it keeps e5 in reserve. After ...Kc4 you step to e5 and Black has to move.
+T The rule from this: when both sides can attack a pawn, come from the far side and keep one square in hand. The square next to the enemy pawn on your own side is the mined square. You may only step on it when the other king has already committed.
+B 8/8/1p6/1P1k4/8/3K4/8/8 b - - 0 1
+M Black's king will win the b5 pawn. When does Black win the game? | When the king reaches a key square in front of its own b-pawn after taking | Always, a pawn up is enough | Never
+W Winning a pawn in a king ending is only the first half. The pawn that is left still needs its key squares. For a pawn on b6 with Black moving down the board, those are a4, b4 and c4.
+R Ask who has to move when the kings meet.
+R Attack a blocked pawn from behind, and step beside it last.
+
+== end-corner | The wrong bishop and other drawn corners | 2 | 9
+why: These save half a point when you are losing, and stop you from trading into a draw when you are winning.
+themes: bishopEndgame
+tags: was_winning, was_losing
+books: Jesus de la Villa, 100 Endgames You Must Know; Jeremy Silman, Silman's Complete Endgame Course
+B 7k/8/6K1/7P/8/3B4/8/8 w - - 0 1
+A h5h8r
+T A bishop and a pawn up, and it is a dead draw. The pawn will promote on h8, a dark square. The bishop runs on light squares and can never chase the king out of the corner. Every try ends in stalemate or in Black shuffling between h8 and g8. This is the wrong bishop, and it only matters with rook pawns.
+B none
+M You have a pawn on a5 and a bishop. White's pawn promotes on a8. Which bishop wins? | The light-squared one, because a8 is a light square | The dark-squared one | Either one
+W Remember the corners: a8 and h1 are light, a1 and h8 are dark. The bishop must control the promotion square.
+B 8/8/8/5k2/8/3b3p/5K2/8 w - - 0 1
+M White is a bishop and a pawn down. h1 is a light square and Black's bishop is light-squared. What should you expect? | Black wins: it is the right bishop | A draw in the corner | White wins
+W Here the bishop can drive the king out of h1. Always check the colour before you relax, or before you resign.
+B 7k/8/8/8/6P1/7P/8/6K1 w - - 0 1
+T The same idea appears without bishops. A rook pawn alone draws if the defender's king reaches the corner, because stalemate is always there. So with two pawns like these, keep the g-pawn. If you are left with only the h-pawn, the win is gone.
+B 5k2/8/5K2/7P/8/8/8/8 w - - 0 1
+M Only the h-pawn is left, and Black's king is near the corner. Result? | A draw | White wins | It depends on who moves
+W Black's king reaches the corner or locks yours in front of the pawn. Both are draws.
+R Rook pawn plus a bishop that cannot reach the corner square: a draw.
+R When you are worse, steer for a rook pawn and the wrong bishop. When you are better, avoid it from far away.
+
+== end-rook-pawn | Rook against pawn | 3 | 10
+why: Rook endings often finish like this: one side queens, the other gives up the rook for it. Then one tempo decides.
+themes: rookEndgame, promotion
+tags: was_winning, was_losing
+books: Jesus de la Villa, 100 Endgames You Must Know; Nikolay Minev, A Practical Guide to Rook Endgames
+B 8/8/8/8/1pk5/8/6K1/7R b - - 0 1
+T One side has a rook, the other a pawn and a king that helps it. The rook wins if the king comes back in time. It draws if the pawn gets too far. The first thing to ask is therefore about kings, not about the rook. How many moves does my king need to reach the promotion square?
+T The second thing is the cut-off. If the pawn has not crossed the middle, the rook can place itself on the rank in front of the king, so that the king cannot help. Then the pawn walks alone and falls.
+B 7K/8/2k5/1p6/8/8/8/7R w - - 0 1
+A h1h5 h5b5
+Q White's king is far away. The rook must do it alone. Cut the king off.
+S Rh5
+O Kg7: The king is too slow. After ...Kc5 king and pawn go together.
+H Which rank must the black king cross?
+W The king cannot cross the fifth rank. If the pawn runs alone, ...b4 and ...b3, the rook drops back to h3 and picks it up. Otherwise your king simply walks home.
+M How do you decide if the rook wins? | Count whether my king arrives in front of the pawn in time | Count the pawns on the board | Look whether the rook gives check
+W The rook stops the pawn, and the king wins it. Without the king the rook can only be given up for the new queen.
+T A last trick is worth knowing for the defender. A knight's pawn or a rook's pawn on the second rank, with its king in front, can lead to stalemate. The bishop's and the centre pawns do not have that. And sometimes promoting to a knight with check saves the game. If you see your opponent's king on the third rank and yours in the corner, always look for that knight.
+R First count king moves, then look for a cut-off on the rank in front of the king.
+R The defender's friends are stalemate and underpromotion to a knight.
+
+== end-rook-behind | Rook endings: rooks belong behind passed pawns | 3 | 11
+why: Rook endings are half of all endings. Tarrasch's rule decides more of them than any other sentence in chess.
+themes: rookEndgame, advancedPawn
+tags: was_winning, was_losing
+books: Siegbert Tarrasch, The Game of Chess; John Nunn, Understanding Rook Endgames
+B 8/5pk1/6p1/P6p/7P/6P1/5PK1/R7 w - - 0 1
+A a1a5 a5a8
+T Tarrasch said that rooks belong behind passed pawns, your own and the enemy's. Look at White's rook. With every step the pawn takes, the rook behind it gains a square. If Black's rook has to stand in front of the pawn, it loses a square each time. In the end one rook is free and the other is a doorman.
+B r7/5pk1/P5p1/7p/7P/6P1/5PK1/R7 w - - 0 1
+T This is the picture you want. Black's rook on a8 cannot move without losing it all. So Black is playing with his king alone, and White is too, with one difference. Black's king must also watch both wings. White walks his king to the queenside, and when Black's king comes to help, White turns round and goes to the kingside pawns instead.
+Q Start the march.
+S Kf3
+H The rook stands perfectly. Which piece does not?
+W The king goes to d4 and further. White has an outside passed pawn with a rook behind it, and that wins in almost every case.
+B R7/P4pk1/6p1/7p/r6P/6P1/5PK1/8 w - - 0 1
+A a8a7r a4a7r
+T Now the bad version. White's rook stands in front of its own pawn and Black's rook is behind it. White's rook cannot leave a8. When the white king comes to b6 to set it free, Black gives checks from behind and then goes back. With the pawn on the seventh rank the king has nowhere to hide from checks, so this is usually drawn, even though White is a pawn up.
+M Black is defending. Where should the black king stay? | On g7 or h7 | On e6, to help stop the pawn | On f6
+W On f6 or e6 the rook gives check from a8 and then the pawn queens. On g7 and h7 there is no such check. This tiny detail is worth a whole point.
+B R7/P4p2/4k1p1/7p/r6P/6P1/5PK1/8 w - - 0 1
+Q Here Black's king wandered off to e6. Punish it.
+S Re8+ Kd7 a8=Q
+H Your rook wants to leave with check.
+W The rook leaves with check, and the pawn promotes. Remember this whenever a pawn stands on the seventh.
+T If the pawn is still on the sixth rank, leave it there. Then your own king can hide from checks on a7. That is one more reason to improve everything else before you push a pawn to the seventh.
+R Rooks belong behind passed pawns, yours and theirs.
+R Do not push the pawn to the seventh when your rook stands in front of it.
+R As the defender keep the king on g7 or h7.
+
+== end-long-side | Rook endings: checks from the long side | 4 | 10
+why: When Philidor's third-rank defence is no longer possible, this is the second line that still draws.
+themes: rookEndgame, defensiveMove
+tags: was_losing
+books: Jesus de la Villa, 100 Endgames You Must Know; Victor Korchnoi, Practical Rook Endings
+B 8/3K2k1/4P3/8/8/8/r7/4R3 b - - 0 1
+A a2a7 g7d7r
+T Philidor's defence needs a rook on the sixth rank before the attacker's king gets there. Suppose you missed it. There is another way, and it uses the geometry of the board. A pawn on the e-file has a long side, the queenside, with four files. It has a short side, the kingside, with three. Your king goes to the short side. Your rook goes to the long side and gives checks from there.
+T Why this way round? A rook needs distance to give checks. If the king comes towards it, it must still have at least three files between itself and the pawn. If your own king stood on the long side, it would be in the way of your own rook.
+Q Black to move. White threatens e7. Use your long side.
+S Ra7+
+O Kf6: 1.e7 and the pawn cannot be stopped any more.
+O Ra8: 1.e7 and White's king keeps your rook out of d8.
+H Three files lie between your rook and the pawn.
+W The checks from a7, a8 and a6 never end. If the king comes over to the rook, he leaves the pawn, and your king takes a step towards it.
+M The attacker has a pawn on the f-file. You defend. Where does your king belong? | On the g- or h-file, the short side | On the d-file or further left | In front of the pawn whatever happens
+W Short side for the king, long side for the rook. With the f-pawn, the rook checks from the a- and b-files.
+B 4r3/8/6k1/8/3KP3/8/8/5R2 b - - 0 1
+A e8e4 f1f8r
+T There is a third idea, for the time when the pawn has not passed the middle yet. The defending rook stands on the file or in front of the pawn and gives checks from the front. The king of the attacker is then too far from his own pawn to hide. These frontal checks work when at least three ranks lie between rook and pawn.
+M The pawn is on the fourth rank and your king is cut off one file away. Which defence fits? | Checks from the front | Back-rank defence | Giving up the rook
+W The less advanced the pawn, the more room your rook has in front of it.
+T And when does the back rank alone hold? Only against rook pawns and knight pawns, with your king in front of the pawn. Against centre pawns the passive rook on the first rank loses, because the attacker switches his rook to the other wing. You can see it in the chapter on Lucena and Philidor: passive rooks lose, checking rooks draw.
+R King on the short side, rook on the long side.
+R A rook needs at least three files or ranks of distance to keep checking.
+
+== end-opposite-bishops | Opposite-coloured bishops in depth | 3 | 11
+why: Two extra pawns may not be enough to win, and one may be enough to lose. Nothing in chess is judged wrongly so often.
+themes: bishopEndgame, defensiveMove
+tags: was_winning, was_losing
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Jeremy Silman, Silman's Complete Endgame Course
+B 8/3k4/3b4/3P4/2P1K3/8/4B3/8 w - - 0 1
+T If each side has one bishop and they run on different colours, the defender gets a fortress for free. The bishops can never meet. The defender picks squares of his own colour, puts king and bishop on them, and the attacker's bishop can never take part in the fight for those squares. Here White is two pawns up, and still Black holds: d6 and c5 are dark, and White's bishop will never see them.
+B 8/2b1k3/8/3PP3/4K3/8/8/5B2 b - - 0 1
+A c7e5 c7d6
+T Two connected passed pawns, and it matters which squares they want. Black's bishop is on dark squares. As long as it attacks e5 and White has to defend that pawn, d6 cannot be played safely with king support. The defender's rule: put the bishop where it attacks one pawn and controls the square in front of the other. Then shuffle it between c7 and b8 and do nothing else. It looks like begging, but White cannot make progress.
+M You are two connected pawns up with opposite bishops. What is the right set-up? | Pawns next to each other on the fifth rank and the king ready to support the push onto the squares the enemy bishop controls | Push the pawns as fast as possible | Trade the pawns
+W Rushing fixes the pawns on squares of the wrong colour, and then the blockade is complete.
+B 6k1/5p2/8/P7/8/2b5/5PPP/5BK1 w - - 0 1
+T The winning recipe is different: two passed pawns far from each other. The king blocks one, the bishop has to stop the other, and then the defender runs out of moves. The distance between them matters more than their number. Three files or more between the pawns usually wins. One file usually draws.
+M Two passed pawns, on the a-file and the e-file, against king and bishop. Likely result? | A win, the defender is stretched too far | A draw by blockade | A loss
+W One defender per pawn, and nobody is left to pass a move.
+T There is a surprise on the other side of the coin. With queens or rooks still on the board, opposite bishops help the attacker. His bishop attacks squares that yours cannot defend. It is like playing with an extra piece. So if you are worse, trade the heavy pieces and draw the bishop ending. If you have the attack, keep them on.
+B none
+M You are attacking the king and there are opposite bishops. What about the queens? | Keep them on | Trade them, simple is best | It makes no difference
+W On the squares of your bishop's colour the opponent has no defender. Without queens that same advantage is worth nothing.
+R In pure opposite-bishop endings the defender chooses his colour and blocks.
+R To win, make two passed pawns with at least three files between them.
+R With heavy pieces on, opposite bishops favour the attacker.
+
+== end-knights | Knight endings | 3 | 11
+why: Botvinnik said that knight endings are pawn endings. The same tricks work, with some forks added.
+themes: knightEndgame
+tags: was_winning, missed_fork
+books: Mark Dvoretsky, Dvoretsky's Endgame Manual; Karsten Muller and Frank Lamprecht, Fundamental Chess Endings
+B 8/5p2/4k1p1/4n2p/P6P/4K1P1/5P2/3N4 w - - 0 1
+T A knight is a poor blocker and a worse runner. It needs many moves to cross the board. So everything that wins in pawn endings wins here as well: the outside passed pawn, an active king, more space and zugzwang. If the pawn ending would be won, the knight ending with the same pawns is normally won too.
+T The most dangerous pawn for a knight is the rook pawn. A knight in front of a pawn on the a-file has only half the squares it is used to. A knight that blocks a pawn on a7 from a8 or b8 can hardly move at all. That is why an outside a-pawn or h-pawn is worth more than a central passed pawn here.
+B 8/8/P1k5/1n6/8/2K5/8/8 w - - 0 1
+M Whose pieces look worst in this kind of ending? | A knight stopping a rook pawn | A knight stopping a centre pawn | They are equal
+W At the edge the knight has two to four squares. In the middle it has eight.
+B 8/2P5/8/1k6/8/2K5/5n2/8 w - - 0 1
+Q The pawn is one step away and the knight looks far away. Is it?
+S c8=Q
+H Can the knight ever reach c8's square or fork you in time?
+W It cannot. Black has no check and no fork, so White simply queens. Always count the knight's moves: it changes colour with every jump.
+T A knight can hold a pawn without its king if it reaches a square in front of the pawn and has room for a circle. If the attacker's king comes near, the knight uses forks to win time. So as the attacker bring the king first, and stay off squares where a fork is possible: same colour as another piece, two files or two ranks apart.
+B 8/6k1/8/4n3/8/3K2P1/8/8 w - - 0 1
+M How should White treat the check on d3? | Ke4, where the knight has no check next move | Kd4, attacking the knight | Kc3
+W Kd4 allows ...Nf3+ or ...Nc6+. On e4 the king also attacks the knight, and there is no check at all. A king right beside a knight cannot be checked at once, and a king two squares away on the diagonal is safe for even longer.
+R Judge a knight ending as if it were a pawn ending.
+R Rook pawns are the knight's worst enemy.
+R To avoid checks, put the king two squares away on the diagonal.
+
+== end-bishop-knight | Bishop against knight | 3 | 10
+why: You choose this fight when you trade pieces. Knowing who likes which pawns tells you which trade to make.
+themes: bishopEndgame, knightEndgame
+tags: positional, was_winning
+books: Jeremy Silman, The Amateur's Mind; Mikhail Shereshevsky, Endgame Strategy
+B 8/pp3k1p/3n2p1/8/8/1P3BP1/P4K1P/8 w - - 0 1
+A f3b7 f3h1
+T Pawns on both wings and an open board. This is the bishop's world. From f3 it looks at b7 and guards its own pawns on the way. The knight needs three or four moves to get from one wing to the other. The bishop does it in one. Give it two targets far apart and the knight is always late.
+B 3n4/8/1p1k1p2/1PpPpPp1/2P1P1P1/8/3BK3/8 w - - 0 1
+T Here every pawn is fixed on a blocked board. The bishop looks at its own pawns or at nothing. The knight can reach any square of either colour, and pawns do not get in its way. In closed positions with pawns on one wing the knight is the better piece.
+M You have a bishop, your opponent a knight, and you can choose the pawn structure. What do you aim for? | Open lines and pawns on both wings | Blocked pawns on one side | It makes no difference
+W Distance is what beats the knight.
+B 8/3n4/7k/8/3B4/3K4/8/8 w - - 0 1
+A d4b6 d4c5 d4e5 d4f6
+T A useful trick: a bishop three squares away from a knight on the same file or rank takes away all the squares in front of it. On the edge it can even lock a knight in completely. A knight on a5 with a bishop on d5 has no safe jump at all.
+B 8/5k2/8/n2B4/8/2K5/8/8 b - - 0 1
+M Black to move, the knight on a5 is attacked by nobody. Where can it go safely, apart from squares the king covers? | Nowhere: the bishop takes b7, c6 and c4, and the king takes b3 and c4 | b7 | c6
+W The bishop on d5 sees b7, c6, c4 and b3. That is the whole circle. The king only has to walk up and collect it.
+T Put your own pawns on the opposite colour of your bishop. Then the bishop covers the other squares and pawns and bishop do not get in each other's way. Pawns on the bishop's own colour are safe from the enemy bishop, but against a knight there is no such danger, so there is no reason to do it.
+R Bishop: open board, two wings. Knight: closed board, one wing.
+R A bishop three squares from a knight on the edge locks it in.
+
+== end-rook-minor | Rook against bishop or knight without pawns | 4 | 8
+why: It comes up after a combination that wins the exchange. It is a draw if you know one corner.
+themes: endgame, defensiveMove
+tags: was_losing, was_winning
+books: Karsten Muller and Frank Lamprecht, Fundamental Chess Endings; Jesus de la Villa, 100 Endgames You Must Know
+B kb5R/8/1K6/8/8/8/8/8 b - - 0 1
+A h8b8r
+T Rook against bishop without pawns is a draw if the defender goes to the right corner. The right corner is the one the bishop cannot control. A dark-squared bishop needs a light corner, so a8 or h1. That sounds upside down, but look at the board. The bishop has stepped in front of the check and is pinned. The king has no square. Black has no move at all, so it is stalemate.
+B none
+M You defend with a light-squared bishop. Which corners are safe for you? | The dark ones, a1 and h8 | The light ones, a8 and h1 | All four
+W The safe corner has the opposite colour of your bishop.
+T Rook against knight is also a draw if the knight stays near its king. Away from it, the knight gets caught. If your knight is far away when the last pawns go, bring it home first, whatever it costs. The corner is a bad place here: a king in the corner and a knight next to it on g7 or b7 lose.
+M Rook against knight, you have the knight. Where do you want your pieces? | King near the middle of the edge and the knight right beside it | King in the corner | Knight in the centre alone
+W Close together and out of the corner.
+R Bishop: go to the corner your bishop does not control.
+R Knight: stay beside your king and out of the corner.
+
+== end-four-three | Rook endings: pawns on one side | 4 | 10
+why: A pawn up with everything on the kingside feels winning. Normally it is not. Know which positions are worth playing for.
+themes: rookEndgame
+tags: was_winning, was_losing
+books: John Nunn, Understanding Rook Endgames; Victor Korchnoi, Practical Rook Endings
+B 1r4k1/5ppp/8/8/8/4P3/5PPP/2R3K1 w - - 0 1
+T Four pawns against three on the same wing, rooks on the board. It is one of the most frequent endings in serious chess, and with good play it is a draw. The defender has a simple plan: make space so that he is not pushed back.
+B 1r4k1/5pp1/8/7p/8/4P3/5PPP/2R3K1 w - - 0 1
+A h7h5 g7g6
+T The key move for the defender is ...h5, with ...g6 behind it. White can no longer play g4 without trading pawns, and every trade brings the draw closer. If White gets g4 himself first, Black's position becomes really unpleasant. So if you defend, play ...h5 at the first chance. If you attack, play g4 before he does.
+M You defend with three against four. Which pawn move is the most important? | ...h5 | ...f6 | ...f5
+W It stops the advance that would push you back, and it does not weaken the seventh rank.
+T If the attacker does have an outside passed pawn as well, everything changes. Rook endings with pawns on both wings are often won. So when you are a pawn up, keep pawns on both sides, even if you have to refuse a trade. When you are a pawn down, trade the pawns on the side where the extra pawn is.
+M You are a pawn down in a rook ending. Your opponent offers to trade the last queenside pawns. | Accept, everything on one wing is a normal draw | Refuse, fewer pawns help him | Resign
+W The number of pawns matters less than how far apart they are.
+R All pawns on one wing: draws are normal, so defend with ...h5 and an active rook.
+R A pawn up: keep pawns on both wings.
+
+== end-reti | The Reti idea: one king, two goals | 4 | 9
+why: The king can walk diagonally and lose no time at all. It saves games that look hopeless.
+themes: pawnEndgame, defensiveMove
+tags: was_losing
+books: Richard Reti, Modern Ideas in Chess; Mark Dvoretsky, Dvoretsky's Endgame Manual
+B 7K/8/k1P5/7p/8/8/8/8 w - - 0 1
+A h8g7 g7f6
+T Richard Reti published this in 1921. White is to move. His king is two steps outside the square of the h-pawn, and Black's king catches the c-pawn at once. It looks lost by a mile. White draws by going down the long diagonal, because every step comes closer to both pawns.
+Q Take the first two steps yourself.
+S Kg7 h4 Kf6
+O c7: ...Kb7 and the pawn is gone, while h5 runs.
+O Kh7: That runs after the pawn only, and it is too slow.
+H Go towards both pawns at the same time.
+W From f6 White threatens Ke7 or Ke6, helping his pawn. If Black spends a move on the c-pawn, White's king has entered the square of the h-pawn.
+L h3 Ke7 h2 c7 h1=Q
+T Both sides promote, and it is a draw. If instead Black stops to play ...Kb6, White has Ke5, and now the king has reached the square of the h-pawn after all. The geometry of a chess board is not normal geometry: a diagonal walk is as short as a straight one.
+T You can use this every week. When your king has a job, look for a way there that also threatens something on the other side. In rook endings the same idea is called a king that shoulders, in middlegames it is a move with two purposes. If two moves reach the same goal, take the one that does something extra.
+B none
+M You need to reach f3 from f7 in four moves. How many shortest routes are there? | Many, because the king may bend sideways and back | One, straight down | Two
+W f7-e6-d5-e4-f3 takes the same four moves as walking straight down. Choose the route that bothers your opponent.
+R A diagonal route costs nothing. Choose the one with a second threat.

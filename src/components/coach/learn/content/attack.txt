@@ -1,0 +1,263 @@
+// Track: Attacking the king.
+== att-ingredients | When an attack works | 3 | 10
+why: Attacks fail when they start too early. Count the ingredients before you spend material.
+themes: kingsideAttack
+tags: positional
+books: Vladimir Vukovic, The Art of Attack in Chess; Jacob Aagaard, Attacking Manual 1
+B r1bq1rk1/ppppnppp/4p3/3nP3/3P4/2PB1N2/PP3PPP/R1BQK2R w KQ - 0 1
+A d3h7 f3g5 d1h5
+T Count your attackers against their defenders near the king. White has a bishop on d3, a knight one jump from g5, a queen one move from h5 and a bishop on c1 that sees g5. The black knights stand far from f6 and h7. That is four attackers against almost nothing.
+T A useful rule: you need at least one more attacker than they have defenders, and at least one weakness to aim at. A pawn on e5 counts as an attacker, because it keeps a knight off f6.
+M Your attack has two pieces, and they have three defenders. What do you do? | Bring more pieces before opening lines | Sacrifice now while it is a surprise | Give up the attack for good
+W Attack with everything. The move that brings the last sleeping rook is often the strongest one on the board.
+R Count attackers and defenders before you sacrifice.
+R A pawn on e5 or e4 that takes away f6 or f3 is worth a piece in the attack.
+
+== att-greek | The Greek gift: Bxh7+ | 3 | 12
+why: The best known sacrifice in chess. It also fails often, so learn the conditions.
+themes: kingsideAttack, sacrifice
+tags: missed_mate, allowed_king_attack
+books: Vladimir Vukovic, The Art of Attack in Chess; Jon Edwards, Sacking the Citadel
+B r1bq1rk1/ppppnppp/4p3/3nP3/3P4/2PB1N2/PP3PPP/R1BQK2R w KQ - 0 1
+Q Start the attack.
+S Bxh7+
+H The bishop gives itself up for the pawn in front of the king.
+W The follow-up is Ng5+ and then Qh5 or Qg4. White's pawn on e5 keeps Black's knights away from f6.
+B r1bq1r2/ppppnppk/4p3/3nP3/3P4/2P2N2/PP3PPP/R1BQK2R w KQ - 0 2
+Q Black took the bishop. Continue.
+S Ng5+
+H Bring the next piece with check.
+W Now the king has four choices. Kh8 loses to Qh5+. Kg8 meets Qh5 with a mating attack. Kh6 walks into a discovered check from the bishop on c1. Kg6 is the critical test, and White answers with Qg4 or h4.
+B r1bq1rk1/ppppnpp1/4p3/3nP1N1/3P4/2P5/PP3PPP/R1BQK2R w KQ - 0 3
+Q The king went back to g8. Bring the queen.
+S Qh5
+H Threaten mate on h7.
+W Black has to answer the threat on h7, and the only way is to move the f8 rook to give the king a square. Then Qh7+ and Qh8+ or Qxf7 follow.
+M Which condition matters most? | Black cannot bring a piece to h7, g6 or f6 in time to defend | White has castled | Black's queen is on d8
+W Look for ...Nf6, ...Bf5 and ...Qd3. If one of them works, the sacrifice probably does not.
+R Bishop on d3, knight able to reach g5, queen able to reach h5, no black defender for h7.
+R Calculate ...Kg6 every time. It is the reply that people forget.
+
+== att-hfile | Opening the h-file | 3 | 9
+why: The h-pawn is an attacker. Pushing it at a g6 pawn opens the road for the rook.
+themes: kingsideAttack, attackingF2F7
+tags: allowed_king_attack
+books: Vladimir Vukovic, The Art of Attack in Chess; Simon Williams, How to Crush Your Chess Opponents
+B start | w
+L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5
+A h2h4 h4h5 e3h6
+T A pawn on g6 is a hook. White's h-pawn runs to h5 and trades itself, and the rook on h1 gets the file without moving. With the kings on opposite wings, White does not weaken his own king by doing this.
+Q Start the plan.
+S h4
+H Use the hook on g6.
+W h5 comes next. Bh6 then trades the defender on g7. These are the three steps of nearly every attack against a fianchetto.
+M Black played ...h5 to stop the pawn. What is the usual idea now? | Prepare g4 to open the file anyway | Give up on the kingside | Trade queens
+W g4 offers a second pawn. If Black takes, the h5 pawn hangs or a file opens.
+B r4rk1/pp2ppbp/6p1/7Q/8/8/PPP2PPP/2KR3R b - - 0 1
+R A pawn on g6 or h6 is a hook. Push at it.
+R Against the fianchetto: h-pawn, trade the bishop on g7, bring the queen.
+
+== att-opposite | Castling on opposite sides | 3 | 10
+why: The clearest race in chess. One tempo decides it.
+themes: kingsideAttack, queensideAttack
+tags: allowed_king_attack
+books: Jacob Aagaard, Attacking Manual 2; Vladimir Vukovic, The Art of Attack in Chess
+B start | w
+L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 Be7 Qd2 O-O O-O-O Nc6 g4
+A g4g5 h2h4 b7b5r
+T When kings are on opposite sides, pawns can storm without exposing your own king. Every move should do one of two things: bring your attack closer, or slow theirs down.
+T Speed beats material. Open a line first, even at the cost of a pawn. Pawns that only gain space, without touching the enemy pawns, are too slow.
+M Black can win a pawn on the far side, or push ...b5-b4 at White's knight. What is usually right? | Push, because it gains time against the attack | Take the pawn | Move the king
+W ...b4 drives away the knight that protects the white king and guards d5. Time is worth more than a pawn here.
+M Should you move pawns in front of your own castled king in a race? | No, unless it closes the line they are trying to open | Yes, to gain space | Yes, always one step
+W Every pawn you touch becomes a hook for them.
+R Count moves until lines open, yours and theirs.
+R Do not take pawns that cost a tempo unless they are part of their attack.
+
+== att-f7 | The weak point f7 | 2 | 9
+why: Before castling, f7 and f2 are guarded by the king alone. Most opening traps start there.
+themes: attackingF2F7
+tags: allowed_king_attack, missed_material
+books: Yakov Estrin, The Two Knights Defence; Irving Chernev, Winning Chess Traps
+B start | w
+L e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5
+A g5f7r c4f7r
+T White attacks f7 twice. Black has one good way to meet it: close the bishop's diagonal at once.
+Q Black to move.
+S d5
+H Block the bishop's line with gain of time.
+W ...d5 is the only move that keeps Black healthy. ...Bc5 is a wild counter-gambit.
+L exd5
+T Now recapturing with the knight lets White sacrifice on f7. The king has to come to e6 to hold the extra piece. This is the Fried Liver Attack.
+Q Choose the safer reply.
+S Na5
+H Attack the bishop instead of recapturing.
+W ...Na5 hits the bishop and accepts a pawn down for quick development. It is the main line for a reason.
+B r1bqkb1r/ppp2ppp/2n5/3np1N1/2B5/8/PPPP1PPP/RNBQK2R w KQkq - 0 6
+Q Suppose Black did take on d5 with the knight. Show the attack.
+S Nxf7 Kxf7 Qf3+ Ke6 Nc3
+H Sacrifice, check, then add another attacker.
+W The knight on d5 is pinned, and White adds Nc3, then d4 and castling. Black is a piece up, with a king that will be hunted for twenty moves.
+R If f7 is attacked twice, close the bishop's diagonal first.
+
+== att-lift | Rook lifts and bringing reserves | 3 | 8
+why: Rooks behind their pawns do not attack. A lift to the third rank puts them in the game.
+themes: kingsideAttack
+tags: positional
+books: Jacob Aagaard, Attacking Manual 1; Aron Nimzowitsch, My System
+B r2q1rk1/pb2bppp/1p2pn2/8/3P4/P1NB4/1P2QPPP/R1B1R1K1 w - - 0 14
+A e1e3 e3g3 e3h3
+T A rook goes from e1 to e3 and then to g3 or h3. It crosses in front of its own pawns, so no pawn has to move. In positions with an isolated pawn on d4 this is a standard way to add an attacker.
+M When is a rook lift a bad idea? | When the rook can be attacked by minor pieces on the third rank, or is needed on its file | When you have castled short | When queens are on
+W Check the diagonals from b7, b8 and c5 to the third rank before you lift.
+R If your attack needs one more piece, look at the rook that has not moved.
+
+== att-defenders | Trading off the key defender | 4 | 8
+why: Attack does not mean avoiding trades. Remove the one piece that holds the king's position together.
+themes: capturingDefender, kingsideAttack
+tags: missed_material
+books: Mark Dvoretsky, Secrets of Positional Play; Jacob Aagaard, Attacking Manual 1
+B r1bq1rk1/pp2ppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/R3KB1R w KQ - 0 9
+A e3h6 h6g7r
+T The bishop on g7 protects every dark square around the black king. After Bh6 and Bxg7 those squares become entry points for the queen. Trading one piece makes the other attackers stronger.
+M In the castled position, which piece is usually the most important defender? | The knight on f6 | The rook on a8 | The queen
+W The knight on f6 guards h7, g8 and h5. Chase it with e5 or g4-g5, or trade it with Bg5 and Bxf6 or Nd5.
+R Name the best defender. Trade it, chase it or block it.
+
+== att-sacs | Typical sacrifices: Nd5, Bxh6, Rxf6, Nf5 | 4 | 11
+why: Most brilliant attacks repeat a handful of ideas. Know them and you will start seeing them.
+themes: sacrifice, kingsideAttack
+tags: missed_mate, missed_material
+books: Rudolf Spielmann, The Art of Sacrifice in Chess; Jacob Aagaard, Attacking Manual 2; Mikhail Tal, The Life and Games of Mikhail Tal
+B r1b2rk1/1pq1bpp1/p1nppn1p/6B1/3NP2P/2N5/PPPQ1PP1/2KR1B1R w - - 0 12
+A h4g5 h1h8
+T White left the bishop on g5, protected by the h-pawn. If Black takes, hxg5 opens the h-file toward the king and attacks the knight. The bishop is offered for a file.
+T Four ideas come back all the time. Bxh6 opens the g-file or strips the king. Nf5 against a king with ...exf5 leaves the e-file and the diagonal open. Nd5 against the Sicilian opens the e-file against a king in the centre. Rxf6 removes the main defender.
+M How do you judge a sacrifice you cannot calculate to the end? | Count attackers, open lines and their safe replies, and check that I keep a draw at worst | Trust the beauty | Never play it
+W Tal and Spielmann called these real sacrifices. A perpetual check in reserve makes the risk small.
+R Learn the four ideas. Look for them when their king has lost a pawn or a knight.
+
+== att-centre-king | The king in the middle | 3 | 10
+why: More short games are won against an uncastled king than in any other way. The method is always the same: open a file before he gets away.
+themes: exposedKing, attackingF2F7, sacrifice
+tags: allowed_king_attack, missed_material
+books: Vladimir Vukovic, The Art of Attack in Chess; Mikhail Tal and Iakov Damsky, Attack with Mikhail Tal
+B start
+L e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5
+A c4f7 b3b7 g5f6
+T This is Morphy's Opera Game from 1858, and it is still the best lesson on this topic. Count the pieces that are in play. White has a queen, two bishops and a knight, and can castle on the next move. Black has a queen on e7 that blocks her own bishop, and a knight. The black king needs at least three moves to castle.
+T From this follow two things. First: White must hurry, because in three moves this advantage is gone. Second: White may give material. If Black's rook on h8 and his bishop on f8 do not take part, White plays with more pieces even after a sacrifice.
+L b5
+Q Black tries to win time by attacking the bishop. What does Morphy do?
+S Nxb5 cxb5 Bxb5+
+O Be2: White is still better. But Black gets the time that he needed.
+O Bxf7+: The queen takes back, and you have no more pieces near the king.
+H Do not lose time. Open lines towards e8.
+W Two pawns for the knight, and more important, the king is caught. The check on b5 comes with tempo, and the d-file opens.
+L Nbd7
+Q Next comes the last piece. How does White bring a rook with tempo?
+S O-O-O Rd8 Rxd7
+H One move that develops a rook to an open file.
+W Castling puts the rook on d1 against the pinned knight. Then the rook gives itself for the knight, so that the other rook can take its place. Every white piece takes part, and Black's kingside sleeps.
+L Rxd7 Rd1 Qe6
+Q Finish it like Morphy.
+S Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#
+H Which piece guards d8, and how do you pull it away?
+W The knight on d7 is the last guard. The queen pulls it to b8, and rook and bishop give mate.
+M What was Black's decisive mistake in the opening? | He spent moves on trades and queen moves and did not castle | He lost the e-pawn | He opened with ...e5
+W ...Bg4 and ...Bxf3 brought White's queen into play for free. Every move in the opening should bring one of your pieces out, not one of his.
+R King in the centre: open a file immediately, even at the price of a piece.
+R Bring every new piece with a threat.
+R Count the pieces that play, not the pieces on the board.
+
+== att-dark-squares | When the fianchetto bishop is gone | 3 | 9
+why: Many players castle behind a bishop on g7. If that bishop disappears, the squares f6 and h6 are open to everything.
+themes: kingsideAttack, mateIn1
+tags: allowed_king_attack, missed_mate
+books: Vladimir Vukovic, The Art of Attack in Chess; Georges Renaud and Victor Kahn, The Art of Checkmate
+B 6k1/5p1p/5BpQ/8/8/8/5PPP/6K1 w - - 0 1
+A h6g7
+T A pawn on g6 needs the bishop on g7. Without it, two holes remain: f6 and h6. A bishop or pawn on f6 and a queen on h6 are mate. This is the picture everything here aims for.
+Q Execute it.
+S Qg7#
+H The bishop on f6 protects one square next to the king.
+W It works in the same way with a pawn on f6 instead of the bishop.
+B start
+L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O Bd7 h4
+A d2h6 e3h6 h4h5
+T In the Dragon White plays for this from move six. Queen on d2 and bishop on e3 stand in line. The plan is Bh6, trade the g7 bishop, then h5 and open the h-file. Then the knight comes to d5 to remove the last guard on f6. Fischer once described it as: pry open the h-file, sacrifice, mate.
+M Why does White want to trade the bishop on g7, although it takes time? | It guards f6 and h6, and it also attacks White's own king on the long diagonal | Because Black's bishop is worth more points | To win the h-pawn
+W One trade removes the defender and the attacker. When you see a piece that does two jobs, trade that one.
+T As the defender you know now what to do. Keep the bishop: if White plays Bh6, answer ...Bh8 when the rook can afford it. And do not wait. In positions with castling on opposite sides the counterattack is the defence.
+B r4rk1/pp1bpp1p/3p2pB/8/8/2q2P2/PPPQ2PP/2KR3R w - - 0 1
+M Your queen on d2 is attacked and yours attacks c3. Black's bishop on g7 is gone. What do you check first? | Whether the trade on c3 helps you, or whether you can keep queens for the attack | Whether the h-pawn hangs | How to move the king
+W Without queens there is no attack on dark squares. If you want to mate, keep the queens. If you have the better structure, trade them.
+R A pawn on g6 without the bishop on g7 means holes on f6 and h6.
+R Bishop or pawn to f6, queen to h6: learn this picture by heart.
+R As the defender, do not give up the g7 bishop for a rook without thinking twice.
+
+== att-pawn-storm | The pawn storm | 3 | 9
+why: Pawns open lines for the pieces behind them. Here is when it works and how many moves you need.
+themes: kingsideAttack, advancedPawn
+tags: positional, allowed_king_attack
+books: Vladimir Vukovic, The Art of Attack in Chess; Jacob Aagaard, The Attacking Manual 1
+B start
+L e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 Be7 Qd2 O-O O-O-O Nc6 g4
+A g4g5 h2h4 g5g6
+T The English Attack. White has castled long and sends the g- and h-pawns. Three conditions must be met for a pawn storm. Your own king is not behind those pawns. The centre is closed or firmly in your hand. And there is a point of contact, so that a line opens when the pawns arrive.
+M What happens if you start a pawn storm while the centre can be opened? | Your opponent breaks in the centre and your king and your pawns are both loose | Nothing, wings and centre are separate | Your attack becomes faster
+W The old rule: an attack on the wing is answered in the centre. In this position Black plays for ...d5. If it works, White's pawns are only weak.
+T The contact point makes it fast or slow. If Black has moved the h- or g-pawn, there is something to hit: a pawn on h6 allows g5 and opens a file at once. A pawn on g6 allows h5. Pawns on f7, g7 and h7 give no contact. White has to come all the way to g6 or h6. So: do not move pawns in front of your king without a reason.
+M Black has castled short and his pawns are on f7, g7 and h6. Which storm is fastest? | g4-g5, because it hits h6 | h4-h5 | f4-f5
+W The pawn on h6 is the hook. When g5 comes, the g- or h-file opens, whatever he answers.
+B r1b2rk1/1pq1bppp/p1nppn2/6P1/3NP3/2N1BP2/PPPQ3P/2KR1B1R b - - 0 11
+T Count like this. How many moves until my file is open? Here: h4, h5, g6, then a trade. That is four. Black: ...b5, ...b4, chasing the knight, then a break on the c-file. If you are a move behind, one of your moves must be a threat. That is why pawns that attack a knight on their way are the fastest pawns.
+M What makes g4-g5 particularly good in this structure? | It drives the f6 knight, which guards h7 and d5 | It protects f3 | It prevents castling
+W The knight on f6 is the best defender. A pawn move that chases it costs no time.
+R Storm only when the centre is stable and your king stands on the other side.
+R Look for the hook: a pawn on h6 or g6 tells you which pawn to push.
+R Count moves for both sides before you start.
+
+== att-prepare | From pressure to attack: when to strike | 4 | 9
+why: The most common attacking mistake is to sacrifice one move too early. Learn to see when everything is ready.
+themes: kingsideAttack, quietMove
+tags: positional, rushed
+books: Jacob Aagaard, The Attacking Manual 1; Rudolf Spielmann, The Art of Sacrifice in Chess
+B start
+L d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4
+A d1f3 f3h3 h2h4 e5g4
+T This is a set-up from your London. White has a knight on e5, a bishop on d3 and the pawn on f4 that holds everything. Three pieces look at the kingside. Is it time to strike? Not yet. The queen is on d1 and the rook on h1. Spielmann said that every piece you bring before a sacrifice makes it twice as strong.
+M Which piece comes next? | The queen, via f3 to h3 or g4 | The rook to c1 | The a-pawn
+W With the queen on h3 the bishop on d3 threatens h7. Now every black move has to consider it.
+T When is the moment? When three things are true. All pieces that can take part without great effort are there. The opponent has no useful move that improves his defence, or he is just about to make one. And you have calculated the first three moves of the attack. If one is missing, bring something else.
+T There is also the opposite mistake: to wait for ever. If your opponent brings a defender next move, compare. Does your next move bring more than his? If so, wait. If not, act now or change the plan.
+M Black can play ...Ne4 next move, which closes the diagonal of your bishop. You are nearly ready. What do you do? | Prevent it or strike before it, whatever the calculation says | Ignore it, attacks play themselves | Move the king
+W One move by the defender may be worth more than two of yours. So ask before every quiet move in the attack: what is his best move, and does it stop me?
+T Another tool is the double purpose. A move that attacks on the kingside and also protects something in the centre costs the defender twice. The queen on f3 is such a piece: she looks at the king and holds e4.
+R Bring all pieces first, then sacrifice.
+R Before every quiet attacking move, look for the defender's best move.
+R The attack is ripe when you cannot improve it and he can.
+
+== att-end | Finishing: converting an attack | 3 | 8
+why: Attacks often end in a better ending or an extra pawn, not in mate. Players who insist on mate throw those games away.
+themes: advantage, crushing, mateIn2
+tags: was_winning, rushed
+books: Jacob Aagaard, The Attacking Manual 2; John Nunn, Understanding Chess Move by Move
+B 5rk1/5ppp/8/6N1/7Q/8/q4PPP/6K1 w - - 0 1
+A h4h7
+T Threatening mate is the best way to win something else. Black has to defend h7 and will have to weaken himself for that. When you attack, keep one eye on pieces that stand loose far away.
+Q Here you do have a forced win. Go.
+S Qxh7#
+H The knight protects the square.
+W Check for mate in one before anything else. Even strong players have overlooked it when they were looking for something beautiful.
+B 6k1/5p2/6p1/8/8/6Q1/q4PPP/6K1 w - - 0 1
+T Now a position where there is nothing direct. White has a queen against a queen and a pawn more. Do not try to give mate with a queen alone. Trade queens if you can or push the extra pawn. The attack brought you the pawn. It is done.
+Q Which check forces matters?
+S Qb8+ Kg7 Qe5+
+H Give checks that bring the queen to a central square.
+W The queen in the centre covers your king and supports the pawns. Now you can push the h-pawn or make a window for the king without fear.
+M Your attack has run out, you are a pawn up, and all your pieces are on the kingside. What now? | Bring them back to normal squares, trade, and play the ending | Sacrifice another piece | Offer a draw
+W Change of plan is a skill. The most dangerous moment of an attack is when it is over and you don't notice.
+R A mate threat is a tool to win material.
+R When the attack is finished, regroup before you do anything else.
+R Before you search for beauty, check for mate in one.

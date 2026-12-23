@@ -1,0 +1,210 @@
+/* One quiet system for every Coach screen: flat surfaces, one accent, generous spacing. */
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 24px 0;
+  border-bottom: 1px solid var(--mantine-color-default-border);
+}
+
+.navItem {
+  padding: 8px 14px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--mantine-color-dimmed);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 120ms ease;
+}
+.navItem:hover {
+  color: var(--mantine-color-text);
+}
+.navItem:focus-visible,
+.tile:focus-visible,
+.row:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+.navItem[data-active] {
+  color: var(--mantine-color-text);
+  border-bottom-color: var(--mantine-primary-color-filled);
+}
+
+.body {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+  /* Everything above and below a full-size board, so the whole board stays in view. */
+  --board-chrome: 330px;
+}
+.body :global(.mantine-Badge-label) {
+  text-transform: none;
+}
+
+.surface {
+  background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tile {
+  composes: surface;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: left;
+  transition:
+    border-color 120ms ease,
+    transform 120ms ease;
+}
+.tile:hover {
+  border-color: var(--mantine-color-dimmed);
+  transform: translateY(-1px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: 8px;
+}
+.row:hover {
+  background: var(--mantine-color-default-hover);
+}
+.row[data-active] {
+  background: var(--mantine-primary-color-light);
+}
+
+.list {
+  composes: surface;
+  padding: 6px;
+}
+
+.spine {
+  width: 4px;
+  align-self: stretch;
+  border-radius: 2px;
+  flex: none;
+}
+
+/* Board on the left, words on the right; stacked on narrow windows. */
+.study {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+/* A game review has its graph above the board. */
+.underGraph {
+  --board-chrome: 425px;
+}
+.side {
+  flex: 1;
+  min-width: 300px;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .study {
+    flex-direction: column;
+  }
+  .side {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.prose {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 8px;
+  font-size: 15px;
+}
+.option:hover:not([data-locked]) {
+  border-color: var(--mantine-primary-color-filled);
+}
+.option[data-state="right"] {
+  border-color: var(--mantine-color-teal-6);
+  background: var(--mantine-color-teal-light);
+}
+.option[data-state="wrong"] {
+  border-color: var(--mantine-color-red-6);
+  background: var(--mantine-color-red-light);
+}
+
+.moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.move {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.move:hover {
+  background: var(--mantine-color-default-hover);
+}
+.move[data-active] {
+  background: var(--mantine-primary-color-light);
+  font-weight: 600;
+}
+.moveNo {
+  color: var(--mantine-color-dimmed);
+  font-size: 13px;
+  padding: 3px 0 0 6px;
+}
+
+.steps {
+  display: flex;
+  gap: 3px;
+}
+.stepDot {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--mantine-color-default-border);
+}
+.stepDot[data-state="done"] {
+  background: var(--mantine-primary-color-filled);
+}
+.stepDot[data-state="clean"] {
+  background: var(--mantine-color-teal-6);
+}
+.stepDot[data-state="helped"] {
+  background: var(--mantine-color-yellow-6);
+}
+.stepDot[data-state="now"] {
+  background: var(--mantine-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .navItem {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}

@@ -15,7 +15,11 @@ use std::path::{Path, PathBuf};
 use serde_json::{json, Map, Value};
 
 use super::{
-    claude_code, features::explain_facts, msg, store::tc_bucket, store::Store, Mistake,
+    claude_code,
+    features::{
+        explain_facts, move_to_san, move_to_uci, parse_fen, parse_uci, role_name, to_cp, uci_line_to_san, EvalLine,
+    },
+    msg, store::tc_bucket, store::Store, Mistake,
     TResult, TrainingError, TrainingStats,
 };
 
@@ -290,6 +294,139 @@ pub async fn explain_mistake(backend: &Backend, store_path: &Path, mistake_id: i
     Ok(text.to_string())
 }
 
+/// Candidate moves named in a question ("why not Nxe5?"), as UCI, in the order they appear.
+pub fn moves_in_text(fen: &str, text: &str) -> Vec<String> {
+    use shakmaty::san::SanPlus;
+    let Some(pos) = parse_fen(fen) else { return vec![] };
+    let mut out: Vec<String> = Vec::new();
+    for word in text.split(|c: char| c.is_whitespace() || ",;?!()\"'".contains(c)) {
+        // "12.Nf3" and "12...Nf6" carry the move number in front.
+        let word = word.trim_end_matches('.');
+        let w = word.rsplit('.').next().unwrap_or(word);
+        // Zeros are a common way to write castling.
+        let w = if w.starts_with("0-0") { w.replace('0', "O") } else { w.to_string() };
+        let Ok(san) = w.parse::<SanPlus>() else { continue };
+        if let Ok(m) = san.san.to_move(&pos) {
+            let u = move_to_uci(&m);
+            if !out.contains(&u) {
+                out.push(u);
+            }
+        }
+    }
+    out.truncate(3);
+    out
+}
+
+const ASK_SYSTEM: &str = "You are the player's chess coach, talking about one position from their own \
+game or lesson. Answer their question directly in plain, friendly words for an improving club \
+player; say the idea first and then the moves that prove it. You are given the pieces on the board, \
+engine lines and facts computed from the board. Use ONLY those lines, pieces and facts for \
+anything concrete: never invent a move, a square, a threat or an evaluation. General chess \
+principles are fine. If the question needs something the data doesn't show, say so in one sentence \
+and suggest a move to try on the board. Evaluations are in pawns from the player's side: plus is \
+good for them. SAN as given. Under 130 words, plain text, no headings, no lists, no markdown.";
+
+/// Everything the coach may talk about, already checked by the engine.
+pub struct AskMaterial {
+    /// Best lines from the position, best first (scores from the side to move).
+    pub lines: Vec<EvalLine>,
+    /// Moves the question is about: UCI and the engine's lines after them.
+    pub tried: Vec<(String, Vec<EvalLine>)>,
+}
+
+/// The board in words: models read a piece list more reliably than a FEN.
+fn piece_list(pos: &shakmaty::Chess, color: shakmaty::Color) -> String {
+    use shakmaty::Position;
+    let b = pos.board();
+    let mut by_role: Vec<String> = Vec::new();
+    for role in [
+        shakmaty::Role::King,
+        shakmaty::Role::Queen,
+        shakmaty::Role::Rook,
+        shakmaty::Role::Bishop,
+        shakmaty::Role::Knight,
+        shakmaty::Role::Pawn,
+    ] {
+        let sq: Vec<String> =
+            (b.by_color(color) & b.by_role(role)).into_iter().map(|s| s.to_string()).collect();
+        if !sq.is_empty() {
+            by_role.push(format!("{} {}", role_name(role), sq.join(" ")));
+        }
+    }
+    by_role.join("; ")
+}
+
+/// The JSON sent with a question. Split from `ask` so it can be tested without a model.
+pub fn ask_brief(req: &super::AskRequest, material: &AskMaterial) -> TResult<Value> {
+    use shakmaty::{Color, Position};
+    let Some(pos) = parse_fen(&req.fen) else {
+        return msg("invalid position");
+    };
+    let you = if req.side == "black" { Color::Black } else { Color::White };
+    let to_you = if pos.turn() == you { 1 } else { -1 };
+    let line = |p: &shakmaty::Chess, l: &EvalLine, sign: i32| {
+        json!({ "eval": pawns(to_cp(l.score) * sign), "line": uci_line_to_san(p, &l.pv, 8).join(" ") })
+    };
+    let mut tried = Vec::new();
+    for (u, lines) in &material.tried {
+        let Some(m) = parse_uci(&pos, u) else { continue };
+        let mut after = pos.clone();
+        after.play_unchecked(m);
+        let best: &[String] = material.lines.first().map(|l| l.pv.as_slice()).unwrap_or(&[]);
+        let reply: &[String] = lines.first().map(|l| l.pv.as_slice()).unwrap_or(&[]);
+        let mut facts = super::review::describe_move(&pos, u, 20);
+        let mut f = explain_facts(&req.fen, u, best, reply);
+        if pos.turn() != you {
+            f = f.iter().map(|x| super::review::from_other_side(x)).collect();
+        }
+        facts.extend(f);
+        let mut o = json!({
+            "move": move_to_san(&pos, &m),
+            "is_best": best.first() == Some(u),
+            "facts": facts,
+        });
+        if let Some(l) = lines.first() {
+            o["reply"] = line(&after, l, -to_you);
+        }
+        if req.played_uci.as_ref() == Some(u) {
+            o["played_in_game"] = json!(true);
+        }
+        tried.push(o);
+    }
+    let from = req.moves_before.len().saturating_sub(16);
+    let turns = &req.history[req.history.len().saturating_sub(3)..];
+    Ok(json!({
+        "player": req.side,
+        "to_move": if pos.turn() == Color::White { "white" } else { "black" },
+        "white_pieces": piece_list(&pos, Color::White),
+        "black_pieces": piece_list(&pos, Color::Black),
+        "last_moves": req.moves_before[from..].join(" "),
+        "engine_lines": material.lines.iter().map(|l| line(&pos, l, to_you)).collect::<Vec<_>>(),
+        "best_move_does": material.lines.first().and_then(|l| l.pv.first())
+            .map(|u| super::review::describe_move(&pos, u, 20)).unwrap_or_default(),
+        "moves_in_question": tried,
+        "earlier": turns.iter().map(|t| json!([t.question, t.answer])).collect::<Vec<_>>(),
+        "question": req.question.chars().take(600).collect::<String>(),
+    }))
+}
+
+/// Answer a question about a position.
+pub async fn ask(
+    backend: &Backend,
+    store_path: &Path,
+    req: &super::AskRequest,
+    material: &AskMaterial,
+) -> TResult<String> {
+    let user = ask_brief(req, material)?.to_string();
+    let (text, i, o) = backend.complete(ASK_SYSTEM, &user, 600).await?;
+    log_usage(store_path, "ask", backend, i, o);
+    let text = text.trim();
+    if text.is_empty() {
+        return msg("Empty answer from Claude.");
+    }
+    Ok(text.to_string())
+}
+
 /// Schema the insight answer must follow (API: forced tool call; Claude Code: JSON in text).
 fn insight_schema() -> Value {
     let tag_names: Vec<&str> = TAG_GLOSSARY.iter().map(|(k, _)| *k).collect();
@@ -534,5 +671,47 @@ mod tests {
     #[test]
     fn line_truncation() {
         assert_eq!(first_plies("a b c d e f g h", 3), "a b c");
+    }
+}
+
+#[cfg(test)]
+mod ask_tests {
+    use super::*;
+    use crate::training::{features::EngineScore, AskRequest};
+
+    const FEN: &str = "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2";
+
+    #[test]
+    fn finds_legal_moves_in_a_question() {
+        assert_eq!(moves_in_text(FEN, "Why not 2...Nc6, or Qg5? What about Nxe5 and a plan?"), vec!["b8c6", "d8g5"]);
+        assert_eq!(moves_in_text("4k3/8/8/8/8/8/8/4K2R w K - 0 1", "can I 0-0 here"), vec!["e1g1"]);
+        assert!(moves_in_text(FEN, "what is the plan").is_empty());
+    }
+
+    #[test]
+    fn brief_holds_checked_facts_from_the_players_side() {
+        let l = |cp: i32, pv: &[&str]| EvalLine {
+            score: EngineScore::Cp(cp),
+            pv: pv.iter().map(|s| s.to_string()).collect(),
+        };
+        let req = AskRequest {
+            fen: FEN.into(),
+            side: "white".into(),
+            question: "Why is Qg5 bad?".into(),
+            played_uci: Some("d8g5".into()),
+            ..Default::default()
+        };
+        let m = AskMaterial {
+            lines: vec![l(-30, &["b8c6"])],
+            tried: vec![("d8g5".into(), vec![l(900, &["f3g5"])])],
+        };
+        let v = ask_brief(&req, &m).unwrap();
+        assert_eq!(v["engine_lines"][0]["eval"], "+0.3");
+        let q = &v["moves_in_question"][0];
+        assert_eq!(q["move"], "Qg5");
+        assert_eq!(q["reply"]["eval"], "+9.0");
+        assert_eq!(q["played_in_game"], true);
+        assert!(q["facts"].to_string().contains("captures their queen on g5"), "{}", q["facts"]);
+        assert!(v["white_pieces"].as_str().unwrap().contains("knight b1 f3"));
     }
 }

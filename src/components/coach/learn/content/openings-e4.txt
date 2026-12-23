@@ -1,0 +1,318 @@
+// Openings after 1.e4. Format: see openings.ts
+== italian | Italian Game | w | 1.e4 e5 | C50 | 1
+main: e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3 h6 Nbd2 Re8 Nf1 Be6
+idea: White aims at f7 and prepares d4 with c3. The modern slow version (d3) keeps the tension and plays a manoeuvring game like the Spanish, with less theory.
+plan: Nbd2-f1-g3, h3, then d4 or Nf5. a4 gains space and gives the bishop a home on a2.
+them: ...a6 and ...Ba7 save the bishop from d4, then ...Be6 trades yours. The equalising break is ...d5.
+var: Giuoco Piano centre | e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 | White takes the centre at once. Black hits back with ...d5 and White plays with an isolated pawn.
+var: Evans Gambit | e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O | A pawn for time and an open centre. Black should return material rather than hold everything.
+trap: e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2 Nf3# | Blackburne's trap. Do not grab e5: play Nxd4 or c3 and you are better.
+books: Jan Pinski, Italian Game and Evans Gambit
+
+== two-knights | Two Knights Defence | b | 1.e4 e5 | C55 | 2
+main: e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4 Ne5 Bd6
+idea: Black attacks e4 at once and invites Ng5. In return for a pawn Black gets fast development and pushes White's pieces back.
+plan: ...e4 and ...Bd6 with gain of time, castle short, use the open b- and e-files.
+them: White keeps the extra pawn, plays d4 or f4 and tries to finish development.
+var: Quiet 4.d3 | e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Bc5 O-O d6 c3 a6 | The most common choice today. It becomes an Italian.
+var: Fritz Variation | e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nd4 c3 b5 Bf1 Nxd5 | A sharp alternative to ...Na5.
+trap: e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7 Kxf7 Qf3+ Ke6 Nc3 | The Fried Liver. That is why Black plays ...Na5 instead of taking on d5.
+books: Yakov Estrin, The Two Knights Defence; Jan Pinski, The Two Knights Defence
+
+== ruy-lopez | Ruy Lopez (Spanish) | w | 1.e4 e5 | C60 | 3
+main: e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7
+idea: White presses the knight that protects e5 and builds slowly toward d4. It is the richest opening after 1.e4 e5 and teaches manoeuvring better than any other.
+plan: Nbd2-f1-g3, keep the d4 pawn, play on the kingside or gain space with d5. a4 tests the queenside.
+them: Black gains space with ...b5 and ...c5, holds e5, and looks for ...d5.
+var: Berlin Defence | e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 | An early ending. Black has the bishop pair and a king that is safer than it looks.
+var: Exchange Variation | e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1 | White gives the bishop for a healthy kingside majority.
+var: Open Spanish | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 | Active pieces for Black, weak dark squares in return.
+var: Marshall Attack | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 | A pawn for a lasting attack. White players often avoid it with a4 or h3.
+trap: e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4 c5 Qd5 Be6 Qc6+ Bd7 Qd5 c4 | Noah's Ark. Do not recapture on d4 with the queen: play c3 or Bd5.
+books: Andrew Greet, Play the Ruy Lopez; Victor Bologan, Bologan's Ruy Lopez for Black
+
+== scotch | Scotch Game | w | 1.e4 e5 | C45 | 2
+main: e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4 Ba6 b3
+idea: White opens the centre at once and avoids the long Spanish theory. Kasparov made it respectable at the top.
+plan: Use the space from e5, develop with b3 and Bb2, castle and press the c-pawns.
+them: Black has active pieces and attacks the e5 pawn. ...Bc5 and ...Qf6 are the other natural set-up.
+var: 4...Bc5 | e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4 | Both sides fight for d4.
+var: Scotch Gambit | e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5 d5 Bb5 Ne4 Nxd4 | Development first, the pawn later.
+trap: e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Qh4 Nb5 Qxe4+ Be2 | Black grabs a pawn early. White threatens Nxc7+ and leads in development.
+books: Yelena Dembo and Richard Palliser, The Scotch Game
+
+== four-knights | Four Knights Game | w | 1.e4 e5 | C47 | 2
+main: e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Bb4 O-O O-O d3 d6 Bg5 Bxc3 bxc3 Qe7 Re1 Nd8 d4
+idea: Everything develops to natural squares. It looks quiet, and the symmetry breaks as soon as one side pins.
+plan: Bg5, then d4 and pressure in the centre.
+them: Black can copy for a few moves, then must break the symmetry with ...Bxc3 and ...Qe7.
+var: Scotch Four Knights | e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O | Open and simple to play for both sides.
+var: Rubinstein's 4...Nd4 | e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Ba4 Bc5 Nxe5 O-O | Black offers a pawn for activity.
+books: Andrey Obodchuk, The Four Knights Game
+
+== petrov | Petrov Defence | b | 1.e4 e5 | C42 | 2
+main: e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 d4 d5 Bd3 Nc6 O-O Be7 c4 Nb4 Be2 O-O
+idea: Black attacks e4 instead of defending e5. The result is a symmetrical, solid position where Black is rarely in danger.
+plan: Hold the knight on e4, develop, and use ...Nb4 against White's bishop.
+them: White attacks the knight with c4 and Re1.
+var: 5.Nc3 | e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Nc3 Nxc3 dxc3 Be7 Be3 O-O Qd2 | White castles long and attacks.
+var: 3.d4 | e4 e5 Nf3 Nf6 d4 Nxe4 Bd3 d5 Nxe5 Nd7 Nxd7 Bxd7 O-O | Active play for both.
+trap: e4 e5 Nf3 Nf6 Nxe5 Nxe4 Qe2 Nf6 Nc6+ | Never take on e4 before ...d6. The discovered check wins the queen.
+books: Artur Yusupov, The Petroff Defence; Konstantin Sakaev, The Petroff: an Expert Repertoire for Black
+
+== philidor | Philidor Defence | b | 1.e4 e5 | C41 | 2
+main: e4 e5 Nf3 d6 d4 Nf6 Nc3 Nbd7 Bc4 Be7 O-O O-O Re1 c6 a4 b6
+idea: A solid shell. Black holds e5 with pawns and pieces and waits with a safe king.
+plan: ...c6, ...b6, ...Bb7 and ...a6 with ...b5, or the break ...d5 when it works.
+them: White has more space and plays on both wings.
+var: Exchange line | e4 e5 Nf3 d6 d4 exd4 Nxd4 Nf6 Nc3 Be7 Bf4 O-O Qd2 | Black gives up the centre and plays against e4.
+trap: e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 | The Opera Game. An early ...Bg4 costs time and drops b7 or f7.
+books: Christian Bauer, The Philidor Files
+
+== kings-gambit | King's Gambit | w | 1.e4 e5 | C30 | 3
+main: e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4 Nh5 O-O
+idea: White gives the f-pawn to open the f-file and take the centre with d4. Exciting, and risky for both kings.
+plan: Nf3 to stop ...Qh4+, d4, Bc4, and pressure on f7.
+them: Black holds the pawn with ...g5 or returns it with ...d5 for easy development.
+var: Modern Defence | e4 e5 f4 exf4 Nf3 d5 exd5 Nf6 Bc4 Nxd5 O-O Be7 | Simple and sound for Black.
+var: Classical Declined | e4 e5 f4 Bc5 Nf3 d6 c3 Nf6 d4 exd4 cxd4 Bb4+ | The bishop stops White from castling.
+var: Falkbeer | e4 e5 f4 d5 exd5 exf4 Nf3 Nf6 Bc4 Nxd5 | Black counters in the centre.
+trap: e4 e5 f4 Bc5 fxe5 Qh4+ g3 Qxe4+ | Do not take on e5 against ...Bc5. The rook on h1 falls.
+books: John Shaw, The King's Gambit; Joe Gallagher, Winning with the King's Gambit
+
+== vienna | Vienna Game | w | 1.e4 e5 | C25 | 2
+main: e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3 f5 exf6 Bxf6 O-O
+idea: White develops first and plays f4 with better control of the centre than in the King's Gambit.
+plan: f4, Nf3, d4, Bd3 and use the f-file.
+them: ...d5 at once is the antidote. Without it White gets a free attack.
+var: Quiet with g3 | e4 e5 Nc3 Nf6 g3 d5 exd5 Nxd5 Bg2 Nxc3 bxc3 Bd6 Nf3 O-O O-O | Long diagonal and an open b-file.
+var: 3.Bc4 | e4 e5 Nc3 Nf6 Bc4 Nxe4 Qh5 Nd6 Bb3 Nc6 Nb5 g6 Qf3 f5 | Wild. Black must know the way.
+trap: e4 e5 Nc3 Nf6 f4 exf4 e5 Qe7 Qe2 Ng8 Nf3 d6 Nd5 | If Black takes on f4, the knight has to go home.
+books: Vladimir Barsky and others, The Vienna Game
+
+== bishops-opening | Bishop's Opening | w | 1.e4 e5 | C23 | 1
+main: e4 e5 Bc4 Nf6 d3 Nc6 Nf3 Bc5 c3 d6 O-O O-O Re1 a6 Bb3 Ba7
+idea: A move order trick. White reaches Italian positions and avoids the Petrov and the sharp Two Knights.
+plan: As in the slow Italian: c3, Nbd2-f1-g3, h3, d4.
+them: ...c6 and ...d5 if White is slow.
+var: 3...c6 | e4 e5 Bc4 Nf6 d3 c6 Nf3 d5 Bb3 Bd6 Nc3 | Black takes the centre and White presses it.
+books: Gary Lane, The Bishop's Opening Explained
+
+== center-danish | Centre Game and Danish Gambit | w | 1.e4 e5 | C21 | 2
+main: e4 e5 d4 exd4 c3 dxc3 Bc4 cxb2 Bxb2 d5 Bxd5 Nf6 Bxf7+ Kxf7 Qxd8 Bb4+ Qd2 Bxd2+ Nxd2
+idea: Two pawns for two open diagonals. With best play Black gives material back and reaches an equal ending.
+plan: Quick development, Qb3 and pressure on f7.
+them: ...d5 is the key move. Greedy defence is dangerous.
+var: Centre Game | e4 e5 d4 exd4 Qxd4 Nc6 Qe3 Nf6 Nc3 Bb4 Bd2 O-O O-O-O Re8 | White castles long. Black gets fast pressure on e4.
+books: Karsten Mueller and Martin Voigt, Danish Dynamite
+
+== ponziani | Ponziani Opening | w | 1.e4 e5 | C44 | 2
+main: e4 e5 Nf3 Nc6 c3 Nf6 d4 Nxe4 d5 Ne7 Nxe5 Ng6 Nxg6 hxg6 Qe2
+idea: White prepares d4 at once. It is rare, so many opponents do not know what to do.
+plan: Take the centre, use Qe2 on the e-file.
+them: ...Nf6 and ...d5 are both good.
+var: 3...d5 | e4 e5 Nf3 Nc6 c3 d5 Qa4 Nf6 Nxe5 Bd6 Nxc6 bxc6 d3 | Black gives a pawn for quick development. Sharp and roughly equal.
+books: Dave Taylor and Keith Hayward, Play the Ponziani
+
+== elephant-latvian | Elephant and Latvian Gambits | b | 1.e4 e5 | C40 | 2
+main: e4 e5 Nf3 f5 Nxe5 Qf6 d4 d6 Nc4 fxe4 Nc3 Qg6 f3 exf3 Qxf3
+idea: Black attacks the centre on move two. Both gambits are doubtful with best play. They score in fast games because few people know the refutation.
+plan: Fast pieces and the half-open f-file.
+them: White takes on e5 and develops. Accept the pawn and return it if needed.
+var: Elephant Gambit | e4 e5 Nf3 d5 exd5 e4 Qe2 Nf6 d3 Qxd5 Nbd2 Be7 dxe4 | White keeps an extra pawn with care.
+books: Tony Kosten, The Latvian Gambit Lives!
+
+== sicilian-open | Open Sicilian: what it is about | w | 1.e4 c5 | B50 | 2
+main: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Be3 Be6
+idea: Black trades a wing pawn for a centre pawn. White gets time and space, Black gets the half-open c-file and a central majority. Every Sicilian grows from this trade.
+plan: Use the lead in development: attack on the kingside, or occupy d5.
+them: Pressure on the c-file, ...b5, and the freeing break ...d5. If Black gets ...d5 in for free, he is usually fine.
+var: With opposite castling | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e6 f3 Be7 Qd2 O-O O-O-O Nc6 g4 | The English Attack. A pure race.
+trap: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 b5 e5 dxe5 fxe5 Qc7 | Polugaevsky's line. The knight looks lost, but ...Qc7 and ...Qxe5+ saves it.
+books: John Emms, Starting Out: The Sicilian; Mauricio Flores Rios, Chess Structures
+
+== najdorf | Sicilian Najdorf | b | 1.e4 c5 | B90 | 4
+main: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5
+idea: ...a6 keeps b5 under control and hides Black's intentions. It is the choice of Fischer and Kasparov, and it needs study.
+plan: ...e5 or ...e6, ...b5-b4, ...Nbd7-b6-c4 and pressure on the c-file.
+them: White chooses between a race (Be3, f3, g4), quick pieces (Bg5, f4) and calm play (Be2).
+var: 6.Bg5 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 | The classical main line.
+var: Poisoned Pawn | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6 Qd2 Qxb2 Rb1 Qa3 | Black takes the pawn and has to know the theory.
+var: 6.Be2 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7 O-O O-O Kh1 b6 | Karpov's quiet way.
+books: John Nunn and Joe Gallagher, The Complete Najdorf; Daniel King, Mastering the Najdorf
+
+== dragon | Sicilian Dragon | b | 1.e4 c5 | B70 | 3
+main: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 Bc4 Bd7 O-O-O Rc8 Bb3 Ne5 h4 h5
+idea: The bishop on g7 aims at b2 and c3. Plans are simple and violent: White attacks on the h-file, Black on the c-file.
+plan: ...Rc8, ...Ne5-c4 and the exchange sacrifice on c3.
+them: h4-h5, Bh6, trade the bishop and mate on h7.
+var: Accelerated Dragon | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7 Qd2 | Black keeps the chance of ...d5 in one move.
+var: Classical 6.Be2 | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be2 Bg7 O-O O-O Be3 Nc6 Nb3 Be6 f4 | Less sharp.
+trap: e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4 Bb5+ | Do not chase the bishop. The check costs Black the knight on g4 or his castling.
+books: Chris Ward, Winning with the Dragon; Gawain Jones, The Dragon
+
+== sveshnikov | Sicilian Sveshnikov and Classical | b | 1.e4 c5 | B33 | 4
+main: e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3 b5 Nd5 Be7 Bxf6 Bxf6 c3 O-O Nc2 Bg5
+idea: Black accepts a hole on d5 for activity and the bishop pair.
+plan: ...f5, ...Bg5, ...Ne7 to challenge the knight on d5.
+them: Hold d5 with c3, Nc2-e3, and play a4.
+var: Classical, Richter-Rauzer | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 d6 Bg5 e6 Qd2 a6 O-O-O Bd7 f4 | Pressure on d6 against active pieces.
+var: Kalashnikov | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 e5 Nb5 d6 c4 Be7 N1c3 a6 Na3 Be6 | The hole again, with a bind.
+books: Evgeny Sveshnikov, The Sicilian Pelikan; Vladimir Kramnik, My Life and Games
+
+== taimanov-kan | Sicilian Taimanov, Kan and Scheveningen | b | 1.e4 c5 | B40 | 3
+main: e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Be2 Nf6 O-O Bb4 Na4 Be7 Nxc6 bxc6
+idea: Flexible systems with ...e6. Black keeps the choice of where to put the bishop and the knights.
+plan: ...Qc7, ...a6, ...b5, ...Bb7, and ...Bb4 against e4.
+them: White gains space with f4 or sets up a bind with c4.
+var: Kan with a bind | e4 c5 Nf3 e6 d4 cxd4 Nxd4 a6 Bd3 Nf6 O-O Qc7 c4 d6 Nc3 Be7 | A hedgehog.
+var: Scheveningen | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 | The small centre on d6 and e6 holds everything.
+var: Scheveningen, Keres Attack | e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 g4 h6 h4 Nc6 Rg1 | White attacks before Black castles.
+books: James Rizzitano, How to Beat 1 e4; Garry Kasparov and Aleksander Nikitin, Sicilian: ...e6 and ...d6 Systems
+
+== anti-sicilian | Anti-Sicilians: Alapin, Closed, Grand Prix, Smith-Morra, Rossolimo | w | 1.e4 c5 | B20 | 2
+main: e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7
+idea: Avoid the main lines and play positions you understand. The Alapin wants a full centre with c3 and d4.
+plan: d4, natural development and play with an isolated pawn or a space advantage.
+them: ...Nf6 or ...d5 on move two stop the centre from rolling.
+var: Closed Sicilian | e4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 d3 d6 Be3 e6 Qd2 Nge7 f4 | A slow kingside attack.
+var: Grand Prix Attack | e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5 Nd4 O-O Nxb5 Nxb5 d6 | f4-f5 and Qe1-h4.
+var: Smith-Morra Gambit | e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1 | A pawn for open files and fast rooks.
+var: Rossolimo | e4 c5 Nf3 Nc6 Bb5 g6 Bxc6 dxc6 d3 Bg7 h3 Nf6 Nc3 | Damage the pawns and play slowly.
+var: Moscow | e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 | Trade and build a centre.
+trap: e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 Qxd8+ Nxd8 Nb5 | Smith-Morra: the knight hits c7 and Black is tied up.
+books: Evgeny Sveshnikov, The Complete c3 Sicilian; Marc Esserman, Mayhem in the Morra
+
+== french | French Defence | b | 1.e4 other | C00 | 2
+main: e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 Bxe7 Qxe7 f4 O-O Nf3 c5 Qd2 Nc6 O-O-O
+idea: Black lets White have space and attacks the pawn chain. The bishop on c8 is the price.
+plan: ...c5 against d4, then ...f6 against e5. Trade the light-squared bishop when you can.
+them: Space on the kingside, Bd3, f4-f5 or a queenside squeeze.
+var: Winawer | e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 | Two pawns against a broken structure. Very sharp.
+var: Advance | e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 | A closed game. Pressure on d4 or a clamp with ...c4.
+var: Tarrasch | e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Ne7 | Black plays with an isolated pawn and active pieces.
+var: Exchange | e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 | Equal, and the bishop on c8 is free.
+trap: e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+ | White threatens the queen with a discovered check. Play ...Bd7 before taking on d4.
+books: Wolfgang Uhlmann, Winning with the French; Emanuel Berg, The French Defence; John Watson, Play the French
+
+== caro-kann | Caro-Kann Defence | b | 1.e4 other | B10 | 2
+main: e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O
+idea: Like the French, with a free bishop on c8. Solid structure and good endings.
+plan: ...e6, ...Ngf6, castle, and break with ...c5.
+them: White has more space and gains time on the bishop.
+var: Advance | e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2 h6 | White has space. Black plays ...c5 at the right moment.
+var: Exchange, Panov Attack | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O | Isolated pawn play.
+var: Exchange, quiet | e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6 Bf4 Bg4 Qb3 Qd7 | A Carlsbad structure with colours reversed.
+var: Two Knights | e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d4 Nf6 | Bishop pair against a solid wall.
+var: Fantasy | e4 c6 d4 d5 f3 e6 Nc3 Bb4 Bf4 Ne7 Qd3 b6 | White holds a big centre.
+trap: e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6# | Smothered on move six. Watch the pinned e-pawn.
+books: Lars Schandorff, The Caro-Kann; Jovanka Houska, Opening Repertoire: The Caro-Kann
+
+== scandinavian | Scandinavian Defence | b | 1.e4 other | B01 | 1
+main: e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5 Qd8 Nxf6+ Qxf6 Qe2 Bg4
+idea: Black forces the game on move one. The structure resembles the Caro-Kann and the same plans work in most lines.
+plan: ...c6, ...Bf5 or ...Bg4, ...e6, ...Nbd7, castle, then ...c5.
+them: Space, Ne5 and g4-h4 against the bishop.
+var: 3...Qd6 | e4 d5 exd5 Qxd5 Nc3 Qd6 d4 Nf6 Nf3 c6 Ne5 Nbd7 Bf4 Nd5 | The modern square for the queen.
+var: 3...Qd8 | e4 d5 exd5 Qxd5 Nc3 Qd8 d4 Nf6 Nf3 g6 Bc4 Bg7 O-O O-O | Simple, and a little passive.
+var: 2...Nf6 | e4 d5 exd5 Nf6 d4 Nxd5 Nf3 g6 c4 Nb6 Nc3 Bg7 Be2 O-O | Like a Grunfeld without the c-pawn trade.
+trap: e4 d5 exd5 Qxd5 Nc3 Qa5 d4 e5 dxe5 Bb4 Bd2 Nc6 a3 Nd4 axb4 Qxa1 Qxa1 Nxc2+ | Know which early ...e5 lines you allow. Solid ...Nf6 and ...c6 avoid the mess.
+books: Christian Bauer, Play the Scandinavian; John Emms, The Scandinavian
+
+== pirc-modern | Pirc and Modern Defence | b | 1.e4 other | B07 | 3
+main: e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O c6 a4 Nbd7 Re1 e5
+idea: Let White build a centre and attack it later. Flexible, and hard to prepare against.
+plan: ...c6 with ...b5, or ...e5, or ...c5, depending on White's set-up.
+them: White picks quiet development, the Austrian Attack or the 150 Attack.
+var: Austrian Attack | e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3 Na6 O-O c5 d5 | The most ambitious line for White.
+var: 150 Attack | e4 d6 d4 Nf6 Nc3 g6 Be3 c6 Qd2 b5 Bd3 Nbd7 Nf3 e5 | Bh6 and h4 are coming. Delay castling.
+var: Modern | e4 g6 d4 Bg7 Nc3 d6 Be3 a6 Qd2 b5 f3 Nd7 | Black waits with the g8 knight.
+trap: e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O e5 dxe5 dxe5 Qxd1+ Kxd1 Rd8+ | If White rushes with e5, the open d-file helps Black.
+books: James Vigus, The Pirc in Black and White; Tiger Hillarp Persson, Tiger's Modern
+
+== alekhine | Alekhine Defence | b | 1.e4 other | B02 | 3
+main: e4 Nf6 e5 Nd5 d4 d6 Nf3 Bg4 Be2 e6 O-O Be7 c4 Nb6 Nc3 O-O Be3 Nc6
+idea: Black invites White's pawns forward and then attacks them.
+plan: Pressure on d4 and e5 with ...Bg4, ...Nc6 and ...dxe5.
+them: Keep the space and develop quickly.
+var: Four Pawns Attack | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 f4 dxe5 fxe5 Nc6 Be3 Bf5 Nc3 e6 Nf3 Be7 | The big test. One break by Black and it collapses, or White wins by force.
+var: Exchange | e4 Nf6 e5 Nd5 d4 d6 c4 Nb6 exd6 cxd6 Nc3 g6 Be3 Bg7 Rc1 O-O | A calm space advantage.
+books: John Cox, Starting Out: Alekhine's Defence; Christian Bauer, The Alekhine
+
+== nimzo-e4 | Nimzowitsch, Owen, St George and rare replies | b | 1.e4 other | B00 | 2
+main: e4 Nc6 d4 d5 Nc3 dxe4 d5 Nb8 Bf4 Nf6 Bc4 a6 Qe2
+idea: Off-beat replies that take the game out of theory. They are playable against unprepared opponents, and White keeps an easier game.
+plan: Provoke the pawns and attack them later.
+them: Take the centre, develop, castle. No need to punish anything at once.
+var: Owen's Defence | e4 b6 d4 Bb7 Bd3 e6 Nf3 c5 c3 Nf6 Qe2 Be7 O-O | Pressure on e4 from b7.
+var: St George | e4 a6 d4 b5 Nf3 Bb7 Bd3 e6 O-O Nf6 Re1 c5 c3 | Miles beat Karpov with it in 1980.
+trap: e4 b6 d4 Bb7 Bd3 f5 exf5 Bxg2 Qh5+ g6 fxg6 Nf6 gxh7+ Nxh5 Bg6# | The classic punishment of an early ...f5.
+books: Christian Bauer, Play 1...b6; Christoph Wisnewski, Play 1...Nc6!
+
+== berlin | Berlin Defence | b | 1.e4 e5 | C67 | 4
+main: e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8
+idea: Black allows a queen trade on move eight and loses the right to castle. In return he has the two bishops and no weaknesses. Kramnik beat Kasparov with it in the year 2000.
+plan: The king goes to e8 or c8, the bishops find open lines, and the light squares on the kingside are blocked with ...h5.
+them: White has four pawns against three on the kingside. He wants to trade pieces and push them.
+var: The quiet way | e4 e5 Nf3 Nc6 Bb5 Nf6 d3 Bc5 O-O d6 c3 O-O Nbd2 a6 Ba4 Ba7 | White avoids the endgame. The game becomes a slow Italian type of position.
+var: 5.Re1 | e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 Re1 Nd6 Nxe5 Be7 Bf1 Nxe5 Rxe5 O-O d4 Bf6 | Symmetrical and very solid for Black.
+books: John Cox, The Berlin Wall
+
+== marshall | Marshall Attack and Open Ruy Lopez | b | 1.e4 e5 | C89 | 4
+main: e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3
+idea: Black gives the e-pawn for a lasting attack. His queen, both bishops and the rooks all look at the white king.
+plan: ...Bg4, ...Rae8 and ...Re6-h6. Black is in no hurry, because White needs a long time to develop his queenside.
+them: White returns the pawn at the right moment or trades queens.
+var: Open Ruy Lopez | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2 | Black has active pieces, White the pawn on e5 and chances on the kingside.
+var: Anti-Marshall | e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O h3 Bb7 d3 d6 a3 | White says no and plays a normal game.
+books: Milos Pavlovic, Fighting the Ruy Lopez
+
+== french-white | Against the French: Advance, Tarrasch and Winawer | w | 1.e4 other | C02 | 3
+main: e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5 Be2 Bd7 O-O Ne7
+idea: White takes space on the kingside and holds the chain on d4 and e5. Black attacks the base.
+plan: Keep d4 protected, develop quietly and play on the kingside, where the e5 pawn gives you room.
+them: ...c5, ...Nc6, ...Qb6 and ...Nge7-f5, all against d4.
+var: Tarrasch | e4 e6 d4 d5 Nd2 c5 exd5 exd5 Ngf3 Nc6 Bb5 Bd6 dxc5 Bxc5 O-O Ne7 Nb3 Bd6 | Black gets an isolated pawn and free pieces. Good practice for both sides.
+var: Winawer | e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 O-O Bd3 Nbc6 | Sharp. White has the bishops and the kingside, Black the queenside.
+var: Classical with Steinitz | e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O O-O-O | Both sides attack a different wing.
+trap: e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4 Bb5+ | The queen on d4 falls to the discovered attack. Black has to play ...Bd7 first.
+books: Sam Collins, A Simple Chess Opening Repertoire for White; Neil McDonald, How to Play Against the French
+
+== caro-white | Against the Caro-Kann | w | 1.e4 other | B12 | 3
+main: e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2 h6 Nb3 g5
+idea: In the Advance White takes space and lets the bishop out to f5. Later he can win time against it.
+plan: Develop first, then gain space with a4-a5 or c4.
+them: ...c5 or ...f6 against the chain.
+var: Classical | e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bf4 | White has more space. The pawn on h5 is a target and a weapon.
+var: Panov | e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O | An isolated queen's pawn position: activity against structure.
+var: Two Knights | e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d4 dxe4 Nxe4 Qxd4 Bd3 | White offers a pawn for quick development.
+trap: e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6# | The e-pawn is pinned to the king. It is a smothered mate on move six.
+books: Lars Schandorff, The Caro-Kann
+
+== evans | Evans Gambit and Max Lange | w | 1.e4 e5 | C51 | 3
+main: e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7 cxd4 d5 exd5 Nxd5
+idea: White gives the b-pawn to get c3 and d4 with tempo. The centre opens while Black's king is still on e8.
+plan: Qb3 against f7, Ba3 to stop castling, and quick rooks to the centre.
+them: Give the pawn back in time with ...d5.
+var: 5...Be7 | e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Be7 d4 Na5 Be2 exd4 Qxd4 Nf6 e5 Nc6 Qh4 Nd5 | Kasparov beat Anand in this line in 1995.
+var: Max Lange | e4 e5 Nf3 Nc6 Bc4 Nf6 d4 exd4 O-O Bc5 e5 d5 exf6 dxc4 Re1+ Be6 Ng5 Qd5 Nc3 Qf5 | Very sharp. Both sides need to know the moves.
+books: Tim Harding and Bernard Cafferty, Play the Evans Gambit
+
+== smith-morra | Smith-Morra and Wing Gambits | w | 1.e4 c5 | B21 | 2
+main: e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 e6 O-O Nf6 Qe2 Be7 Rd1
+idea: One pawn for two open files and quick development. Below master level Black often gets into trouble.
+plan: Rooks to c1 and d1, queen to e2, then e5 or Nd5.
+them: Finish development without weaknesses. The extra pawn counts in the ending.
+var: Declined with ...Nf6 | e4 c5 d4 cxd4 c3 Nf6 e5 Nd5 Nf3 Nc6 cxd4 d6 Bc4 Nb6 | This becomes an Alapin with normal play.
+var: Wing Gambit | e4 c5 b4 cxb4 a3 d5 exd5 Qxd5 Nf3 e5 axb4 Bxb4 | It is playable for fun. Black is comfortable if he knows ...d5.
+trap: e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5 Qxd8+ Nxd8 Nb5 | The knight threatens c7. After ...Rb8 White takes on e5 and has the better game with material almost level.
+books: Marc Esserman, Mayhem in the Morra
+
+== hyper-dragon | Accelerated Dragon | b | 1.e4 c5 | B34 | 3
+main: e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4 O-O Bb3 d6 f3 Bd7 Qd2
+idea: Black brings the bishop to g7 before ...d6. He hopes to play ...d5 in one move.
+plan: ...d5 when it works. If not, play on the long diagonal and the c-file.
+them: The Maroczy Bind with c4 stops ...d5.
+var: Maroczy Bind | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 O-O Bd7 | White has space, Black is solid. Trade one or two minor pieces.
+var: Quick ...d5 | e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Be2 O-O O-O d5 exd5 Nxd5 Nxd5 Qxd5 | If White is quiet, Black equalises at once.
+books: Peter Heine Nielsen and Carsten Hansen, The Sicilian Accelerated Dragon

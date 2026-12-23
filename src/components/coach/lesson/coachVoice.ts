@@ -81,6 +81,8 @@ export function stepIntro(id: StepId, focus: { title: string; rule: string } | n
     switch (id) {
         case "online":
             return "First, let's see what happened in your online games.";
+        case "learn":
+            return "Read it with the board, then prove it on the board.";
         case "warmup":
             return "Easy ones first. Get your eyes moving.";
         case "review":

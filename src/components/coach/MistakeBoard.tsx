@@ -43,7 +43,7 @@ export function MistakeBoard({
 
   return (
     <Box
-      w={size === "large" ? "min(calc(100vh - 215px), 62vw)" : size}
+      w={size === "large" ? "min(calc(100vh - var(--board-chrome, 215px)), 62vw)" : size}
       miw={size === "large" ? 320 : undefined}
       maw="100%"
     >
