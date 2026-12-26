@@ -53,6 +53,8 @@ export type PlanInput = {
     focus: Focus | null;
     maiaElo: number;
     maiaInstalled: boolean;
+    /** Whether this device can play and analyse games at all (the phone can't). */
+    canPlay?: boolean;
     puzzleDbAvailable: boolean;
     hasOnlineAccounts: boolean;
     /** Days since the last pattern analysis (null = never). */
@@ -296,7 +298,7 @@ export function planLesson(input: PlanInput): LessonPlan {
         );
     }
 
-    if (sizes.playMin > 0) {
+    if (sizes.playMin > 0 && input.canPlay !== false) {
         add(
             {
                 id: "play",

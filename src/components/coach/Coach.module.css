@@ -358,3 +358,100 @@
     max-width: 60%;
   }
 }
+
+.navIcon {
+  display: none;
+}
+
+/* Phones: the board takes the full width, the words go below it, and the tabs sit at the thumb. */
+@media (max-width: 700px) {
+  .page {
+    padding-top: env(safe-area-inset-top);
+  }
+  .nav {
+    order: 1;
+    gap: 0;
+    padding: 0 4px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--mantine-color-default-border);
+    border-bottom: 0;
+    background: light-dark(var(--mantine-color-white), #0d2018);
+  }
+  .navItem {
+    flex: 1;
+    margin: 0;
+    padding: 7px 0 6px;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+    border-bottom: 0;
+  }
+  .navItem[data-active] {
+    color: var(--mantine-color-brass-text);
+  }
+  .navIcon {
+    display: block;
+    margin: 0 auto 2px;
+  }
+  .body {
+    padding: 16px 14px 32px;
+    --board-width: 100%;
+  }
+  .study,
+  .split,
+  .openBook,
+  .lineAndList {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .split > * {
+    max-width: none;
+  }
+  /* The line you picked is above the list it came from. */
+  .lineAndList {
+    flex-direction: column-reverse;
+  }
+  .side {
+    min-width: 0;
+  }
+  .frame {
+    padding: 7px;
+  }
+  .leaf {
+    padding: 20px 18px;
+  }
+  .prose {
+    font-size: 18px;
+  }
+  .moves .move {
+    padding: 6px 7px;
+  }
+  .pageHeader,
+  .featureText {
+    flex-wrap: wrap;
+  }
+  .featureText {
+    gap: 10px;
+  }
+  .feature {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px;
+  }
+  .bookSide {
+    width: auto;
+  }
+  .hero {
+    min-height: 260px;
+    padding: 22px 20px;
+    background-position: 80% center;
+    box-shadow:
+      inset 0 0 0 100vmax rgb(8 21 15 / 38%),
+      0 22px 40px -18px rgb(0 0 0 / 75%);
+  }
+  .heroText {
+    max-width: none;
+    font-size: 24px;
+  }
+}

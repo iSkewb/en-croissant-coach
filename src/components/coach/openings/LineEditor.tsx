@@ -18,6 +18,7 @@ import { useState } from "react";
 import { positionFromFen } from "@/utils/chessops";
 import { coachIngestSettingsAtom, formatEval, type RepLine, training } from "@/utils/training";
 import { pickEngine } from "../autoAnalyze";
+import classes from "../Coach.module.css";
 import { MistakeBoard } from "../MistakeBoard";
 import { SendLineToLichess } from "../studies/StudiesPage";
 import { fenAfter, movesText, type Side, sanList } from "./repertoire";
@@ -106,7 +107,7 @@ export default function LineEditor({
   }
 
   return (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
+    <Group align="flex-start" wrap="nowrap" gap="lg" className={classes.split}>
       <Stack gap="xs">
         <MistakeBoard
           key={view}

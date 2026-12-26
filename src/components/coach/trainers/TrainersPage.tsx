@@ -22,7 +22,7 @@ import { allChapters, loadLesson } from "../learn/catalog";
 import alternatives from "../learn/data/alternatives.json";
 import type { TryStep } from "../learn/format";
 import { altKey } from "../learn/readerLogic";
-import { MistakeBoard, uciToShape } from "../MistakeBoard";
+import { LARGE_BOARD, MistakeBoard, uciToShape } from "../MistakeBoard";
 import { PageHeader, Piece, plyOf } from "../ui";
 import {
   type AheadCard,
@@ -72,8 +72,8 @@ export function ClickBoard({
     <div
       style={{
         position: "relative",
-        width: "min(calc(100vh - var(--board-chrome, 215px)), 62vw)",
-        minWidth: 320,
+        width: LARGE_BOARD,
+        minWidth: "min(320px, 100%)",
         maxWidth: "100%",
       }}
     >

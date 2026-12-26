@@ -12,6 +12,8 @@ node_modules
 coverage
 dist
 dist-ssr
+dist-phone
+public-phone
 *.local
 .next
 tsconfig.tsbuildinfo

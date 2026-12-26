@@ -7,6 +7,7 @@
     "prepare:aix-extension": "node ./scripts/prepare-aix-extension.mjs",
     "start-vite": "vite",
     "build-vite": "tsc --noEmit && vite build",
+    "build-phone": "node ./scripts/prepare-phone.mjs && tsc --noEmit && vite build -c vite.phone.config.ts",
     "build": "tauri build --no-bundle",
     "dev": "tauri dev",
     "tauri": "tauri",

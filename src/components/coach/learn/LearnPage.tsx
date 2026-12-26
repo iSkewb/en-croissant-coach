@@ -12,6 +12,7 @@ import {
 } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { PHONE } from "@/utils/platform";
 import { type LessonProgress, tagLabel, training } from "@/utils/training";
 import classes from "../Coach.module.css";
 import { tzOffsetMinutes } from "../lesson/settings";
@@ -204,6 +205,7 @@ function Shelf({
             value={query}
             onChange={(e) => setQuery(e.currentTarget.value)}
             w={240}
+            maw="100%"
           />
         }
       />
@@ -239,7 +241,12 @@ function Shelf({
           {next && (
             <div className={classes.feature}>
               <Cover track={next.lesson.track} width={96} />
-              <Group justify="space-between" wrap="nowrap" style={{ flex: 1 }}>
+              <Group
+                justify="space-between"
+                wrap="nowrap"
+                style={{ flex: 1 }}
+                className={classes.featureText}
+              >
                 <div>
                   <Text c="dimmed">
                     {next.reason}
@@ -289,7 +296,7 @@ function BookPage({
     <div className={classes.openBook}>
       <div className={classes.bookSide}>
         <BackButton label="Learn" onClick={onBack} />
-        <Cover track={id} width={270} />
+        <Cover track={id} width={PHONE ? 150 : 270} />
         <Text c="dimmed" mt="md">
           {book.blurb}
         </Text>

@@ -1,7 +1,17 @@
 // The Coach: one shell, seven places. Home tells you what to do today; the rest is there when
 // you want to choose for yourself.
 import { Alert, Group, ScrollArea, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
+import {
+  IconBook2,
+  IconChartLine,
+  IconChess,
+  IconHome,
+  IconSettings,
+  IconTarget,
+  IconZoomCheck,
+} from "@tabler/icons-react";
 import { useCallback, useEffect, useState } from "react";
+import { PHONE } from "@/utils/platform";
 import {
   type GameSummary,
   type Insight,
@@ -9,6 +19,7 @@ import {
   type TrainingStats,
   training,
 } from "@/utils/training";
+import PhoneSettings from "@/phone/PhoneSettings";
 import classes from "./Coach.module.css";
 import CoachPlay from "./CoachPlay";
 import CoachPuzzles, { type PracticeTarget } from "./CoachPuzzles";
@@ -28,16 +39,20 @@ import type { GameId } from "./trainers/trainerLogic";
 import { TRAINERS } from "./trainers/trainerLogic";
 import { PageHeader, Piece, SectionTitle } from "./ui";
 
-const TABS = [
-  { id: "home", label: "Home" },
-  { id: "learn", label: "Learn" },
-  { id: "practice", label: "Practice" },
-  { id: "games", label: "Games" },
-  { id: "play", label: "Play" },
-  { id: "progress", label: "Progress" },
-  { id: "settings", label: "Settings" },
+const ALL_TABS = [
+  { id: "home", label: "Home", icon: IconHome },
+  { id: "learn", label: "Learn", icon: IconBook2 },
+  { id: "practice", label: "Practice", icon: IconTarget },
+  { id: "games", label: "Games", icon: IconZoomCheck },
+  { id: "play", label: "Play", icon: IconChess },
+  { id: "progress", label: "Progress", icon: IconChartLine },
+  { id: "settings", label: "Settings", icon: IconSettings },
 ] as const;
-type Tab = (typeof TABS)[number]["id"];
+type Tab = (typeof ALL_TABS)[number]["id"];
+/** Your games, Maia and the Lichess studies need the desktop app. */
+const DESKTOP_ONLY: string[] = ["games", "play", "drills", "studies"];
+const onThisDevice = (x: { id: string }) => !PHONE || !DESKTOP_ONLY.includes(x.id);
+const TABS = ALL_TABS.filter(onThisDevice);
 
 const AREAS = [
   {
@@ -50,7 +65,9 @@ const AREAS = [
     id: "puzzles",
     piece: "queen-white",
     title: "Puzzles",
-    text: "Aimed at your weak spots, or any theme you pick.",
+    text: PHONE
+      ? "Ten at your level: mixed, or any theme you pick."
+      : "Aimed at your weak spots, or any theme you pick.",
   },
   {
     id: "openings",
@@ -130,7 +147,7 @@ function PracticePage({
     <Stack gap={28}>
       <PageHeader title="Practice" />
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
-        {AREAS.map((a) => (
+        {AREAS.filter(onThisDevice).map((a) => (
           <UnstyledButton key={a.id} className={classes.tile} onClick={() => setArea(a.id)}>
             <Group wrap="nowrap" align="center" gap="md">
               <Piece name={a.piece} />
@@ -210,6 +227,7 @@ export default function CoachPage() {
             ml={t.id === "settings" ? "auto" : undefined}
             onClick={() => go(t.id)}
           >
+            <t.icon className={classes.navIcon} size={23} stroke={1.6} aria-hidden="true" />
             {t.label}
           </UnstyledButton>
         ))}
@@ -258,7 +276,7 @@ export default function CoachPage() {
               }}
             />
           )}
-          {tab === "settings" && <CoachSettings />}
+          {tab === "settings" && (PHONE ? <PhoneSettings /> : <CoachSettings />)}
         </div>
       </ScrollArea>
       <MistakeDetail mistake={selected} onClose={() => setSelected(null)} />
