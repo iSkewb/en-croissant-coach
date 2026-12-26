@@ -17,6 +17,7 @@ import {
 } from "@mantine/core";
 import { IconChevronDown, IconChevronRight, IconPuzzle, IconRefresh } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import { PHONE } from "@/utils/platform";
 import {
   type GameBest,
   type Insight,
@@ -328,6 +329,20 @@ export default function ProgressPage({
       .then(setMaia)
       .catch(() => {});
   }, []);
+
+  // Without your games there is less to show: puzzles, the library and the practice games.
+  if (PHONE)
+    return (
+      <Stack>
+        <PageHeader title="Progress" />
+        <StatTile
+          label="Puzzle rating"
+          value={profile && profile.attempts > 0 ? String(profile.rating) : "–"}
+          hint={profile ? `${profile.solved} of ${profile.attempts} solved` : undefined}
+        />
+        <SkillMap onBook={onBook} />
+      </Stack>
+    );
 
   // Exclude pure context tags from the "what goes wrong" chart.
   const contextTags = new Set(["was_winning", "was_losing", "time_pressure", "rushed"]);

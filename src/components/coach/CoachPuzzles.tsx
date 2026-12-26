@@ -26,9 +26,11 @@ import {
 import { useAtomValue } from "jotai";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { selectedPuzzleDbAtom } from "@/state/atoms";
+import { PHONE } from "@/utils/platform";
 import { getPuzzleDatabases } from "@/utils/puzzles";
 import { type CoachPuzzle, type Insight, type PuzzleProfile, training } from "@/utils/training";
 import { playUci } from "./drillLogic";
+import classes from "./Coach.module.css";
 import { MistakeBoard } from "./MistakeBoard";
 import { checkPuzzleMove, pct, ratingWindow, themeLabel, themeSummary } from "./puzzleLogic";
 
@@ -312,7 +314,7 @@ export function PuzzleSession({
   const expected = phase === "solving" ? puzzle.moves[moveIdx] : null;
 
   return (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
+    <Group align="flex-start" wrap="nowrap" gap="lg" className={classes.split}>
       <Stack gap="xs">
         <MistakeBoard
           fen={current?.fen ?? puzzle.fen}
@@ -520,7 +522,7 @@ export default function CoachPuzzles({
 
   return (
     <Stack>
-      <SimpleGrid cols={{ base: 1, sm: 3 }} maw={720}>
+      <SimpleGrid cols={PHONE ? 3 : { base: 1, sm: 3 }} maw={720}>
         <Card withBorder p="sm">
           <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
             Coach puzzle rating
@@ -550,8 +552,19 @@ export default function CoachPuzzles({
         </Card>
       </SimpleGrid>
 
-      <Title order={5}>Practice your weaknesses</Title>
-      {weaknesses.length === 0 && (
+      {PHONE ? (
+        <Group>
+          <Button
+            leftSection={<IconPuzzle size="1rem" />}
+            onClick={() => setTarget({ title: "Mixed tactics", themes: [] })}
+          >
+            Practice {SESSION_SIZE} mixed puzzles
+          </Button>
+        </Group>
+      ) : (
+        <Title order={5}>Practice your weaknesses</Title>
+      )}
+      {!PHONE && weaknesses.length === 0 && (
         <Text size="sm" c="dimmed">
           Run “Analyse my patterns” on the Overview tab and the coach will suggest puzzle themes for
           your weaknesses. You can also pick themes yourself below.

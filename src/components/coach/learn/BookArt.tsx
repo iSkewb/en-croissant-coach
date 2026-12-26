@@ -46,50 +46,52 @@ export function BookShelf({
   const [over, setOver] = useState<ShelfBook | null>(null);
   return (
     <div>
-      <div className={classes.shelf}>
-        <img src={shelf} alt="" className={classes.picture} />
-        {books.map((b) => {
-          const [x0, y0, x1, y1] = SPINES[b.id];
-          const w = x1 - x0;
-          const h = y1 - y0;
-          return (
-            <UnstyledButton
-              key={b.id}
-              className={classes.book}
-              aria-label={`${b.title}, ${b.note}`}
-              data-testid={`book-${b.id}`}
-              style={{ left: pct(x0), top: pct(y0), width: pct(w), height: pct(h) }}
-              onClick={() => onOpen(b.id)}
-              onMouseEnter={() => setOver(b)}
-              onMouseLeave={() => setOver(null)}
-              onFocus={() => setOver(b)}
-              onBlur={() => setOver(null)}
-            >
-              {/* The same piece of the picture again, so that this book can come forward. */}
+      <div className={classes.scroller}>
+        <div className={classes.shelf}>
+          <img src={shelf} alt="" className={classes.picture} />
+          {books.map((b) => {
+            const [x0, y0, x1, y1] = SPINES[b.id];
+            const w = x1 - x0;
+            const h = y1 - y0;
+            return (
+              <UnstyledButton
+                key={b.id}
+                className={classes.book}
+                aria-label={`${b.title}, ${b.note}`}
+                data-testid={`book-${b.id}`}
+                style={{ left: pct(x0), top: pct(y0), width: pct(w), height: pct(h) }}
+                onClick={() => onOpen(b.id)}
+                onMouseEnter={() => setOver(b)}
+                onMouseLeave={() => setOver(null)}
+                onFocus={() => setOver(b)}
+                onBlur={() => setOver(null)}
+              >
+                {/* The same piece of the picture again, so that this book can come forward. */}
+                <span
+                  style={{
+                    backgroundImage: `url(${shelf})`,
+                    backgroundSize: `${pct(1 / w)} ${pct(1 / h)}`,
+                    backgroundPosition: `${pct(x0 / (1 - w))} ${pct(y0 / (1 - h))}`,
+                  }}
+                />
+              </UnstyledButton>
+            );
+          })}
+        </div>
+        <div className={classes.edge} aria-hidden="true">
+          {books.map((b) => {
+            const [x0, , x1] = SPINES[b.id];
+            return (
               <span
-                style={{
-                  backgroundImage: `url(${shelf})`,
-                  backgroundSize: `${pct(1 / w)} ${pct(1 / h)}`,
-                  backgroundPosition: `${pct(x0 / (1 - w))} ${pct(y0 / (1 - h))}`,
-                }}
-              />
-            </UnstyledButton>
-          );
-        })}
-      </div>
-      <div className={classes.edge} aria-hidden="true">
-        {books.map((b) => {
-          const [x0, , x1] = SPINES[b.id];
-          return (
-            <span
-              key={b.id}
-              style={{ left: pct(x0 - 0.01), width: pct(x1 - x0 + 0.02) }}
-              data-over={over?.id === b.id || undefined}
-            >
-              {b.note}
-            </span>
-          );
-        })}
+                key={b.id}
+                style={{ left: pct(x0 - 0.01), width: pct(x1 - x0 + 0.02) }}
+                data-over={over?.id === b.id || undefined}
+              >
+                {b.note}
+              </span>
+            );
+          })}
+        </div>
       </div>
       <div className={classes.caption}>
         {over ? (

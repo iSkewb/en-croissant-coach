@@ -14,6 +14,10 @@ export function uciToShape(uci: string, brush: string): DrawShape | null {
   return { orig: makeSquare(m.from) as Key, dest: makeSquare(m.to) as Key, brush };
 }
 
+/** As big as fits beside the words. Narrow screens set --board-width (Coach.module.css). */
+export const LARGE_BOARD =
+  "var(--board-width, min(calc(100vh - var(--board-chrome, 215px)), 62vw))";
+
 /** A board for one mistake position. Interactive when `onMove` is given. */
 export function MistakeBoard({
   fen,
@@ -44,8 +48,8 @@ export function MistakeBoard({
 
   return (
     <Box
-      w={size === "large" ? "min(calc(100vh - var(--board-chrome, 215px)), 62vw)" : size}
-      miw={size === "large" ? 320 : undefined}
+      w={size === "large" ? LARGE_BOARD : size}
+      miw={size === "large" ? "min(320px, 100%)" : undefined}
       maw="100%"
       className={size === "large" ? coach.frame : undefined}
     >

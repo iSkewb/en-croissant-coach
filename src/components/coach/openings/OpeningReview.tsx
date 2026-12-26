@@ -14,6 +14,7 @@ import {
 import { IconCheck, IconX } from "@tabler/icons-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type RepCard, scheduleCard, training } from "@/utils/training";
+import classes from "../Coach.module.css";
 import { MistakeBoard, uciToShape } from "../MistakeBoard";
 import { cardState, fenAfter, movesText, type SessionLine } from "./repertoire";
 
@@ -159,7 +160,7 @@ export default function OpeningReview({
   const totalGraded = session.reduce((n, l) => n + l.graded.size, 0);
 
   return (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
+    <Group align="flex-start" wrap="nowrap" gap="lg" className={classes.split}>
       <MistakeBoard
         key={`${li}-${ply}-${wrong}`}
         fen={fen}

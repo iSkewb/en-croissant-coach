@@ -17,6 +17,7 @@ import {
 } from "@mantine/core";
 import { IconPencil, IconPlus, IconTrash } from "@tabler/icons-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { PHONE } from "@/utils/platform";
 import { type RepCard, type RepGame, type RepLine, training } from "@/utils/training";
 import OpeningReview from "./OpeningReview";
 import LineEditor from "./LineEditor";
@@ -228,27 +229,29 @@ export default function OpeningsPage() {
             </Group>
           </Stack>
         </Card>
-        <Card withBorder>
-          <Stack gap={6}>
-            <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
-              Your games
-            </Text>
-            {cov.games === 0 ? (
-              <Text size="sm" c="dimmed">
-                Analyse some games and the coach will show where you leave your repertoire.
+        {!PHONE && (
+          <Card withBorder>
+            <Stack gap={6}>
+              <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
+                Your games
               </Text>
-            ) : (
-              <>
-                <Text fz={26} fw={700}>
-                  {cov.avgYourMoves.toFixed(1)} moves
-                </Text>
+              {cov.games === 0 ? (
                 <Text size="sm" c="dimmed">
-                  in your repertoire on average, over your last {cov.games} games
+                  Analyse some games and the coach will show where you leave your repertoire.
                 </Text>
-              </>
-            )}
-          </Stack>
-        </Card>
+              ) : (
+                <>
+                  <Text fz={26} fw={700}>
+                    {cov.avgYourMoves.toFixed(1)} moves
+                  </Text>
+                  <Text size="sm" c="dimmed">
+                    in your repertoire on average, over your last {cov.games} games
+                  </Text>
+                </>
+              )}
+            </Stack>
+          </Card>
+        )}
       </SimpleGrid>
 
       {cov.gaps.length > 0 && (

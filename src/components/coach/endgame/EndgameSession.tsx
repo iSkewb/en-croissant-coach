@@ -21,6 +21,7 @@ import { getTablebaseInfo } from "@/utils/lichess/api";
 import { positionFromFen } from "@/utils/chessops";
 import { coachIngestSettingsAtom, type EndgameStat, training } from "@/utils/training";
 import { pickEngine } from "../autoAnalyze";
+import classes from "../Coach.module.css";
 import { MistakeBoard, uciToShape } from "../MistakeBoard";
 import { tzOffsetMinutes } from "../lesson/settings";
 import { type Drill, goalText } from "./curriculum";
@@ -320,7 +321,7 @@ export default function EndgameSession({
     hint?.level === 2 ? [uciToShape(hint.uci, "green")].filter((s) => s !== null) : [];
 
   return (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
+    <Group align="flex-start" wrap="nowrap" gap="lg" className={classes.split}>
       <MistakeBoard
         fen={current.fen}
         orientation={you}
