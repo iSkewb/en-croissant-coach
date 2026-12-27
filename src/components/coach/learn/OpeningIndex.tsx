@@ -133,7 +133,7 @@ function LineView({
   }
 
   return (
-    <Stack gap="sm" w={420} style={{ flex: "none" }}>
+    <Stack gap="sm" w={420} maw="100%" style={{ flex: "none" }}>
       <MistakeBoard
         fen={at === 0 ? START_FEN : (plies[at - 1]?.fen ?? START_FEN)}
         orientation={side}
@@ -268,7 +268,7 @@ function AllLines({ onPractise }: { onPractise: (row: NamedRow, side: Side) => v
         {hits.length.toLocaleString()} line{hits.length === 1 ? "" : "s"}. The verdict is
         Stockfish's, for the side that chooses the line.
       </Text>
-      <Group align="flex-start" wrap="nowrap" gap="xl">
+      <Group align="flex-start" wrap="nowrap" gap="xl" className={classes.lineAndList}>
         <div className={classes.leaf} style={{ flex: 1, minWidth: 0 }}>
           {hits.slice(0, shown).map((r) => {
             const v = soundness(r[3], lineOwner(r[2]));

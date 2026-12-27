@@ -18,6 +18,7 @@ import {
 import { IconCheck, IconAlertTriangle } from "@tabler/icons-react";
 import { useAtom, useAtomValue } from "jotai";
 import { useEffect, useMemo, useState } from "react";
+import { PHONE } from "@/utils/platform";
 import { enginesAtom } from "@/state/atoms";
 import { type LessonLength, type Weekday, WEEKDAY_NAMES } from "./lesson/lessonPlan";
 import { lessonPrefsAtom } from "./lesson/settings";
@@ -38,7 +39,7 @@ const CC_MODELS = [
 
 const WEEK_ORDER: Weekday[] = [1, 2, 3, 4, 5, 6, 0];
 
-function LessonSettingsCard() {
+export function LessonSettingsCard() {
   const [prefs, setPrefs] = useAtom(lessonPrefsAtom);
   return (
     <Card withBorder>
@@ -87,11 +88,13 @@ function LessonSettingsCard() {
             ]}
           />
         </div>
-        <Switch
-          label="Open the app on today's lesson"
-          checked={prefs.openOnStart}
-          onChange={(e) => setPrefs({ ...prefs, openOnStart: e.currentTarget.checked })}
-        />
+        {!PHONE && (
+          <Switch
+            label="Open the app on today's lesson"
+            checked={prefs.openOnStart}
+            onChange={(e) => setPrefs({ ...prefs, openOnStart: e.currentTarget.checked })}
+          />
+        )}
       </Stack>
     </Card>
   );

@@ -23,6 +23,7 @@ import {
 import { useAtomValue } from "jotai";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { selectedPuzzleDbAtom } from "@/state/atoms";
+import { PHONE } from "@/utils/platform";
 import { getPuzzleDatabases } from "@/utils/puzzles";
 import {
   type DayActivity,
@@ -505,6 +506,7 @@ export default function TodayLesson({
       focus,
       maiaElo: data.maiaSummary?.suggestedElo ?? 1100,
       maiaInstalled: data.maia?.installed ?? false,
+      canPlay: !PHONE,
       puzzleDbAvailable: data.puzzleDb !== null,
       hasOnlineAccounts: connectedAccounts().length > 0,
       daysSinceInsight: since,
@@ -570,7 +572,7 @@ export default function TodayLesson({
   const streak = computeStreak(data.history, trainingDays);
   const lessonsDone = data.history.filter((h) => h.lessonComplete).length;
   const lessonNumber = lessonsDone + (plan.complete ? 0 : 1);
-  const hasAnyData = (data.stats?.games ?? 0) > 0 || (data.maiaSummary?.games ?? 0) > 0;
+  const hasAnyData = PHONE || (data.stats?.games ?? 0) > 0 || (data.maiaSummary?.games ?? 0) > 0;
   const message = coachMessage({
     hour: new Date().getHours(),
     name: prefs.name,

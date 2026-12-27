@@ -160,7 +160,11 @@ export function Chessground({ ref, ...props }: ChessgroundProps) {
 
   const boardImage = useAtomValue(boardImageAtom);
   const boardCoordColors = getBoardCoordinateColors(boardImage);
-  const boardImagePath = is3d ? `/board-3d/${boardImage}` : `/board/${boardImage}`;
+  // Absolute, because a relative one would be looked up next to the style sheet that uses it.
+  const boardImagePath = new URL(
+    `${import.meta.env.BASE_URL}${is3d ? "board-3d" : "board"}/${boardImage}`,
+    document.baseURI,
+  ).href;
 
   // 3D mode uses padding-bottom to create 476:512 ratio
   // 2D mode uses aspect-ratio: 1 to maintain square

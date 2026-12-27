@@ -53,6 +53,7 @@ import {
   playUci,
   sameMove,
 } from "./drillLogic";
+import classes from "./Coach.module.css";
 import { MistakeBoard, uciToShape } from "./MistakeBoard";
 import { MistakeExplanation, MistakeHeader } from "./MistakeDetail";
 
@@ -493,7 +494,7 @@ export default function MistakeDrill({
   })();
 
   return (
-    <Group align="flex-start" wrap="nowrap" gap="lg">
+    <Group align="flex-start" wrap="nowrap" gap="lg" className={classes.split}>
       <Stack gap="xs">
         <MistakeBoard
           fen={current?.fen ?? m.fenBefore}

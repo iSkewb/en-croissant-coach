@@ -7,6 +7,7 @@
     "prepare:aix-extension": "node ./scripts/prepare-aix-extension.mjs",
     "start-vite": "vite",
     "build-vite": "tsc --noEmit && vite build",
+    "build-phone": "node ./scripts/prepare-phone.mjs && tsc --noEmit && vite build -c vite.phone.config.ts",
     "build": "tauri build --no-bundle",
     "dev": "tauri dev",
     "tauri": "tauri",
@@ -102,6 +103,7 @@
     "oxfmt": "^0.74.0",
     "oxlint": "^1.89.0",
     "oxlint-tsgolint": "^7.0.2004",
+    "pdfjs-dist": "^5.7.284",
     "typescript": "^7.0.2",
     "typescript-plugin-css-modules": "^5.2.0",
     "vitest": "^5.0.5"

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chess Coach</title>
+    <meta
+      name="claude:search"
+      content="A chess study hub for computer, iPad and phone: a shelf of interactive chess books, your own PDF and PGN books beside a live board, a notebook with spaced review, tactics puzzles, an opening repertoire trainer, endgame drills and short practice games. A built-in engine checks every move."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14301f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Coach" />
+    <link rel="apple-touch-icon" href="./logo.png" />
+    <link rel="icon" href="./logo.png" />
+    <link rel="stylesheet" href="./pieces/maestro.css" />
+    <style>
+      html {
+        color-scheme: dark;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #14301f;
+        color: #f2ead9;
+      }
+      #app {
+        height: 100dvh;
+      }
+      #loading {
+        padding: 40vh 24px 0;
+        text-align: center;
+        font:
+          18px/1.5 system-ui,
+          sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"><p id="loading">Setting up the board…</p></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

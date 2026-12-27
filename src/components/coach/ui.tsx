@@ -51,7 +51,13 @@ export function PageHeader({
   return (
     <div>
       {onBack && <BackButton label={backLabel} onClick={onBack} />}
-      <Group justify="space-between" align="flex-start" wrap="nowrap" gap="lg">
+      <Group
+        justify="space-between"
+        align="flex-start"
+        wrap="nowrap"
+        gap="lg"
+        className={classes.pageHeader}
+      >
         <div>
           <Title order={2} fz={34} fw={500} lh={1.15}>
             {title}

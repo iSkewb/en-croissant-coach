@@ -1,5 +1,6 @@
 // Pure rules of the practice games (unit-tested). Each game trains one thing that shows up in
 // real play; none of them hands out points for just turning up.
+import { PHONE } from "@/utils/platform";
 import { attacks, makeSquare, parseSquare } from "chessops";
 import type { Mistake } from "@/utils/training";
 import { positionOf, type TryStep } from "../learn/format";
@@ -7,7 +8,7 @@ import { positionOf, type TryStep } from "../learn/format";
 export type GameId = "loose" | "safe" | "sprint" | "ahead" | "knight";
 
 export type GameInfo = { id: GameId; title: string; skill: string; how: string; unit: string };
-export const TRAINERS: GameInfo[] = [
+const GAMES: GameInfo[] = [
     {
         id: "loose",
         title: "Loose pieces",
@@ -44,6 +45,8 @@ export const TRAINERS: GameInfo[] = [
         unit: "shortest routes",
     },
 ];
+/** "Safe or blunder" is made from your own games, which the phone doesn't have. */
+export const TRAINERS = GAMES.filter((g) => !PHONE || g.id !== "safe");
 
 /** Random numbers you can repeat in tests. */
 export type Rng = () => number;
