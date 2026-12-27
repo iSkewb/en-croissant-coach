@@ -16,6 +16,13 @@ export default defineConfig({
         outDir: resolve(import.meta.dirname, "dist-phone"),
         emptyOutDir: true,
         target: "safari16",
+        rolldownOptions: {
+            output: {
+                // Not every host serves .mjs files as scripts, and the PDF reader's worker is one.
+                assetFileNames: (a) =>
+                    `assets/[name]-[hash]${a.names[0]?.endsWith(".mjs") ? ".js" : "[extname]"}`,
+            },
+        },
     },
     resolve: {
         alias: [

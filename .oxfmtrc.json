@@ -6,6 +6,7 @@
     ".github/**/*",
     "src/bindings/generated.ts",
     "src/routeTree.gen.ts",
-    "src/phone/data/puzzles.json"
+    "src/phone/data/puzzles.json",
+    "src/phone/library/data/capablanca.json"
   ]
 }

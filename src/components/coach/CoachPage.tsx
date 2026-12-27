@@ -1,16 +1,26 @@
-// The Coach: one shell, seven places. Home tells you what to do today; the rest is there when
+// The Coach: one shell with a few places. Home tells you what to do today; the rest is there when
 // you want to choose for yourself.
-import { Alert, Group, ScrollArea, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
+import {
+  Alert,
+  Group,
+  Loader,
+  ScrollArea,
+  SimpleGrid,
+  Stack,
+  Text,
+  UnstyledButton,
+} from "@mantine/core";
 import {
   IconBook2,
   IconChartLine,
   IconChess,
   IconHome,
+  IconNotebook,
   IconSettings,
   IconTarget,
   IconZoomCheck,
 } from "@tabler/icons-react";
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { PHONE } from "@/utils/platform";
 import {
   type GameSummary,
@@ -27,7 +37,7 @@ import CoachSettings from "./CoachSettings";
 import EndgameCourse from "./endgame/EndgameCourse";
 import GameReview from "./games/GameReview";
 import GamesPage from "./games/GamesPage";
-import LearnPage from "./learn/LearnPage";
+import LearnPage, { type Place } from "./learn/LearnPage";
 import TodayLesson from "./lesson/TodayLesson";
 import { MistakeDetail } from "./MistakeDetail";
 import MistakeDrill from "./MistakeDrill";
@@ -39,19 +49,28 @@ import type { GameId } from "./trainers/trainerLogic";
 import { TRAINERS } from "./trainers/trainerLogic";
 import { PageHeader, Piece, SectionTitle } from "./ui";
 
+// Checked here and not through PHONE, so that the desktop build leaves these files out.
+const Notebook =
+  import.meta.env.VITE_PHONE === "1" ? lazy(() => import("@/phone/library/Notebook")) : null;
+const HubStrip =
+  import.meta.env.VITE_PHONE === "1" ? lazy(() => import("@/phone/library/HubStrip")) : null;
+
 const ALL_TABS = [
   { id: "home", label: "Home", icon: IconHome },
   { id: "learn", label: "Learn", icon: IconBook2 },
   { id: "practice", label: "Practice", icon: IconTarget },
   { id: "games", label: "Games", icon: IconZoomCheck },
   { id: "play", label: "Play", icon: IconChess },
+  { id: "notebook", label: "Notebook", icon: IconNotebook },
   { id: "progress", label: "Progress", icon: IconChartLine },
   { id: "settings", label: "Settings", icon: IconSettings },
 ] as const;
 type Tab = (typeof ALL_TABS)[number]["id"];
 /** Your games, Maia and the Lichess studies need the desktop app. */
 const DESKTOP_ONLY: string[] = ["games", "play", "drills", "studies"];
-const onThisDevice = (x: { id: string }) => !PHONE || !DESKTOP_ONLY.includes(x.id);
+/** The notebook and your own books live in the browser version, which all your devices can open. */
+const onThisDevice = (x: { id: string }) =>
+  PHONE ? !DESKTOP_ONLY.includes(x.id) : x.id !== "notebook";
 const TABS = ALL_TABS.filter(onThisDevice);
 
 const AREAS = [
@@ -189,10 +208,15 @@ export default function CoachPage() {
   const [area, setArea] = useState<Area | null>(null);
   const [practice, setPractice] = useState<PracticeTarget | null>(null);
   const [chapter, setChapter] = useState<string | null>(null);
+  const [place, setPlace] = useState<Place | null>(null);
+  const [reviewNotes, setReviewNotes] = useState(false);
   const [review, setReview] = useState<GameSummary | null>(null);
   useAutoStudies();
   const clearPractice = useCallback(() => setPractice(null), []);
-  const clearChapter = useCallback(() => setChapter(null), []);
+  const clearChapter = useCallback(() => {
+    setChapter(null);
+    setPlace(null);
+  }, []);
 
   const reload = useCallback(() => {
     training
@@ -211,9 +235,19 @@ export default function CoachPage() {
   function go(t: Tab) {
     setReview(null);
     setArea(null);
+    setReviewNotes(false);
     setTab(t);
     setVisit((v) => v + 1);
   }
+
+  const openBook = (p: Place) => {
+    setPlace(p);
+    setTab("learn");
+  };
+  const openLesson = (id: string) => {
+    setChapter(id);
+    setTab("learn");
+  };
 
   return (
     <div className={classes.page}>
@@ -243,9 +277,29 @@ export default function CoachPage() {
             (review ? (
               <GameReview game={review} onExit={() => setReview(null)} exitLabel="Home" />
             ) : (
-              <TodayLesson onDataChanged={reload} onReview={setReview} />
+              <>
+                <TodayLesson onDataChanged={reload} onReview={setReview} />
+                {HubStrip && (
+                  <Suspense>
+                    <HubStrip
+                      onBook={openBook}
+                      onReview={() => {
+                        setReviewNotes(true);
+                        setTab("notebook");
+                      }}
+                    />
+                  </Suspense>
+                )}
+              </>
             ))}
-          {tab === "learn" && <LearnPage initial={chapter} onUsed={clearChapter} />}
+          {tab === "learn" && (
+            <LearnPage initial={chapter} initialPlace={place} onUsed={clearChapter} />
+          )}
+          {tab === "notebook" && Notebook && (
+            <Suspense fallback={<Loader />}>
+              <Notebook review={reviewNotes} onLesson={openLesson} onBook={openBook} />
+            </Suspense>
+          )}
           {tab === "practice" && (
             <PracticePage
               area={area}
@@ -270,10 +324,7 @@ export default function CoachPage() {
                 setArea("puzzles");
                 setTab("practice");
               }}
-              onBook={(id) => {
-                setChapter(id);
-                setTab("learn");
-              }}
+              onBook={openLesson}
             />
           )}
           {tab === "settings" && (PHONE ? <PhoneSettings /> : <CoachSettings />)}

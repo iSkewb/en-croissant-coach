@@ -11,7 +11,7 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import { IconCheck, IconSearch } from "@tabler/icons-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { PHONE } from "@/utils/platform";
 import { type LessonProgress, tagLabel, training } from "@/utils/training";
 import classes from "../Coach.module.css";
@@ -42,6 +42,18 @@ import {
   type Suggestion,
 } from "./mastery";
 import OpeningIndex from "./OpeningIndex";
+
+/** Books of your own, in the browser version. */
+const LibraryShelf =
+  import.meta.env.VITE_PHONE === "1"
+    ? lazy(() => import("@/phone/library/Library").then((m) => ({ default: m.LibraryShelf })))
+    : null;
+const LibraryBook =
+  import.meta.env.VITE_PHONE === "1"
+    ? lazy(() => import("@/phone/library/Library").then((m) => ({ default: m.LibraryBook })))
+    : null;
+/** A place in one of them: a chapter or a page. */
+export type Place = { id: string; at?: number };
 
 export type LearnData = {
   map: ProgressMap;
@@ -173,10 +185,12 @@ function Shelf({
   data,
   onBook,
   onOpen,
+  onPlace,
 }: {
   data: LearnData;
   onBook: (id: string) => void;
   onOpen: (id: string) => void;
+  onPlace: (p: Place) => void;
 }) {
   const [query, setQuery] = useState("");
   const chapters = allChapters();
@@ -259,7 +273,7 @@ function Shelf({
                     {bookOf(next.lesson.track).title} · {next.lesson.minutes} min
                   </Text>
                 </div>
-                <Button size="md" onClick={() => onOpen(next.lesson.id)}>
+                <Button size="md" style={{ flex: "none" }} onClick={() => onOpen(next.lesson.id)}>
                   {next.kind === "check"
                     ? "Check"
                     : next.kind === "continue"
@@ -268,6 +282,11 @@ function Shelf({
                 </Button>
               </Group>
             </div>
+          )}
+          {LibraryShelf && (
+            <Suspense fallback={<Loader />}>
+              <LibraryShelf onOpen={onPlace} />
+            </Suspense>
           )}
         </>
       )}
@@ -390,27 +409,37 @@ export function Chapter({
 
 export default function LearnPage({
   initial,
+  initialPlace,
   onUsed,
 }: {
   initial?: string | null;
+  initialPlace?: Place | null;
   onUsed?: () => void;
 }) {
   const [data, setData] = useState<LearnData | null>(null);
   const [book, setBook] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  const [place, setPlace] = useState<Place | null>(initialPlace ?? null);
 
   useEffect(() => {
     loadLearnData().then(setData);
   }, []);
   // Another screen can send you straight to a chapter or a book.
   useEffect(() => {
+    if (initialPlace) onUsed?.();
     if (!initial) return;
     if (initial === "openings" || BOOKS.some((b) => b.id === initial)) setBook(initial);
     else setOpen(initial);
     onUsed?.();
-  }, [initial, onUsed]);
+  }, [initial, initialPlace, onUsed]);
 
   if (!data) return <Loader />;
+  if (place && LibraryBook)
+    return (
+      <Suspense fallback={<Loader />}>
+        <LibraryBook place={place} onBack={() => setPlace(null)} />
+      </Suspense>
+    );
   if (open)
     return (
       <Chapter
@@ -427,5 +456,5 @@ export default function LearnPage({
   if (book === "openings")
     return <OpeningIndex data={data} onBack={() => setBook(null)} onOpen={setOpen} />;
   if (book) return <BookPage id={book} data={data} onBack={() => setBook(null)} onOpen={setOpen} />;
-  return <Shelf data={data} onBook={setBook} onOpen={setOpen} />;
+  return <Shelf data={data} onBook={setBook} onOpen={setOpen} onPlace={setPlace} />;
 }

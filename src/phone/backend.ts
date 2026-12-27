@@ -20,6 +20,7 @@ import type {
 } from "@/utils/training";
 import puzzlesUrl from "./data/puzzles.json?url";
 import { analyse } from "./engine";
+import { askCoach } from "./library/claude";
 import { type LogEntry, type LogKind, type Row, type Store, store as phoneStore } from "./store";
 
 /** Where your puzzle rating starts: about 200 above a club player's first rapid rating. */
@@ -130,6 +131,7 @@ export function createBackend(
 
     const commands: Record<string, (args: any) => unknown> = {
         training_analyse: ({ fen, depth, multipv }) => analyse(fen, depth, multipv),
+        training_ask: ({ request }) => askCoach(request),
 
         // Lessons
         training_lessons: () =>

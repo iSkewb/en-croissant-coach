@@ -2,14 +2,6 @@ import { createTheme, localStorageColorSchemeManager, MantineProvider } from "@m
 import { getDefaultStore } from "jotai";
 import { createRoot } from "react-dom/client";
 
-import "@fontsource-variable/jost";
-import "@/styles/club.css";
-import "@/styles/chessgroundBaseOverride.css";
-import "@/styles/chessgroundColorsOverride.css";
-import "@mantine/charts/styles.css";
-import "@mantine/core/styles.css";
-import "@/styles/global.css";
-
 import CoachPage from "@/components/coach/CoachPage";
 import { type LessonPrefs, lessonPrefsAtom } from "@/components/coach/lesson/settings";
 import { enginesAtom } from "@/state/atoms";

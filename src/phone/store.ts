@@ -48,6 +48,8 @@ export class Store {
     private retry: ReturnType<typeof setTimeout> | undefined;
     private listeners = new Set<() => void>();
     state: SaveState = "connecting";
+    /** Goes up with every change, for screens that show what is stored. */
+    version = 0;
 
     constructor(private local: Local) {}
 
@@ -101,6 +103,7 @@ export class Store {
         for (const [key, row] of Object.entries(incoming)) if (!waiting?.has(key)) rows[key] = row;
         this.docs.set(doc, rows);
         void this.local.save(doc, rows).catch(() => {});
+        this.changed();
     }
 
     private markPending(doc: string, key: string) {
@@ -119,6 +122,10 @@ export class Store {
         return this.local.save(PENDING, rows).catch(() => {});
     }
 
+    docNames(): string[] {
+        return [...this.docs.keys()];
+    }
+
     rows<T>(doc: string): T[] {
         return Object.values(this.docs.get(doc) ?? {}).filter((r) => !r.deleted) as T[];
     }
@@ -134,6 +141,7 @@ export class Store {
         rows[k] = row ?? DELETED;
         this.docs.set(doc, rows);
         this.markPending(doc, k);
+        this.changed();
         await this.local.save(doc, rows).catch(() => {});
         await this.savePending();
         void this.flush();
@@ -191,6 +199,11 @@ export class Store {
     private setState(s: SaveState) {
         if (s === this.state) return;
         this.state = s;
+        this.changed();
+    }
+
+    private changed() {
+        this.version++;
         for (const f of this.listeners) f();
     }
 }

@@ -1,0 +1,230 @@
+/* A book beside a board. The board stays in view while you read. */
+.reader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.board {
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  --board-width: min(100%, calc(100dvh - 270px));
+}
+/* With a form open, the board side scrolls by itself, so its last button can be reached. */
+.board:has([data-panel]) {
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+}
+.board > * {
+  width: 100%;
+}
+.boardBox {
+  display: flex;
+  justify-content: center;
+}
+
+.text {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.text p {
+  margin: 0 0 14px;
+}
+.centred {
+  text-align: center;
+}
+.moveRow {
+  padding-left: 18px;
+}
+.mv {
+  font: inherit;
+  font-weight: 600;
+  color: var(--mantine-primary-color-filled);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  padding: 2px 3px;
+  margin: 0 -1px;
+  cursor: pointer;
+}
+.mv:hover {
+  background: var(--mantine-color-default-hover);
+}
+.mv[data-active] {
+  color: #f8f0de;
+  background: var(--mantine-primary-color-filled);
+}
+.mv:focus-visible,
+.diagram:focus-visible,
+.found:focus-visible {
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: 2px;
+}
+.diagram {
+  display: block;
+  width: min(260px, 100%);
+  margin: 4px auto 18px;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.diagram[data-active] {
+  border-color: var(--mantine-primary-color-filled);
+}
+
+/* Small boards: drawn once, no dragging. */
+.mini {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  background: #caaf7d;
+  border: 1px solid #5d4326;
+}
+.mini > span {
+  position: relative;
+  aspect-ratio: 1;
+}
+.mini > span[data-dark] {
+  background: #7b5330;
+}
+.mini span piece,
+.mini button piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+}
+.square {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.square[data-dark] {
+  background: #7b5330;
+}
+.square:focus-visible {
+  outline: 2px solid #f8f0de;
+  outline-offset: -2px;
+}
+.palette {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.palette button {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 52px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 4px;
+  background: #caaf7d;
+  color: #2b2118;
+  cursor: pointer;
+}
+.palette button[data-active] {
+  outline: 3px solid var(--mantine-primary-color-filled);
+}
+.palette button piece {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+  background-size: cover;
+}
+
+.pageBox {
+  position: relative;
+  overflow: auto;
+  max-height: calc(100dvh - 190px);
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 18px 30px -14px rgb(0 0 0 / 70%);
+}
+.pageBox canvas {
+  display: block;
+}
+.grab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: crosshair;
+  touch-action: none;
+  background: rgb(20 48 31 / 12%);
+}
+.grabbed {
+  position: absolute;
+  border: 2px solid #1f5240;
+  background: rgb(31 82 64 / 20%);
+  pointer-events: none;
+}
+.found {
+  width: 108px;
+  padding: 6px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.found[data-active] {
+  border-color: var(--mantine-primary-color-filled);
+  background: var(--mantine-primary-color-light);
+}
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.spine {
+  width: 62px;
+  height: 84px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #e3c98f;
+  background: linear-gradient(90deg, #3a1712 0 8%, #6b2a20 8% 100%);
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: 3px 4px 10px rgb(0 0 0 / 50%);
+}
+
+@media (max-width: 900px) {
+  .reader {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .board {
+    position: static;
+  }
+  /* Reading a playable book: a smaller board on top, the text runs under it. */
+  .reader[data-follow] > .board {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    gap: 6px;
+    padding-bottom: 8px;
+    background: #14301f;
+    --board-width: min(100%, 38dvh);
+  }
+  /* The moves are in the text right below. */
+  .reader[data-follow] .lineMoves {
+    display: none;
+  }
+  .text {
+    font-size: 18px;
+  }
+}

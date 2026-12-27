@@ -46,5 +46,7 @@ export default defineConfig({
     },
     define: {
         "import.meta.env.VITE_PLATFORM": JSON.stringify(os.platform()),
+        // Known at build time, so that the browser version's own screens are left out.
+        "import.meta.env.VITE_PHONE": JSON.stringify(""),
     },
 });

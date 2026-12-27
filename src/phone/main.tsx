@@ -1,5 +1,6 @@
 // Entry point of the phone version.
 import "./safeStorage";
+import "./styles";
 import { claudeRemote, store } from "./store";
 
 const PREFS = "coach-lesson-prefs";

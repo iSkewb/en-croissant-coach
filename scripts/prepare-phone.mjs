@@ -27,6 +27,10 @@ const sha = (file) => createHash("sha256").update(readFileSync(file)).digest("he
 for (const f of ["pieces/maestro.css", "board/wood4.jpg", "logo.png"])
   cpSync(join(root, "public", f), join(out, f));
 
+// Scanned books hold their pages in picture formats that the PDF reader decodes with these.
+for (const f of ["openjpeg.wasm", "jbig2.wasm", "qcms_bg.wasm"])
+  cpSync(join(root, "node_modules/pdfjs-dist/wasm", f), join(out, "pdf", f));
+
 const engine = join(out, "engine");
 const ready = FILES.every(
   ([, name, hash]) => existsSync(join(engine, name)) && sha(join(engine, name)) === hash,
